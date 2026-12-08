@@ -3,7 +3,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CourseCard from '../../components/CourseCard.astro';
 import { getCollection } from 'astro:content';
 
-const courses = await getCollection('courses');
+const courses = (await getCollection('courses')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
 ---
 <BaseLayout title="Training — AkroSecure">
   <main id="top">
@@ -12,8 +14,8 @@ const courses = await getCollection('courses');
           <div class="wrap">
             <p class="crumb"><a href="/">Home</a> / Training</p>
             <h1>Cybersecurity training &amp; capability development</h1>
-            <p class="lede">Training is the fourth AkroSecure practice: practitioner-led courses in security architecture and engineering, built around hands-on labs and assessed work. This page is the honest preview — the catalogue, the roadmap, and the first course in full detail. No course is open for enrolment yet, and nothing here is for sale.</p>
-            <span class="badge dev">Courses in development — register interest open</span>
+            <p class="lede">Training is the fourth AkroSecure practice: practitioner-led courses in security architecture and engineering, built around hands-on labs and assessed work. The first course, TLS &amp; Certificates Basics, is open now — free and self-paced, with no account and nothing to buy. Practical PKI, Certificates &amp; TLS for Engineers is in development; its full syllabus is free to read, and register-interest is open.</p>
+            <span class="badge now">First course open — free, self-paced</span>
           </div>
         </div>
 
@@ -21,8 +23,8 @@ const courses = await getCollection('courses');
           <div class="wrap">
             <div class="sec-head">
               <div class="kicker">Course catalogue</div>
-              <h2>The first course</h2>
-              <p>The catalogue starts with a single course, drawn from the work AkroSecure's product-security practice does every day. Further courses will be added to this page only when they can be described honestly — with a syllabus, prerequisites and an instructor — not as titles alone.</p>
+              <h2>Courses</h2>
+              <p>The catalogue starts with two courses: TLS &amp; Certificates Basics, a free foundation course on HTTPS and certificates for everyone who works around websites — open now — and a practitioner course on PKI engineering, in development. Further courses will be added to this page only when they can be described honestly — with a syllabus, prerequisites and an instructor — not as titles alone.</p>
             </div>
             {courses.map((course) => <CourseCard course={course} />)}
           </div>
@@ -32,11 +34,11 @@ const courses = await getCollection('courses');
           <div class="wrap">
             <div class="sec-head">
               <div class="kicker">Training roadmap</div>
-              <h2>Three learning paths, in development</h2>
-              <p>The catalogue will grow into three paths, from first principles to architecture leadership. The PKI course above is the first Practitioner-level course; the paths themselves are still being built, and no other courses are being promised yet.</p>
+              <h2>Three learning paths</h2>
+              <p>The catalogue will grow into three paths, from first principles to architecture leadership. TLS &amp; Certificates Basics is the first Foundation course and is open now; Practical PKI, Certificates &amp; TLS for Engineers is the first Practitioner-level course and is in development. No other courses are being promised yet.</p>
             </div>
             <div class="path-grid">
-              <div class="path-card"><h3>Foundation</h3><p>How systems fit together, where they break, and the vocabulary of architecture — trust boundaries, assets, controls. Ends with a first structured threat model.</p><div class="tm">In development</div></div>
+              <div class="path-card"><h3>Foundation</h3><p>How systems fit together, where they break, and the vocabulary of architecture — trust boundaries, assets, controls. TLS &amp; Certificates Basics is the first course on this path.</p><div class="tm">Open now — free</div></div>
               <div class="path-card"><h3>Practitioner</h3><p>Threat modelling, design reviews, cloud and identity architecture for engineers and consultants whose judgement must hold up in the room. Practical PKI, Certificates &amp; TLS for Engineers is the first course on this path.</p><div class="tm">In development</div></div>
               <div class="path-card"><h3>Advanced</h3><p>Architecture strategy, roadmaps and governance for senior architects and security leaders setting direction across teams and suppliers.</p><div class="tm">In development</div></div>
             </div>
@@ -48,13 +50,9 @@ const courses = await getCollection('courses');
             <div class="sec-head">
               <div class="kicker">Video</div>
               <h2>Lessons and walkthroughs</h2>
-              <p>When course videos are published, they will be embedded here and on the course pages — short walkthroughs of the labs, design reviews and worked examples.</p>
+              <p>Every TLS &amp; Certificates Basics lesson video plays on its lesson page, with captions and a text version. The full course is also on the AkroSecure YouTube channel.</p>
             </div>
-            <div class="video-ph" role="img" aria-label="Video placeholder: training videos are coming soon">
-              <span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg></span>
-              <strong>Training videos — coming soon</strong>
-              <p>No videos have been published yet. The first recordings will accompany the PKI course, and this space is where they will play.</p>
-            </div>
+            <p style="margin-top:14px;"><a class="btn" href="/training/tls-certificates-basics/lesson-1-1/">Watch Lesson 1.1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLGrgE_E5H-Ts">Full course on YouTube</a></p>
           </div>
         </section>
 
@@ -76,7 +74,7 @@ const courses = await getCollection('courses');
 
         <section class="block" id="delivery">
           <div class="wrap">
-            <div class="note-box"><strong>How enrolment will work when courses launch:</strong> this website is a static site, and it stays the public catalogue — course pages, resources and register-interest. When paid courses open, enrolment, payment, student accounts and progress tracking will run on a reputable hosted course platform, linked from these pages, rather than a payment or login system built from scratch. No accounts exist yet, and no payment is taken anywhere on this site.</div>
+            <div class="note-box"><strong>How enrolment works:</strong> TLS &amp; Certificates Basics is free and needs no account — start with Lesson 1.1 and work at your own pace. This website stays the public catalogue: course pages, resources and register-interest. When paid courses open, enrolment, payment, student accounts and progress tracking will run on a reputable hosted course platform, linked from these pages, rather than a payment or login system built from scratch. No payment is taken anywhere on this site.</div>
           </div>
         </section>
 
@@ -86,7 +84,7 @@ const courses = await getCollection('courses');
               <div class="contact-grid">
                 <div>
                   <h2>Register your interest</h2>
-                  <p class="intro">Join the interest list for the first course. When dates, format and pricing are confirmed, the interest list hears first — before anything is announced publicly.</p>
+                  <p class="intro">Join the interest list for a course. When dates, format and pricing are confirmed, the interest list hears first — before anything is announced publicly.</p>
                   <p class="intro" style="margin-top:14px;font-size:14.5px;color:var(--muted);">How it works: fill in the form and your registration is emailed to AkroSecure. Nothing you type is stored on this page. Registering interest is not enrolment: no payment, no account, no obligation.</p>
                 </div>
                 <form class="inquiry" id="regForm">

@@ -5,27 +5,28 @@ tag: PKI · CERTIFICATES · TLS / MTLS
 status: Coming soon
 statusBadge: Coming soon — in development
 shortTitle: Practical PKI, Certificates & TLS
+order: 2
 lede: "A lab-based course on the part of PKI that actually breaks in production: the certificate lifecycle. Design a PKI properly, automate issuance, configure TLS and mTLS correctly, and operate rotation, revocation and monitoring so certificates stop being an outage category."
 cardMeta:
   - label: Audience
     value: Engineers & architects
     detail: Platform, product, infrastructure and security engineers who own systems that use certificates.
   - label: Format
-    value: Instructor-led, lab-based
-    detail: Planned as live online sessions with hands-on labs and a capstone exercise.
+    value: Self-paced, lab-based
+    detail: Self-paced online lessons with hands-on labs and a capstone exercise. Start any time and learn at your own pace.
   - label: Status
     value: In development
-    detail: No dates or prices yet. Register interest and you will be told first when enrolment opens.
+    detail: No dates yet. The course will be free when it launches. Register interest and you will be told first.
 pageMeta:
   - label: Audience
     value: Engineers & architects
     detail: Platform, product, infrastructure and security engineers responsible for systems that issue or consume certificates.
   - label: Format & duration
-    value: Live online, lab-based
-    detail: "Planned duration: two days of instruction and labs. Confirmed dates are published when enrolment opens — none are being booked yet."
+    value: Self-paced, lab-based
+    detail: "Self-paced online: short lessons and hands-on labs you complete on your own machine, at your own pace. No scheduled sessions."
   - label: Status & price
-    value: In development
-    detail: No price has been set and no payment is taken. Register interest to be notified first.
+    value: In development — will be free
+    detail: The course will be free when it launches. No payment is taken. Register interest to be notified first.
 ---
 
 ## About this course
@@ -66,7 +67,7 @@ Every module pairs the concept with a lab: you will stand up a small PKI, break 
 
 ## Who teaches it
 
-<div class="note-box" style="margin-top:14px;">The course is led by a <strong>security principal specialising in PKI, cryptography and secure communications</strong> — the same discipline behind AkroSecure's product-security and TLS/mTLS engineering work. AkroSecure is deliberately brand-first: no instructor names or portraits are published, and the course is judged on its syllabus, its labs and its rigour.</div>
+<div class="note-box" style="margin-top:14px;">The course is built by a <strong>security principal specialising in PKI, cryptography and secure communications</strong> — the same discipline behind AkroSecure's product-security and TLS/mTLS engineering work. AkroSecure is deliberately brand-first: no instructor names or portraits are published, and the course is judged on its syllabus, its labs and its rigour.</div>
 
 ## Watch
 

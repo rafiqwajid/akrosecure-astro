@@ -9,6 +9,16 @@ export async function getStaticPaths() {
 
 const { course } = Astro.props;
 const { Content } = await render(course);
+const lessons = (await getCollection('lessons'))
+  .filter((l) => l.data.course === course.id)
+  .sort((a, b) => a.data.order - b.data.order);
+const modules = [...new Map(lessons.map((l) => [l.data.module, l.data.moduleTitle])).entries()];
+const courseLive = course.data.status !== 'Coming soon' && lessons.length > 0;
+const firstLesson = lessons[0];
+// Course-introduction hero: renders only in the live (launch) state —
+// the pre-launch variant leaves introVideoId out of the frontmatter, and
+// the courseLive check keeps it hidden while the course is Coming soon.
+const introVideoId = courseLive ? course.data.introVideoId : undefined;
 ---
 <BaseLayout title={`${course.data.title} — AkroSecure Training`}>
   <main id="top">
@@ -17,7 +27,7 @@ const { Content } = await render(course);
         <p class="crumb"><a href="/">Home</a> / <a href="/training/">Training</a> / {course.data.shortTitle}</p>
         <h1>{course.data.title}</h1>
         <p class="lede">{course.data.lede}</p>
-        <span class="badge dev">{course.data.statusBadge}</span>
+        <span class={courseLive ? "badge now" : "badge dev"}>{course.data.statusBadge}</span>
       </div>
     </div>
     <section class="block">
@@ -27,11 +37,56 @@ const { Content } = await render(course);
             <div class="meta-cell"><div class="k">{m.label}</div><div class="v">{m.value}<span>{m.detail}</span></div></div>
           ))}
         </div>
+        {introVideoId && (
+          <div class="course-body course-intro">
+            <h2>Watch the course introduction{course.data.introVideoDuration ? ` (${course.data.introVideoDuration})` : ''}</h2>
+            <div class="video-embed">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${introVideoId}?rel=0`}
+                title={`${course.data.title} — course introduction`}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        )}
         <div class="course-body">
           <Content />
         </div>
+        {lessons.length > 0 && (
+          <div class="course-body">
+            <h2>Lessons</h2>
+            {modules.map(([mod, modTitle]) => (
+              <>
+                <h3>Module {mod} — {modTitle}</h3>
+                <ol class="syllabus">
+                  {lessons.filter((l) => l.data.module === mod).map((l) => (
+                    <li><span class="mn">{l.data.lesson}</span><div><h4><a href={`/training/${l.data.course}/${l.id}/`}>{l.data.title}</a></h4><p>{l.data.description} ({l.data.duration})</p></div></li>
+                  ))}
+                </ol>
+              </>
+            ))}
+          </div>
+        )}
       </div>
     </section>
+        {courseLive ? (
+        <section class="block" id="course-start" style="padding-top:26px;">
+          <div class="wrap">
+            <div class="contact-band">
+              <div class="contact-grid">
+                <div>
+                  <h2>Start the course</h2>
+                  <p class="intro">The course is open and free. Work through the lessons in order, at your own pace — each lesson is a short video with a text version and a browser exercise.</p>
+                  <p class="intro" style="margin-top:14px;"><a class="btn" href={`/training/${firstLesson.data.course}/${firstLesson.id}/`}>Start with Lesson {firstLesson.data.lesson}</a></p>
+                  <p class="intro" style="margin-top:14px;"><a href="/training/" style="font-weight:700;">← Back to the training catalogue</a></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        ) : (
         <section class="block" id="course-register" style="padding-top:26px;">
           <div class="wrap">
             <div class="contact-band">
@@ -64,7 +119,9 @@ const { Content } = await render(course);
               </div>
             </div>
           </div>
-        </section>  </main>
+        </section>
+        )}
+  </main>
   <script>
     import '../../scripts/register.js';
   </script>

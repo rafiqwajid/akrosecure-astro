@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  const courses = await getCollection('courses');
+  return lessons.map((lesson) => {
+    const course = courses.find((c) => c.id === lesson.data.course);
+    const siblings = lessons
+      .filter((l) => l.data.course === lesson.data.course)
+      .sort((a, b) => a.data.order - b.data.order);
+    const idx = siblings.findIndex((l) => l.id === lesson.id);
+    return {
+      params: { course: lesson.data.course, lesson: lesson.id },
+      props: {
+        lesson,
+        course,
+        prev: idx > 0 ? siblings[idx - 1] : null,
+        next: idx < siblings.length - 1 ? siblings[idx + 1] : null,
+      },
+    };
+  });
+}
+
+const { lesson, course, prev, next } = Astro.props;
+const { Content } = await render(lesson);
+// Launch switch: while videoId is still a VIDEO_ID placeholder the page
+// shows a "publishes at launch" panel and keeps the lesson text hidden.
+// Replacing the placeholder with the real YouTube ID publishes the lesson.
+const videoLive = !lesson.data.videoId.startsWith('VIDEO_ID');
+const courseTitle = course ? course.data.title : lesson.data.course;
+const courseShort = course ? course.data.shortTitle : lesson.data.course;
+---
+<BaseLayout title={`Lesson ${lesson.data.lesson}: ${lesson.data.title} — ${courseTitle} — AkroSecure Training`}>
+  <main id="top">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Home</a> / <a href="/training/">Training</a> / <a href={`/training/${lesson.data.course}/`}>{courseShort}</a> / Lesson {lesson.data.lesson}</p>
+        <h1>Lesson {lesson.data.lesson}: {lesson.data.title}</h1>
+        <p class="lede">{lesson.data.description}</p>
+        <p class="lesson-meta">Module {lesson.data.module} — {lesson.data.moduleTitle} · Video {lesson.data.duration} · Free</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap narrow">
+        {videoLive ? (
+          <div class="video-embed">
+            <iframe
+              src={`https://www.youtube-nocookie.com/embed/${lesson.data.videoId}?rel=0`}
+              title={`Lesson ${lesson.data.lesson}: ${lesson.data.title}`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+          </div>
+        ) : (
+          <div class="video-ph" role="img" aria-label="Video placeholder: this lesson's video publishes at launch">
+            <span class="play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M6 4 L16 10 L6 16 Z" fill="currentColor"/></svg></span>
+            <strong>This lesson's video publishes at launch</strong>
+            <p>{courseTitle} is in development. Register interest on the <a href={`/training/${lesson.data.course}/#course-register`}>course page</a> and you will be told first when the course opens.</p>
+          </div>
+        )}
+        {videoLive && (
+          <div class="course-body">
+            <Content />
+          </div>
+        )}
+        <nav class="lesson-nav" aria-label="Lesson navigation">
+          {prev ? <a href={`/training/${prev.data.course}/${prev.id}/`}>← Lesson {prev.data.lesson}: {prev.data.title}</a> : <span class="spacer"></span>}
+          {next ? <a href={`/training/${next.data.course}/${next.id}/`}>Lesson {next.data.lesson}: {next.data.title} →</a> : <a href={`/training/${lesson.data.course}/`}>Back to the course page →</a>}
+        </nav>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

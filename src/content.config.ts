@@ -28,7 +28,12 @@ const insights = defineCollection({
 // grid on the course page itself (the two wordings differ on the live site,
 // so both are kept). statusBadge is the pill under the page title, e.g.
 // "Coming soon — in development". shortTitle is the short name used in the
-// breadcrumb, e.g. "Practical PKI, Certificates & TLS".
+// breadcrumb, e.g. "Practical PKI, Certificates & TLS". introVideoId is
+// the optional YouTube ID of a course-introduction video shown as a hero
+// embed at the top of the course page; it renders only while the course
+// is live (status not "Coming soon"), so the pre-launch variant simply
+// leaves the field out. introVideoDuration is the short label shown in
+// the embed heading, e.g. "79 seconds".
 const courses = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/courses' }),
   schema: z.object({
@@ -39,9 +44,35 @@ const courses = defineCollection({
     statusBadge: z.string(),
     shortTitle: z.string(),
     lede: z.string(),
+    order: z.number().optional(),
+    introVideoId: z.string().optional(),
+    introVideoDuration: z.string().optional(),
     cardMeta: z.array(metaCell),
     pageMeta: z.array(metaCell),
   }),
 });
 
-export const collections = { insights, courses };
+// Lessons = individual lessons inside a course (currently TLS &
+// Certificates Basics). One file per lesson in src/content/lessons;
+// pages are generated at /training/<course>/<lesson-file>/. videoId is
+// the YouTube video ID; while it still holds a VIDEO_ID placeholder the
+// lesson page shows a "publishes at launch" panel instead of the player,
+// and the full lesson text stays hidden. Replacing the placeholders with
+// real IDs (and flipping the course status) is the launch step.
+const lessons = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/lessons' }),
+  schema: z.object({
+    course: z.string(),
+    module: z.number(),
+    moduleTitle: z.string(),
+    lesson: z.string(),
+    order: z.number(),
+    title: z.string(),
+    description: z.string(),
+    duration: z.string(),
+    videoId: z.string(),
+    exerciseTitle: z.string().optional(),
+  }),
+});
+
+export const collections = { insights, courses, lessons };

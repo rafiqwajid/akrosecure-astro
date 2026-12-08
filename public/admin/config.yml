@@ -1,16 +1,13 @@
 # Decap CMS configuration for AkroSecure.
 #
-# BEFORE THIS WORKS, the owner must fill in the two placeholders below:
-#   1. `repo:` — your GitHub username and the repository name, e.g.
-#      repo: rafiqwajid/akrosecure-astro
-#   2. `base_url:` — the URL of the OAuth proxy Worker (see oauth-proxy/),
-#      e.g. base_url: https://akrosecure-decap-oauth.rafiqwajid.workers.dev
-#      (the Worker subdomain is your own; use the real one from the dashboard)
-#   3. Register a GitHub OAuth App whose "Authorization callback URL" is
-#      <base_url>/callback, and store its client ID + secret in the Worker.
-#      See OWNER_CHECKLIST.md, steps 2–4. Until then, the admin login cannot
-#      be tested — and the GitHub web editor (edit the .md files directly)
-#      works as a fallback with no extra setup.
+# The two values below are already filled in (owner's GitHub username
+# rafiqwajid; OAuth proxy Worker name akrosecure-decap-oauth, to be created
+# per OWNER_CHECKLIST.md step 4). Still needed before the admin login works:
+# register a GitHub OAuth App whose "Authorization callback URL" is
+# <base_url>/callback, and store its client ID + secret in the Worker.
+# See OWNER_CHECKLIST.md, steps 4–6. Until then, the admin login cannot
+# be tested — and the GitHub web editor (edit the .md files directly)
+# works as a fallback with no extra setup.
 backend:
   name: github
   repo: rafiqwajid/akrosecure-astro
@@ -65,3 +62,22 @@ collections:
           { label: "Detail", name: "detail", widget: "text" },
         ] }
       - { label: "Body", name: "body", widget: "markdown", hint: "About, what you will learn, prerequisites, syllabus, instructor, video. The syllabus list is raw HTML in the existing course — edit it in the raw editor if you change it." }
+
+  - name: "lessons"
+    label: "Course lessons"
+    folder: "src/content/lessons"
+    create: true
+    slug: "{{slug}}"
+    preview_path: "training/{{fields.course}}/{{slug}}"
+    fields:
+      - { label: "Course slug", name: "course", widget: "string", hint: "The course folder name, e.g. tls-certificates-basics." }
+      - { label: "Module number", name: "module", widget: "number", value_type: "int" }
+      - { label: "Module title", name: "moduleTitle", widget: "string" }
+      - { label: "Lesson number", name: "lesson", widget: "string", hint: "e.g. 2.1" }
+      - { label: "Order", name: "order", widget: "number", value_type: "int", hint: "Position in the course, 1 = first lesson." }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Short description", name: "description", widget: "text", hint: "One sentence. Shown under the lesson title and on the course page." }
+      - { label: "Video duration", name: "duration", widget: "string", hint: "e.g. 5:39" }
+      - { label: "YouTube video ID", name: "videoId", widget: "string", hint: "The ID from the YouTube URL. While this still says VIDEO_ID_…, the lesson page shows a 'publishes at launch' panel instead of the video." }
+      - { label: "Module exercise title", name: "exerciseTitle", widget: "string", required: false, hint: "Only on the last lesson of a module." }
+      - { label: "Body", name: "body", widget: "markdown", hint: "The text version of the lesson, check questions and (on a module's last lesson) the module exercise." }

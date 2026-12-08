@@ -298,3 +298,21 @@
 /* Insight card titles link to the post. */
 .insight h3 a{color:var(--ink);text-decoration:none}
 .insight h3 a:hover{color:var(--teal)}
+
+/* ---- Lesson pages (TLS & Certificates Basics) ---- */
+.video-embed{aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;background:#000}
+.video-embed iframe{width:100%;height:100%;border:0;display:block}
+.lesson-meta{margin-top:10px;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.lesson-nav{display:flex;justify-content:space-between;gap:16px;margin-top:40px;flex-wrap:wrap}
+.lesson-nav a{font-weight:700}
+.lesson-nav .spacer{flex:1}
+.exercise-box{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--radius);padding:22px 24px}
+.exercise-box h3{margin-top:0}
+.course-body h3{font-family:"Archivo",sans-serif;font-size:20px;margin-top:30px}
+.course-body ol{margin:10px 0 0 22px;color:var(--ink-2);font-size:16.5px;max-width:52em}
+.course-body ol li{margin-top:7px}
+.course-body code{font-family:"IBM Plex Mono",monospace;font-size:15px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
+.course-body details{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;max-width:52em}
+.course-body summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.course-body details p{margin-top:8px}
+.course-body blockquote{margin:14px 0;padding:4px 0 4px 18px;border-left:3px solid var(--teal);color:var(--ink-2);max-width:52em}

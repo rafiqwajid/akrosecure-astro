@@ -21,6 +21,6 @@ const badgeClass = course.data.status === 'Open for enrolment' ? 'badge now' : '
               </div>
               <div class="row">
                 <a class="btn small" href={`/training/${course.id}/`}>View the full course page</a>
-                <a class="btn small ghost" href="#register-interest">Register interest</a>
+                {course.data.status === 'Open for enrolment' ? <a class="btn small ghost" href={`/training/${course.id}/#course-start`}>Start the course</a> : <a class="btn small ghost" href="#register-interest">Register interest</a>}
               </div>
             </article>
