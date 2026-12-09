@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Sign in — AkroSecure Training"
+  description="Sign in to AkroSecure Training with Google, GitHub, LinkedIn or an email link — no password to create or remember. Lessons stay free without an account."
+>
+  <main id="top">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Home</a> / <a href="/training/">Training</a> / Sign in</p>
+        <h1>Sign in to track your learning</h1>
+        <p class="lede">An account is free, takes seconds, and exists for one reason: remembering which lessons you have finished. Every lesson stays free to read and watch without one.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap">
+        <div class="akro-signin-card" data-akro-signin>
+          <h2>Sign in</h2>
+          <p class="akro-sub">No password to create or remember. Choose an option below, or have a sign-in link emailed to you.</p>
+
+          <div class="akro-notice" data-akro-error role="alert" hidden></div>
+
+          <div class="akro-providers">
+            <a class="akro-provider" href="/auth/google" data-akro-provider="google">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+              Continue with Google
+            </a>
+            <a class="akro-provider" href="/auth/github" data-akro-provider="github">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              Continue with GitHub
+            </a>
+            <a class="akro-provider" href="/auth/linkedin" data-akro-provider="linkedin">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+              Continue with LinkedIn
+            </a>
+          </div>
+
+          <div class="akro-divider" aria-hidden="true">or</div>
+
+          <form class="akro-email" data-akro-email-form>
+            <label>Email address
+              <input type="email" name="email" autocomplete="email" required placeholder="you@example.com" />
+            </label>
+            <button class="btn" type="submit">Email me a sign-in link</button>
+            <div class="akro-complete-state" data-akro-email-status role="status"></div>
+          </form>
+
+          <div class="akro-sent" data-akro-email-sent hidden>
+            <h3>Check your inbox</h3>
+            <p>If that address can receive mail from us, a sign-in link is on its way. The link works once and expires shortly, so use it soon. If nothing arrives in a few minutes, check your spam folder, then try again.</p>
+          </div>
+
+          <p class="akro-fineprint">We store only your name, email address and lesson progress — never a password. Signing in with Google, GitHub or LinkedIn shares your name and email with us; nothing else. See the <a href="/privacy/">privacy notice</a> for the plain-language details. Prefer not to sign in? <a href="/training/tls-certificates-basics/">Start the course anyway</a> — it is free either way.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

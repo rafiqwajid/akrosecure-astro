@@ -1,0 +1,86 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// The course catalogue is embedded in the page at build time so the
+// dashboard can render progress from /api/me alone; /api/dashboard
+// data, when present, takes precedence (see accounts.js).
+const courses = (await getCollection('courses')).sort(
+  (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
+);
+const lessons = await getCollection('lessons');
+const catalogue = courses
+  .map((course) => ({
+    id: course.id,
+    title: course.data.title,
+    lessons: lessons
+      .filter((l) => l.data.course === course.id)
+      .sort((a, b) => a.data.order - b.data.order)
+      .map((l) => ({
+        id: l.id,
+        num: l.data.lesson,
+        title: l.data.title,
+        moduleTitle: l.data.moduleTitle,
+      })),
+  }))
+  .filter((c) => c.lessons.length > 0);
+---
+<BaseLayout
+  title="My learning — AkroSecure Training"
+  description="Your AkroSecure Training progress: lessons completed, where to continue, and your account details."
+>
+  <main id="top">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Home</a> / <a href="/training/">Training</a> / My learning</p>
+        <h1>My learning</h1>
+        <p class="lede">Your progress at a glance — pick up exactly where you left off.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap narrow" data-akro-dashboard>
+        <p class="akro-dash-loading" data-akro-dash-loading>Loading your learning…</p>
+
+        <div class="akro-dash-card akro-signedout-prompt" data-akro-dash-signedout hidden>
+          <h2>Sign in to see your progress</h2>
+          <p>Your completed lessons and next step live here once you sign in. Signing in is free and passwordless — and every lesson remains free to read and watch without an account.</p>
+          <div class="akro-dash-actions">
+            <a class="btn" href="/sign-in/?next=%2Fmy-learning%2F">Sign in</a>
+            <a class="btn ghost" href="/training/tls-certificates-basics/">Browse the course</a>
+          </div>
+        </div>
+
+        <div data-akro-dash-signedin hidden>
+          <div class="akro-dash-card" style="margin-top:0;">
+            <h2 data-akro-greeting>Welcome back</h2>
+            <p data-akro-account-line></p>
+            <div class="akro-dash-actions">
+              <button type="button" class="btn ghost" data-akro-signout>Sign out</button>
+            </div>
+          </div>
+
+          <div data-akro-courses></div>
+
+          <div class="akro-account-box">
+            <h3>Certificates</h3>
+            <p>Verifiable certificates of completion are planned for a later phase of AkroSecure Training. They are not available yet, so there is nothing to download here today — your progress above is what will count when they arrive.</p>
+          </div>
+
+          <div class="akro-account-box">
+            <h3>Your account and data</h3>
+            <p>We store only your name, email address and lesson progress. Read the <a href="/privacy/">privacy notice</a> for what that means in plain language.</p>
+            <p>To delete your account and all of your data, email <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a> from the address you signed in with. Self-serve deletion is planned for a later phase; until then, email is the way and we will confirm once it is done.</p>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="akro-dash-card akro-signedout-prompt">
+            <h2>JavaScript is off</h2>
+            <p>Progress tracking needs JavaScript to load your account. The course itself does not: <a href="/training/tls-certificates-basics/">start TLS &amp; Certificates Basics</a> — every lesson is free to read and watch.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+  </main>
+  <script type="application/json" id="akro-catalogue" set:html={JSON.stringify(catalogue)}></script>
+</BaseLayout>

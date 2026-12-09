@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/accounts.css';
 
 interface Props {
   title: string;
@@ -51,6 +52,9 @@ const ogImage = new URL('og-image.png', Astro.site).href;
           <a href="/training/">Training</a>
           <a href="/#about">About</a>
           <a class="btn small" href="/#contact">Contact</a>
+          <span class="akro-account" data-akro-account>
+            <a class="akro-signin-link" href="/sign-in/">Sign in</a>
+          </span>
         </nav>
       </div>
     
@@ -93,8 +97,16 @@ const ogImage = new URL('og-image.png', Astro.site).href;
         </div>
       </div>
     
+    <script is:inline>
+      // Accounts API base. Empty = same origin (production, where the
+      // accounts Worker serves /api and /auth alongside the site).
+      // For local development against a separately running Worker, set
+      // this to that origin, e.g. 'http://localhost:8787'.
+      window.__AKRO_API_BASE__ = window.__AKRO_API_BASE__ || '';
+    </script>
     <script>
       import '../scripts/nav.js';
+      import '../scripts/accounts.js';
     </script>
   </body>
 </html>

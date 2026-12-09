@@ -39,7 +39,7 @@ const courseShort = course ? course.data.shortTitle : lesson.data.course;
         <p class="crumb"><a href="/">Home</a> / <a href="/training/">Training</a> / <a href={`/training/${lesson.data.course}/`}>{courseShort}</a> / Lesson {lesson.data.lesson}</p>
         <h1>Lesson {lesson.data.lesson}: {lesson.data.title}</h1>
         <p class="lede">{lesson.data.description}</p>
-        <p class="lesson-meta">Module {lesson.data.module} — {lesson.data.moduleTitle} · Video {lesson.data.duration} · Free</p>
+        <p class="lesson-meta">Module {lesson.data.module} — {lesson.data.moduleTitle} · Video {lesson.data.duration} · Free <span class="akro-done-badge" data-akro-completed-badge hidden>✓ Completed</span></p>
       </div>
     </div>
     <section class="block">
@@ -64,6 +64,20 @@ const courseShort = course ? course.data.shortTitle : lesson.data.course;
         {videoLive && (
           <div class="course-body">
             <Content />
+          </div>
+        )}
+        {videoLive && (
+          <div class="akro-complete-bar" data-akro-lesson data-course={lesson.data.course} data-lesson={lesson.id}>
+            <p class="akro-complete-signedout" data-akro-complete-signedout>
+              Finished this lesson? <a href={`/sign-in/?next=${encodeURIComponent(`/training/${lesson.data.course}/${lesson.id}/`)}`}>Sign in to track your progress</a> — the lesson stays free either way.
+            </p>
+            <div class="akro-complete-signedin" data-akro-complete-signedin hidden>
+              <button type="button" class="btn ghost akro-complete-btn" data-akro-complete-btn aria-pressed="false">
+                <span class="akro-complete-tick" aria-hidden="true">✓</span>
+                <span data-akro-complete-label>Mark complete</span>
+              </button>
+              <span class="akro-complete-state" data-akro-complete-state role="status"></span>
+            </div>
           </div>
         )}
         <nav class="lesson-nav" aria-label="Lesson navigation">
