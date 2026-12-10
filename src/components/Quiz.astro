@@ -1,0 +1,738 @@
+---
+// Interactive lesson quiz (pilot, 2026-12-09; frame fix + dual feedback
+// modes, 2026-12-09 evening; learning-feedback layers — per-question
+// Review pointers, end-of-quiz "Worth another look" summary, and a
+// result-matched closing line — added 2026-12-09).
+//
+// Two feedback modes:
+// - "instant" (production default): tapping an option immediately shows
+//   the verdict + explanation; all questions visible on the page.
+// - "check": one question at a time; tapping selects (can be changed),
+//   a "Check answer" button reveals the verdict + explanation, then a
+//   "Next" button moves on. Progress bar + dots show position.
+// The mode is set by data-mode on the root; the pilot preview toggles it
+// via an "akro-quiz-mode" CustomEvent. Production pages use the default.
+//
+// Frame note: questions use <section> + <h3>, NOT <fieldset>/<legend>.
+// Browsers render a <legend> straddling the fieldset's top border, which
+// put multi-line question headings half outside the card on mobile.
+//
+// Final scores attempt to save for signed-in learners via
+// POST /api/quiz-score (accounts Worker; see the reviewed Worker patch).
+// Signed-out learners get the full quiz; nothing is stored.
+interface QuizQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  // Short topic label used in the end-of-quiz "Worth another look" list.
+  topic?: string;
+  // Where to re-learn the idea: an in-page anchor (lesson section) and,
+  // when known from the captions, the video moment in seconds.
+  review?: { label: string; anchor: string; videoSeconds?: number };
+}
+interface Props {
+  quiz: {
+    title: string;
+    intro?: string;
+    course: string;
+    lesson: string;
+    videoId?: string;
+    nextLessonLabel?: string;
+    questions: QuizQuestion[];
+  };
+  // Production default feedback mode; the pilot preview toggles it live.
+  defaultMode?: 'instant' | 'check';
+}
+const { quiz, defaultMode = 'instant' } = Astro.props;
+const videoTime = (s: number) =>
+  Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const total = quiz.questions.length;
+const introCheck =
+  'One question at a time. Pick an answer — you can change it — then press "Check answer" to see whether it is correct, with a short explanation.';
+---
+
+<section
+  class="quiz"
+  data-quiz
+  data-mode={defaultMode}
+  data-course={quiz.course}
+  data-lesson={quiz.lesson}
+  data-total={total}
+  data-next-lesson={quiz.nextLessonLabel ?? ''}
+  aria-labelledby="quiz-heading"
+>
+  <h2 id="quiz-heading">{quiz.title}</h2>
+  {
+    quiz.intro && (
+      <p class="quiz-intro" data-quiz-intro data-intro-check={introCheck}>
+        {quiz.intro}
+      </p>
+    )
+  }
+  <div class="quiz-progress" data-quiz-progress hidden>
+    <div class="quiz-progress-track" aria-hidden="true">
+      <span class="quiz-progress-fill" data-progress-fill></span>
+    </div>
+    <div class="quiz-dots" data-progress-dots aria-hidden="true">
+      {quiz.questions.map(() => <span class="quiz-dot" />)}
+    </div>
+  </div>
+  <p class="quiz-score" data-quiz-score>Score: 0 of {total} answered · 0 correct</p>
+  <p class="quiz-live" data-quiz-live aria-live="polite" role="status"></p>
+
+  {
+    quiz.questions.map((q, qi) => (
+      <section
+        class="quiz-q"
+        data-question
+        data-correct={q.correctIndex}
+        data-topic={q.topic ?? ''}
+        data-review-anchor={q.review?.anchor ?? ''}
+        data-review-label={q.review?.label ?? ''}
+        aria-labelledby={`quiz-${q.id}-head`}
+      >
+        <h3 class="quiz-qhead" id={`quiz-${q.id}-head`} tabindex="-1">
+          <span class="quiz-qnum">
+            Question {qi + 1} of {total}
+          </span>
+          {q.question}
+        </h3>
+        <div class="quiz-options">
+          {q.options.map((opt, oi) => (
+            <button type="button" class="quiz-opt" data-option={oi} aria-pressed="false">
+              <span class="quiz-opt-letter" aria-hidden="true">
+                {String.fromCharCode(65 + oi)}
+              </span>
+              <span>{opt}</span>
+            </button>
+          ))}
+        </div>
+        <div class="quiz-actions" data-actions hidden>
+          <button type="button" class="btn quiz-check" data-check disabled>
+            Check answer
+          </button>
+          <button type="button" class="btn quiz-next" data-next hidden>
+            {qi === total - 1 ? 'See result' : 'Next question →'}
+          </button>
+        </div>
+        <div class="quiz-feedback" data-feedback hidden>
+          <p class="quiz-verdict" data-verdict />
+          <p class="quiz-explanation">{q.explanation}</p>
+          {
+            q.review && (
+              <p class="quiz-review" data-review>
+                <strong>Review:</strong>{' '}
+                <a href={`#${q.review.anchor}`}>{q.review.label}</a>
+                {quiz.videoId && q.review.videoSeconds !== undefined && (
+                  <>
+                    {' · '}
+                    <a
+                      href={`https://www.youtube.com/watch?v=${quiz.videoId}&t=${q.review.videoSeconds}s`}
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      watch from {videoTime(q.review.videoSeconds)}
+                    </a>
+                  </>
+                )}
+              </p>
+            )
+          }
+        </div>
+      </section>
+    ))
+  }
+
+  <div class="quiz-result" data-quiz-result hidden>
+    <p class="quiz-result-line" data-result-line />
+    <p class="quiz-closing" data-closing />
+    <div class="quiz-revisit" data-revisit hidden>
+      <p class="quiz-revisit-head">Worth another look:</p>
+      <ul class="quiz-revisit-list" data-revisit-list />
+    </div>
+    <p class="quiz-revisit-none" data-revisit-none hidden>
+      Nothing to revisit — every topic in this lesson is in place.
+    </p>
+    <p class="quiz-save-status" data-save-status aria-live="polite" />
+    <button type="button" class="btn ghost" data-quiz-retake>Try again</button>
+  </div>
+  <noscript>
+    <p class="quiz-noscript">
+      This quiz needs JavaScript to check your answers. The lesson above
+      covers every answer — re-read the five steps and the handshake
+      section to check yourself.
+    </p>
+  </noscript>
+</section>
+
+<style>
+  .quiz {
+    margin-top: 44px;
+  }
+  .quiz h2 {
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+  }
+  .quiz-intro {
+    margin-top: 12px;
+    color: var(--ink-2);
+    font-size: 17px;
+    max-width: 52em;
+  }
+  .quiz-progress {
+    margin-top: 16px;
+  }
+  .quiz-progress-track {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--teal);
+    transition: width 0.25s ease;
+  }
+  .quiz-dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .quiz-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    background: transparent;
+  }
+  .quiz-dot.is-current {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .quiz-dot.is-right {
+    border-color: var(--teal);
+    background: var(--teal);
+  }
+  .quiz-dot.is-wrong {
+    border-color: var(--danger);
+    background: var(--danger);
+  }
+  .quiz-score {
+    margin-top: 14px;
+    font-weight: 700;
+    color: var(--navy-2);
+    font-size: 16px;
+  }
+  .quiz-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .quiz-q {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 20px;
+    margin: 22px 0 0;
+    box-sizing: border-box;
+  }
+  .quiz-qhead {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.35;
+    margin: 0;
+  }
+  .quiz-qhead:focus {
+    outline: none;
+  }
+  .quiz-qnum {
+    display: block;
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .quiz-opt {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    text-align: left;
+    font: inherit;
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: var(--ink);
+    background: var(--surface-2);
+    border: 1.5px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .quiz-opt:hover:not(:disabled) {
+    border-color: var(--teal);
+  }
+  .quiz-opt:focus-visible {
+    outline: 3px solid var(--amber);
+    outline-offset: 2px;
+  }
+  .quiz-opt:disabled {
+    cursor: default;
+    opacity: 0.92;
+  }
+  .quiz-opt.is-selected {
+    border-color: var(--navy-2);
+    background: var(--amber-soft);
+  }
+  .quiz-opt.is-selected .quiz-opt-letter {
+    border-color: var(--navy-2);
+    background: var(--navy-2);
+    color: #fff;
+  }
+  .quiz-opt-letter {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 1px;
+  }
+  .quiz-opt.is-correct {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .quiz-opt.is-correct .quiz-opt-letter {
+    border-color: var(--teal);
+    background: var(--teal);
+    color: #fff;
+  }
+  .quiz-opt.is-wrong {
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 8%, var(--surface));
+  }
+  .quiz-opt.is-wrong .quiz-opt-letter {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #fff;
+  }
+  .quiz-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  .quiz-actions .btn {
+    min-height: 44px;
+  }
+  .quiz-check:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .quiz-feedback {
+    margin-top: 14px;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+  .quiz-verdict {
+    font-weight: 800;
+    font-size: 16.5px;
+  }
+  .quiz-verdict.ok {
+    color: var(--teal-strong);
+  }
+  .quiz-verdict.no {
+    color: var(--danger);
+  }
+  .quiz-explanation {
+    margin-top: 6px;
+    color: var(--ink-2);
+    font-size: 16px;
+    max-width: 52em;
+  }
+  .quiz-review {
+    margin-top: 10px;
+    font-size: 15.5px;
+    color: var(--ink-2);
+  }
+  .quiz-review strong {
+    color: var(--teal-strong);
+  }
+  .quiz-review a {
+    font-weight: 700;
+  }
+  .quiz-result {
+    margin-top: 26px;
+    border: 1.5px solid var(--teal);
+    background: var(--teal-soft);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  .quiz-result-line {
+    font-family: "Archivo", system-ui, sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--navy-2);
+  }
+  .quiz-closing {
+    margin-top: 8px;
+    color: var(--ink);
+    font-size: 16.5px;
+    max-width: 52em;
+  }
+  .quiz-revisit {
+    margin-top: 14px;
+  }
+  .quiz-revisit-head {
+    font-weight: 800;
+    color: var(--navy-2);
+    font-size: 16.5px;
+  }
+  .quiz-revisit-list {
+    margin: 8px 0 0;
+    padding-left: 22px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+  .quiz-revisit-list li {
+    margin-top: 5px;
+  }
+  .quiz-revisit-list a {
+    font-weight: 700;
+  }
+  .quiz-revisit-none {
+    margin-top: 10px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+  .quiz-save-status {
+    margin-top: 8px;
+    color: var(--ink-2);
+    font-size: 15.5px;
+  }
+  .quiz-save-status a {
+    font-weight: 700;
+  }
+  .quiz-result .btn {
+    margin-top: 14px;
+  }
+  .quiz-noscript {
+    margin-top: 14px;
+    color: var(--ink-2);
+  }
+  @media (max-width: 560px) {
+    .quiz-q {
+      padding: 16px 14px;
+    }
+    .quiz-qhead {
+      font-size: 17px;
+    }
+    .quiz-opt {
+      padding: 11px 12px;
+      font-size: 16px;
+    }
+    .quiz-actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-quiz]').forEach((root) => {
+    const total = Number(root.getAttribute('data-total'));
+    const course = root.getAttribute('data-course');
+    const lesson = root.getAttribute('data-lesson');
+    const introEl = root.querySelector('[data-quiz-intro]');
+    const introInstant = introEl ? introEl.textContent : '';
+    const introCheck = introEl ? introEl.getAttribute('data-intro-check') : '';
+    const scoreEl = root.querySelector('[data-quiz-score]');
+    const liveEl = root.querySelector('[data-quiz-live]');
+    const progressEl = root.querySelector('[data-quiz-progress]');
+    const fillEl = root.querySelector('[data-progress-fill]');
+    const dots = root.querySelectorAll('.quiz-dot');
+    const resultEl = root.querySelector('[data-quiz-result]');
+    const resultLine = root.querySelector('[data-result-line]');
+    const closingEl = root.querySelector('[data-closing]');
+    const revisitEl = root.querySelector('[data-revisit]');
+    const revisitList = root.querySelector('[data-revisit-list]');
+    const revisitNone = root.querySelector('[data-revisit-none]');
+    const nextLesson = root.getAttribute('data-next-lesson') || '';
+    const saveStatus = root.querySelector('[data-save-status]');
+    const retakeBtn = root.querySelector('[data-quiz-retake]');
+    const questions = [...root.querySelectorAll('[data-question]')];
+
+    let mode = root.getAttribute('data-mode') === 'check' ? 'check' : 'instant';
+    let answered = 0;
+    let correct = 0;
+    let finished = false;
+    let current = 0; // check mode: visible question index
+    const selected = new Array(total).fill(-1);
+    const results = new Array(total).fill(null); // true/false once checked
+
+    function updateScore() {
+      scoreEl.textContent =
+        'Score: ' + answered + ' of ' + total + ' answered · ' + correct + ' correct';
+    }
+
+    function updateProgress() {
+      fillEl.style.width = Math.round((answered / total) * 100) + '%';
+      dots.forEach((d, i) => {
+        d.className =
+          'quiz-dot' +
+          (results[i] === true
+            ? ' is-right'
+            : results[i] === false
+              ? ' is-wrong'
+              : i === current && !finished
+                ? ' is-current'
+                : '');
+      });
+    }
+
+    async function saveScore() {
+      saveStatus.textContent = 'Saving your score…';
+      try {
+        const res = await fetch('/api/quiz-score', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json', 'X-Akro-Request': '1' },
+          body: JSON.stringify({ course, lesson, score: correct, total }),
+        });
+        if (res.ok) {
+          saveStatus.textContent = 'Score saved to your learning record.';
+        } else if (res.status === 401) {
+          saveStatus.innerHTML =
+            'Sign in to save your score and track your progress: <a href="/sign-in/">Sign in</a>.';
+        } else {
+          saveStatus.textContent =
+            'Your score is shown above. It could not be saved right now.';
+        }
+      } catch {
+        saveStatus.textContent =
+          'Your score is shown above. It could not be saved right now.';
+      }
+    }
+
+    function buildSummary() {
+      // Topics behind wrong answers, in question order, deduplicated.
+      const missed = [];
+      questions.forEach((qEl, i) => {
+        if (results[i] !== false) return;
+        const topic = qEl.getAttribute('data-topic') || 'Question ' + (i + 1);
+        if (!missed.some((m) => m.topic === topic)) {
+          missed.push({
+            topic,
+            anchor: qEl.getAttribute('data-review-anchor') || '',
+            label: qEl.getAttribute('data-review-label') || '',
+          });
+        }
+      });
+      revisitList.textContent = '';
+      missed.forEach((m) => {
+        const li = document.createElement('li');
+        if (m.anchor) {
+          const a = document.createElement('a');
+          a.href = '#' + m.anchor;
+          a.textContent = m.topic;
+          li.appendChild(a);
+          if (m.label) li.appendChild(document.createTextNode(' — ' + m.label));
+        } else {
+          li.textContent = m.topic;
+        }
+        revisitList.appendChild(li);
+      });
+      revisitEl.hidden = missed.length === 0;
+      revisitNone.hidden = missed.length !== 0;
+
+      let closing;
+      if (correct === total) {
+        closing =
+          'All ' + total + ' correct — the ideas in this lesson are in place.' +
+          (nextLesson ? ' You are ready for ' + nextLesson + '.' : '');
+      } else if (correct >= Math.ceil(total * 0.6)) {
+        closing =
+          'Solid — most of this lesson is in place. Firm up the topics below, ' +
+          'then move on when you are ready.';
+      } else {
+        closing =
+          'This lesson is worth another pass. Re-read or re-watch the sections ' +
+          'below, then retake the quiz — the ideas will click faster the second time.';
+      }
+      closingEl.textContent = closing;
+      return { missed, closing };
+    }
+
+    function finish() {
+      finished = true;
+      resultLine.textContent = 'You scored ' + correct + ' of ' + total + '.';
+      const summary = buildSummary();
+      resultEl.hidden = false;
+      liveEl.textContent =
+        'Quiz complete. You scored ' + correct + ' of ' + total + '. ' +
+        summary.closing +
+        (summary.missed.length
+          ? ' Worth another look: ' + summary.missed.map((m) => m.topic).join('; ') + '.'
+          : ' Nothing to revisit.');
+      updateProgress();
+      saveScore();
+    }
+
+    function reveal(qEl, qi, chosen) {
+      const correctIndex = Number(qEl.getAttribute('data-correct'));
+      const isRight = chosen === correctIndex;
+      qEl.querySelectorAll('[data-option]').forEach((b) => {
+        b.disabled = true;
+        b.classList.remove('is-selected');
+        const idx = Number(b.getAttribute('data-option'));
+        if (idx === correctIndex) b.classList.add('is-correct');
+        else if (idx === chosen) b.classList.add('is-wrong');
+      });
+      const verdict = qEl.querySelector('[data-verdict]');
+      verdict.textContent = isRight
+        ? 'Correct.'
+        : 'Not quite — the correct answer is highlighted.';
+      verdict.className = 'quiz-verdict ' + (isRight ? 'ok' : 'no');
+      qEl.querySelector('[data-feedback]').hidden = false;
+      results[qi] = isRight;
+      answered += 1;
+      if (isRight) correct += 1;
+      updateScore();
+      updateProgress();
+      liveEl.textContent =
+        'Question ' + (qi + 1) + ': ' + (isRight ? 'correct.' : 'not correct.') +
+        ' Score: ' + correct + ' correct of ' + answered + ' answered.';
+      return isRight;
+    }
+
+    function showCurrent(focusHead) {
+      questions.forEach((qEl, i) => {
+        qEl.hidden = mode === 'check' && (finished || i !== current);
+      });
+      updateProgress();
+      if (focusHead && mode === 'check' && !finished) {
+        questions[current].querySelector('.quiz-qhead').focus();
+      }
+    }
+
+    function reset(nextMode) {
+      mode = nextMode;
+      root.setAttribute('data-mode', mode);
+      answered = 0;
+      correct = 0;
+      finished = false;
+      current = 0;
+      selected.fill(-1);
+      results.fill(null);
+      resultEl.hidden = true;
+      closingEl.textContent = '';
+      revisitList.textContent = '';
+      revisitEl.hidden = true;
+      revisitNone.hidden = true;
+      saveStatus.textContent = '';
+      if (introEl) introEl.textContent = mode === 'check' ? introCheck : introInstant;
+      progressEl.hidden = mode !== 'check';
+      questions.forEach((qEl) => {
+        qEl.removeAttribute('data-answered');
+        qEl.querySelector('[data-feedback]').hidden = true;
+        qEl.querySelectorAll('[data-option]').forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('is-correct', 'is-wrong', 'is-selected');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        const actions = qEl.querySelector('[data-actions]');
+        actions.hidden = mode !== 'check';
+        const checkBtn = qEl.querySelector('[data-check]');
+        checkBtn.disabled = true;
+        checkBtn.hidden = false;
+        qEl.querySelector('[data-next]').hidden = true;
+      });
+      updateScore();
+      showCurrent(false);
+    }
+
+    questions.forEach((qEl, qi) => {
+      const checkBtn = qEl.querySelector('[data-check]');
+      const nextBtn = qEl.querySelector('[data-next]');
+      qEl.querySelectorAll('[data-option]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (results[qi] !== null) return;
+          const chosen = Number(btn.getAttribute('data-option'));
+          if (mode === 'instant') {
+            qEl.setAttribute('data-answered', '');
+            reveal(qEl, qi, chosen);
+            if (answered === total && !finished) finish();
+          } else {
+            selected[qi] = chosen;
+            qEl.querySelectorAll('[data-option]').forEach((b) => {
+              const on = Number(b.getAttribute('data-option')) === chosen;
+              b.classList.toggle('is-selected', on);
+              b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            });
+            checkBtn.disabled = false;
+            liveEl.textContent =
+              'Answer ' + String.fromCharCode(65 + chosen) +
+              ' selected. Press Check answer when you are ready.';
+          }
+        });
+      });
+      checkBtn.addEventListener('click', () => {
+        if (mode !== 'check' || selected[qi] < 0 || results[qi] !== null) return;
+        qEl.setAttribute('data-answered', '');
+        reveal(qEl, qi, selected[qi]);
+        checkBtn.hidden = true;
+        nextBtn.hidden = false;
+        nextBtn.focus();
+      });
+      nextBtn.addEventListener('click', () => {
+        if (mode !== 'check') return;
+        if (qi === total - 1) {
+          finish();
+          showCurrent(false);
+          resultEl.scrollIntoView({ block: 'nearest' });
+        } else {
+          current = qi + 1;
+          showCurrent(true);
+        }
+      });
+    });
+
+    retakeBtn.addEventListener('click', () => {
+      reset(mode);
+      liveEl.textContent = 'Quiz reset. All questions are ready to answer again.';
+      if (mode === 'check') questions[0].querySelector('.quiz-qhead').focus();
+      else root.querySelector('[data-option]').focus();
+    });
+
+    root.addEventListener('akro-quiz-mode', (e) => {
+      const next = e.detail === 'check' ? 'check' : 'instant';
+      reset(next);
+      liveEl.textContent =
+        next === 'check'
+          ? 'Select-then-check mode. One question at a time.'
+          : 'Instant feedback mode. All questions are shown.';
+    });
+
+    reset(mode);
+  });
+</script>
