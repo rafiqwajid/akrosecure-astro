@@ -21,7 +21,7 @@ five, and the fourth — the handshake — is why this course exists.
 website. Computers route traffic by numbers, called IP addresses, so
 your browser first translates the name into a number.
 
-**Step 2: the lookup.** That translation is done by DNS, the Domain
+<span id="step-2-lookup"></span>**Step 2: the lookup.** That translation is done by DNS, the Domain
 Name System — the internet's phone book: give it a name, it returns
 the number. Your computer remembers recent answers for a while, which
 is why repeat visits feel instant. With the number in hand, your
@@ -36,7 +36,7 @@ does not identify the site. Your browser opens a connection using
 rules called TCP: like dialling and hearing the other end pick up.
 Nothing has been said yet, but the line is open.
 
-**Step 4: the handshake.** Before any page content travels, your
+<span id="step-4-handshake"></span>**Step 4: the handshake.** Before any page content travels, your
 browser and the server hold a short opening conversation called the
 TLS handshake. TLS — Transport Layer Security — is the technology
 behind the "S" in HTTPS: Secure as in a secure channel, not a secure
@@ -58,7 +58,7 @@ Plain HTTP — loading pages without TLS — is like a postcard: anyone
 with access to the path can read it and change it undetected. Whether
 anyone does depends on who can observe that path: the weakness is
 constant, the risk varies. HTTPS is like a sealed, tamper-evident
-envelope. But the envelope has limits. The network still sees the
+envelope. <span id="envelope-limits"></span>But the envelope has limits. The network still sees the
 destination it must deliver to, plus clues such as timing and amount
 of data, and often the site name from the lookup or setup unless
 those are separately encrypted. And the site itself opens the
@@ -84,10 +84,10 @@ handshake protects data on each protected connection — not the safety
 of the content delivered. Those requests and responses use rules
 called HTTP; HTTP inside a TLS connection is HTTPS.
 
-So here is the whole journey in one breath. Your browser turns a name
+<span id="five-steps-recap"></span>So here is the whole journey in one breath. Your browser turns a name
 into a number, opens a connection, holds a handshake that checks the
 endpoint's identity for that address and sets up protected
-communication, and only then loads the page. A secure-connection
+communication, and only then loads the page. <span id="secure-indicator"></span>A secure-connection
 indicator means step 4 succeeded for that connection — a report about
 the channel, not a verdict that the site is honest or its content
 safe. Next, what that protection covers, and what it does not.
@@ -107,45 +107,3 @@ there; Module 2 opens it properly.
 at the left end of the address bar. Chrome: sliders icon → "Connection
 is secure". Edge: padlock/site-information icon → "Connection is
 secure". Firefox: padlock → "Connection secure".*
-
-## Check your understanding
-
-**1. Put these in the order they happen: the page loads; you type the
-address; the TLS handshake; the browser looks up the IP address; the
-connection opens.**
-<details>
-<summary>Answer</summary>
-
-you type the address, the browser looks up the IP address
-(DNS), the connection opens, the TLS handshake runs, and only then does
-the page load.
-
-</details>
-
-**2. What two jobs does the TLS handshake do?**
-<details>
-<summary>Answer</summary>
-
-it establishes keys so the conversation is protected in
-transit — visible only to the endpoints, with tampering detected —
-and the endpoint proves it holds the private key matching a
-certificate your browser accepts for that exact address. The
-certificate alone is not the proof; the matching private key is.
-
-</details>
-
-**3. Your browser says "Connection is secure." What does that tell you —
-and what does it not tell you?**
-<details>
-<summary>Answer</summary>
-
-it tells you the handshake succeeded for that connection —
-the channel is protected in transit and the endpoint proved it holds
-the private key for a certificate your browser accepted for that
-address. It does not tell you the website itself is honest, its
-content is safe, or that data is safe on a compromised device or
-server. That distinction is the subject of Lesson 1.3.
-
----
-
-</details>
