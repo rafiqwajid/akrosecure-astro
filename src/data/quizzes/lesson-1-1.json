@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-1-1",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "The name becomes a number first (DNS), the connection opens to that number, the handshake runs before any page content travels, and only then does the page load. One option puts the page before the handshake — on an HTTPS site, no page content travels until the handshake has completed. That option also opens the connection before the DNS lookup, which cannot happen: the browser needs the IP address before it can connect to anything. (On repeat visits browsers can overlap a little of the page request with the handshake using early data; this question describes a first, full connection, as the lesson does.)",
+      "id": "q1",
+      "options": [
+        "You type the address → the connection opens → the browser looks up the IP address → the page loads → the TLS handshake runs",
+        "You type the address → the browser looks up the IP address (DNS) → the connection opens → the TLS handshake runs → the page loads",
+        "You type the address → the TLS handshake runs → the browser looks up the IP address → the connection opens → the page loads",
+        "The browser looks up the IP address → you type the address → the connection opens → the TLS handshake runs → the page loads"
+      ],
+      "question": "Which order do these steps happen in when you open a website for the first time?",
+      "topic": "The five steps, in order",
+      "review": {
+        "label": "The five steps in one breath (lesson recap)",
+        "anchor": "five-steps-recap",
+        "videoSeconds": 315
+      }
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "The handshake protects the journey, not the data at rest, and it never judges a site's honesty. The certificate alone is not the proof — certificates are public. The proof is that the endpoint holds the matching private key. Hiding your destination is tempting to believe, but the network still sees where your traffic is delivered; HTTPS does not hide where the traffic goes.",
+      "id": "q2",
+      "options": [
+        "It encrypts the page content stored on the server's disk so the data stays protected at rest, and it checks that the website is honest and its content is safe to download.",
+        "It downloads the site's certificate to your browser and stores your password securely on the server, so signing in is faster and safer the next time you visit the site.",
+        "It sets up keys so the conversation is protected in transit (endpoints only, tampering detected), and the endpoint proves it holds the private key for an accepted certificate for that address.",
+        "It hides your IP address from the website so the site cannot tell where you are connecting from, and it blocks malicious content from loading into the page while you are browsing it."
+      ],
+      "question": "What two jobs does the TLS handshake do?",
+      "topic": "The handshake's two jobs",
+      "review": {
+        "label": "Step 4: the handshake",
+        "anchor": "step-4-handshake",
+        "videoSeconds": 118
+      }
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "The indicator is a report about the channel, not a verdict on the site. Saying your data is invisible to the website itself goes too far: the site opens the envelope — encryption hides what you send from observers on the path, not from the recipient. And the handshake protects data in transit, not data on a compromised device or server.",
+      "id": "q3",
+      "options": [
+        "The channel is protected in transit, and the endpoint proved it holds the private key for a certificate your browser accepted for this address. It does not vouch for the site's honesty or content safety.",
+        "The website has been checked and verified as trustworthy, and everything it serves — its pages, files, and downloads — has been confirmed safe for you to open, read, download, and use.",
+        "Everything you send and receive is invisible to everyone who might observe the connection, including the website itself, which cannot read the information you send to it over the connection.",
+        "Your device is protected from malware and other attacks for as long as you stay connected to this site, so nothing harmful can reach it while the page is open in your browser."
+      ],
+      "question": "Your browser says “Connection is secure.” What does that tell you?",
+      "topic": "What “Connection is secure” tells you",
+      "review": {
+        "label": "What the secure-connection indicator means (lesson recap)",
+        "anchor": "secure-indicator",
+        "videoSeconds": 333
+      }
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "DNS is a phone book, not an identity check. A wrong or manipulated answer could point your browser at the wrong computer. Catching that is the handshake's job in step 4: the endpoint must prove it holds the private key for a certificate your browser accepts for the address you asked for. Proof of identity describes the handshake's job, not DNS's.",
+      "id": "q4",
+      "options": [
+        "Proof that the computer at that number really is the website you wanted.",
+        "A certificate proving the site's identity.",
+        "An encrypted copy of the page, ready to display.",
+        "The IP address (the number) for the name you typed. It says where to connect — not whom to trust."
+      ],
+      "question": "In step 2, what does the DNS lookup actually give your browser?",
+      "topic": "What DNS gives you",
+      "review": {
+        "label": "Step 2: the lookup",
+        "anchor": "step-2-lookup",
+        "videoSeconds": 37
+      }
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "HTTPS is a sealed, tamper-evident envelope: the contents are protected in transit, but the delivery information is not hidden. “Completely invisible” is the oversimplified version to avoid — the network must know where to deliver your traffic, and timing and volume remain visible. And it is the content that is protected, not the destination.",
+      "id": "q5",
+      "options": [
+        "The full text of every page you read, every message you send, and every password or payment detail you type into the site for as long as the connection stays open.",
+        "The destination your traffic is delivered to, plus timing and volume clues — and often the site name, unless the lookup and setup are separately encrypted.",
+        "Nothing at all — HTTPS hides your connection completely, so no observer on the network can tell that you are communicating or where with.",
+        "Only the content of the pages you read — the network can see what the pages say, but not which site you visited or where your traffic went."
+      ],
+      "question": "Which of these can the network still see when you use HTTPS?",
+      "topic": "What HTTPS does not hide",
+      "review": {
+        "label": "The envelope's limits — what the network still sees",
+        "anchor": "envelope-limits",
+        "videoSeconds": 202
+      }
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "Kkz_FsVMDGc",
+  "nextLessonLabel": "Lesson 1.2"
+}
