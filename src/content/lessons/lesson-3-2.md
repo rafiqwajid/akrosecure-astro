@@ -21,7 +21,7 @@ read it. Three are most likely; a fourth is worth
 recognizing. Throughout, keep one principle in view: these
 warnings concern verifying identity — not weak encryption.
 
-The page's shape: a headline, a short explanation, and an
+<span id="warning-headline"></span>The page's shape: a headline, a short explanation, and an
 "Advanced" button. The headline is the same across these
 problems, so it alone does not tell you which one you have.
 Behind "Advanced" sits the error code — reading it is the
@@ -53,7 +53,7 @@ Most often the cause is a missed renewal. Since dates are
 judged by your clock, your clock may be the culprit; Lesson
 3.3 shows how to tell.
 
-**Warning two: name mismatch.** The name check failed. The
+<span id="name-mismatch"></span>**Warning two: name mismatch.** The name check failed. The
 certificate may be entirely genuine — but issued for a
 different address than the one you typed. A certificate
 authenticates the names listed in it, and only those. Chrome
@@ -69,12 +69,12 @@ bar. The encryption could be sound; you would be encrypting
 to whoever holds a certificate for some other name —
 misconfiguration, misdirection, or impostor. Identity again.
 
-**Warning three: untrusted issuer.** The path check failed:
+<span id="untrusted-issuer"></span>**Warning three: untrusted issuer.** The path check failed:
 no path could be built to a root the browser is configured to
 trust. Chrome shows
 NET::ERR_CERT_AUTHORITY_INVALID. Firefox shows
 SEC_ERROR_UNKNOWN_ISSUER, or, when the site's certificate
-signed itself, ERROR_SELF_SIGNED_CERT. One code family,
+signed itself, ERROR_SELF_SIGNED_CERT. <span id="authority-causes"></span>One code family,
 several causes. The certificate may be self-signed: the site
 issued it to itself.
 It may chain to a private or internal CA whose root this
@@ -91,7 +91,7 @@ configured to trust. Even trusted roots are self-signed —
 trusted because they arrived through a trusted route. Lesson
 3.3 covers responses.
 
-**A fourth warning, less common: revoked.** Revocation is a
+<span id="revoked-warning"></span>**A fourth warning, less common: revoked.** Revocation is a
 CA cancelling a certificate before expiry — its private key
 was exposed, say, or it was issued in error. In date,
 correctly named, properly chained — yet rejected, because its
@@ -147,63 +147,3 @@ test pages.
 *badssl.com is a purpose-built test site for exactly this. Never
 type real passwords or payment details on any warning page,
 including test pages.*
-
-## Check your understanding
-
-**1. The headline says "Your connection is not private". Which
-check failed?**
-<details>
-<summary>Answer</summary>
-
-the headline alone does not say — it is the same across
-these problems. Open "Advanced" and read the code: a date code
-means a validity period is out of date, a name code means the
-certificate covers a different address, an authority or issuer
-code means no path to a trusted root could be built, and a
-revoked code means the issuer has withdrawn the certificate.
-
-</details>
-
-**2. A site's certificate covers example.com, but you typed
-www.example.com, and a warning appears. Which warning is this, and
-what code would Chrome show?**
-<details>
-<summary>Answer</summary>
-
-the name-mismatch warning — the certificate was issued for
-a different address than the one you typed. Chrome shows
-NET::ERR_CERT_COMMON_NAME_INVALID; Firefox shows
-SSL_ERROR_BAD_CERT_DOMAIN.
-
-</details>
-
-**3. What is a self-signed certificate, and why does it trigger a
-warning even though it can encrypt?**
-<details>
-<summary>Answer</summary>
-
-a certificate a site issued to itself, so it chains to no
-trust anchor the browser is configured to trust. It is not
-automatically insecure — the encryption can be perfectly sound.
-The warning is about identity: the browser cannot verify who it
-is talking to. Note that trusted roots are also self-signed;
-they are trusted because they arrived through a trusted route
-and sit in the browser's store.
-
-</details>
-
-**4. A site loads with no warning. Does that prove its
-certificate has not been revoked?**
-<details>
-<summary>Answer</summary>
-
-no. Browsers generally consult revocation lists
-downloaded in the background — Chrome's CRLSets, Firefox's
-CRLite — rather than asking the CA live on every connection,
-and those lists do not cover every revocation instantly. A
-revoked warning, when it appears, is a strong signal; its
-absence is not proof.
-
----
-
-</details>

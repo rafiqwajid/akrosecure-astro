@@ -27,7 +27,7 @@ notices, but notices vary by provider and are not by themselves a
 reliable control. When all goes well, someone renews and deploys
 the replacement in time. Many ordinary events break that chain.
 
-Manual renewal fails in boring ways. The reminder pops up in a
+<span id="manual-renewal-fails"></span>Manual renewal fails in boring ways. The reminder pops up in a
 busy week and is dismissed. The person who set it up changes jobs
 and nobody inherits the task. A notice goes to an unread address.
 None of these need carelessness — only time. Shorter lifetimes
@@ -47,7 +47,7 @@ conversation with a CA — ordering, proving control, receiving the
 certificate, and repeating before expiry. People still set it up
 and handle exceptions, but nobody must remember each date.
 
-Here is the cycle. First, software acting for your website —
+<span id="acme-cycle"></span>Here is the cycle. First, software acting for your website —
 often an ACME client run by your host — orders a certificate for
 your domain. Second, it proves effective domain control: the CA
 sets a challenge, and the client answers it in a way only
@@ -66,7 +66,7 @@ separate step that must be verified. Fourth, the software repeats
 before expiry. A recent validation may be reused briefly, so not
 every renewal repeats every proof.
 
-The best-known example is Let's Encrypt, a nonprofit CA that does
+<span id="short-lifetimes"></span>The best-known example is Let's Encrypt, a nonprofit CA that does
 not charge for its certificates. Its defaults are valid for 90
 days, and it recommends renewing about every 60 days, leaving
 roughly a month to fix a failed renewal. The short lifetime is
@@ -89,7 +89,7 @@ use. Automation does not eliminate risk; it changes it from
 and verified". Hence Microsoft's automated rotation where
 possible, with scheduled renewals where not.
 
-Now the catch. "Set and forget" does not mean "set and ignore".
+<span id="set-and-forget-catch"></span>Now the catch. "Set and forget" does not mean "set and ignore".
 First, ownership and inventory: a named owner for each
 certificate, and a record of names covered, issuer, expiry, where
 it is served, renewal method, and owner. You cannot monitor a
@@ -108,7 +108,7 @@ monitoring is the independent check that replacement happened
 where it matters. You want both, with the alert early enough to
 fix a broken challenge, credential, or deployment.
 
-One more operational duty belongs here: revocation. Module 3
+<span id="revocation-response"></span>One more operational duty belongs here: revocation. Module 3
 introduced it from the visitor's side — a CA cancelling a
 certificate before expiry. From the owner's side, revocation is
 your emergency brake. If a private key is compromised, or a
@@ -134,60 +134,3 @@ by hand, or automatically? Then ask: if renewal silently failed,
 what would tell you, and how much time would remain? If you do
 not know, Lesson 4.3 closes that gap. The exercise after it shows
 you how to check the live expiry date yourself.
-
-## Check your understanding
-
-**1. Name two ordinary ways manual renewal fails.**
-<details>
-<summary>Answer</summary>
-
-any two of — a reminder is dismissed; the responsible
-person leaves and nobody inherits the task; a notice goes to an
-unread address. The thread is dependence on memory and handoffs
-every cycle, which shorter lifetimes make harder to sustain.
-
-</details>
-
-**2. In plain words, what does ACME do — and what does it not do?**
-<details>
-<summary>Answer</summary>
-
-ACME (Automatic Certificate Management Environment,
-RFC 8555) lets software order a certificate, prove effective
-control of the name through a CA challenge — HTTP-01 (a token
-served by the website), DNS-01 (a value in a DNS TXT record),
-or TLS-ALPN-01 (proof inside a TLS handshake) — and download
-the certificate, repeating before expiry. It does not prove legal
-identity for a domain-validated certificate, and downloading is
-not deploying: the certificate must be installed where
-connections terminate and verified live.
-
-</details>
-
-**3. Your host says renewal is automatic. What three things should
-still be true?**
-<details>
-<summary>Answer</summary>
-
-someone owns the automation and an inventory records what
-exists; independent monitoring checks the live served expiry date
-and alerts the owning team early enough to act; and renewal is
-verified — the live date moved forward on every endpoint visitors
-use, not only in a job log.
-
-</details>
-
-**4. A server's private key is suspected compromised. Renewing the
-certificate with the same key — enough?**
-<details>
-<summary>Answer</summary>
-
-no. Revoke the certificate through the CA, obtain a
-replacement built on a new key, deploy it everywhere the old
-certificate served, and verify it live. Browser revocation
-checking is best-effort, so act fast and treat short lifetimes
-as the backstop — not as a reason to wait.
-
----
-
-</details>

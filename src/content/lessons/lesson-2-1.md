@@ -27,18 +27,18 @@ standard format every browser can read. Real certificates
 carry extra technical fields, but we will read four
 statements, one at a time.
 
-**First, the names it covers.** A certificate lists the
+<span id="names-covered"></span>**First, the names it covers.** A certificate lists the
 domain names it is valid for. Ours covers two:
 maple-books.example and www.maple-books.example. Those are
 separate entries, even though they feel like one website. Visit an address that does not match the list, and
 the certificate does not cover you.
-Some certificates use a star name, such as star dot
+<span id="star-names"></span>Some certificates use a star name, such as star dot
 maple-books.example, matching exactly one level — www or
 shop — but not the bare name, and not deeper names such as
 a.b.maple-books.example. The address you typed must match
 the list, exactly or through that one-level star.
 
-**Second, who issued it.** Every certificate names its
+<span id="issuer-signature"></span>**Second, who issued it.** Every certificate names its
 issuer: the organization that carried out the checks required
 for that kind of certificate and signed the result. Ours was
 issued by a fictional issuer we will call Example Trust CA.
@@ -65,7 +65,7 @@ encryption suddenly became weak, and by itself it is not
 evidence the site was hacked. Lesson 2.3 explains why end
 dates exist.
 
-**Fourth, the site's public key.** A key, from Lesson 1.2,
+<span id="public-key"></span>**Fourth, the site's public key.** A key, from Lesson 1.2,
 is the secret setting that controls scrambling. Websites use
 a matched pair. One half, the private key, must be kept
 secret under the control of whoever operates the server —
@@ -81,7 +81,7 @@ keys come from a separate temporary key exchange, which
 that signature protects. Just remember: the certificate
 carries the shareable half, and the secret half must stay secret.
 
-Now the check your browser runs on every visit. It compares
+<span id="name-check"></span>Now the check your browser runs on every visit. It compares
 the address you typed with the names on the certificate. If
 the address matches, the handshake continues. If it does
 not — a look-alike address, or a certificate meant for a
@@ -126,48 +126,3 @@ lesson are really there. The full Module 2 exercise, after Lesson
 always starts at the left end of the address bar. Current labels
 were verified in December 2026; the exercise gives the per-browser
 steps.*
-
-## Check your understanding
-
-**1. A certificate covers maple-books.example but not
-www.maple-books.example. You visit the www address. What happens,
-and why?**
-<details>
-<summary>Answer</summary>
-
-your browser shows a warning and stops. The address
-you typed must match the certificate's list of covered names,
-and the bare name and the www name are separate entries. A
-certificate validly signed for a different name does not pass
-the check for this one.
-
-</details>
-
-**2. Someone alters a certificate to change its end date to a later
-year. Why does the alteration fail?**
-<details>
-<summary>Answer</summary>
-
-the issuer's signature covers the certificate's exact
-contents. Changing any part makes signature verification fail,
-so the browser refuses the altered certificate. Only a new
-signature from a trusted issuer over the changed contents
-would pass — which is a new certificate, not an alteration.
-
-</details>
-
-**3. The certificate carries the site's public key. Where is the
-matching private key, and why does that matter?**
-<details>
-<summary>Answer</summary>
-
-the private key must be kept secret under the server
-operator's control, and it is not sent to visitors. The public
-key in the certificate lets your browser verify the server's
-handshake signature, showing the server holds the matching
-secret half at that moment. The visit's fresh keys come from
-a separate temporary exchange.
-
----
-
-</details>

@@ -19,7 +19,7 @@ backwards, hunting for the button that makes the warning go away.
 That button exists, behind "Advanced" — but pressing it is almost
 never the right first move.
 
-**Stop.** When a warning appears, enter nothing: no passwords, no
+<span id="stop-enter-nothing"></span>**Stop.** When a warning appears, enter nothing: no passwords, no
 payment details, no personal information. Your browser could not
 confirm who is on the other end, so anything you type could be
 going to an impostor. The page has not loaded, and that is
@@ -32,7 +32,7 @@ facts sort the problem into two piles: your side — your device,
 your clock, your network — or the site's side. The next two checks
 take under a minute and cover the common innocent causes.
 
-**Check your clock first.** If the code is
+<span id="check-clock"></span>**Check your clock first.** If the code is
 NET::ERR_CERT_DATE_INVALID — the date code — look at your
 device's date and time before anything else. Your browser
 judges certificates against your clock, so a clock set to the
@@ -44,7 +44,7 @@ address you typed or bookmarked, or open the official app. Carry
 on only once the warning has cleared and the page is the
 destination you intended. Then the site was fine all along.
 
-**Check your network second.** If you have just joined café, hotel,
+<span id="network-sign-in"></span>**Check your network second.** If you have just joined café, hotel,
 or airport Wi-Fi, the warning may be the network's sign-in page
 trying to appear. Such networks intercept your first
 requests until you sign in — and an intercepted secure request
@@ -65,7 +65,7 @@ warning is correct and should be obeyed. To confirm, try the site
 on a different network, or ask a colleague whether it loads for
 them. If it fails everywhere, it is the site, not you.
 
-**At work, report it — do not click through.** If the warning
+<span id="report-at-work"></span>**At work, report it — do not click through.** If the warning
 appears on a work device or a site you need for work, hand IT a
 good report instead of making the warning disappear. Send three
 things: the site address, the warning headline and error code, and
@@ -85,7 +85,7 @@ chained to any trust anchor the browser is configured to trust.
 Strong encryption does not prove who is on the other end. The
 warning is about identity, not about weak encryption.
 
-That is why local devices are the legitimate case. A home
+<span id="local-device-exception"></span>That is why local devices are the legitimate case. A home
 router, a printer, or a development server you run yourself may
 use a self-signed certificate, and the untrusted-issuer warning
 is expected. But expected is not the same as verified, and
@@ -157,77 +157,6 @@ prevents the most confusing version of the expired-certificate
 warning — the one where the site is fine and only your clock is
 wrong. The full Module 3 exercise, using the badssl.com test
 pages, follows this lesson.
-
-## Check your understanding
-
-**1. A warning appears on your bank's site, reached from a link in
-a message. What do you do first, and what do you never do?**
-<details>
-<summary>Answer</summary>
-
-stop and enter nothing — no password, no payment details —
-because the browser could not confirm who is on the other end.
-Read the code under "Advanced", then reach the bank another way:
-type the address yourself, use your bookmark, or open the official
-app. If the warning appears again on the path you typed, report it
-with a screenshot.
-
-</details>
-
-**2. Every secure site suddenly warns on hotel Wi-Fi. What is the
-likely cause, and what is the safe fix?**
-<details>
-<summary>Answer</summary>
-
-the network's sign-in page — a captive portal — is
-intercepting requests until you sign in, and intercepted secure
-requests trigger warnings. Open a plain http page, such as
-http://example.com, so the network can redirect you to its sign-in
-page cleanly. Sign in there, then retry the original site. Do not
-click through the warning.
-
-</details>
-
-**3. At work, a supplier's site shows an expired-certificate
-warning, and a colleague says to just proceed. What do you do
-instead?**
-<details>
-<summary>Answer</summary>
-
-report it to IT with the site address, the warning
-headline and error code, and a screenshot. The site's owner likely
-let the certificate expire and must renew it; clicking through
-destroys evidence and takes a risk that is not yours to take.
-Legitimate public sites do not require certificate exceptions.
-
-</details>
-
-**4. Your home router's admin page shows an untrusted-issuer
-warning. A friend says self-signed means insecure, so the router
-must be broken. What is actually happening, and when is
-proceeding defensible?**
-<details>
-<summary>Answer</summary>
-
-the router is probably fine. A self-signed certificate
-can encrypt strongly, but strong encryption does not prove who
-is on the other end; the browser simply cannot verify the
-router's identity, because the certificate chains to no trust
-anchor the browser trusts. Proceeding is defensible when trust
-is independently established: you reached the router at the
-address you intended, you verified that the certificate
-fingerprint matches exactly — every group identical — through
-an independent route (the device label, its documentation, or
-its local console), and applicable policy permits. One
-mismatching group means a different certificate: stop and do
-not proceed. Neither being on your home network nor owning the
-router proves anything by itself — the independent verification
-is what justifies proceeding. Better still, configure a trusted
-certificate where practical so the warning disappears.
-
----
-
-</details>
 
 <div class="exercise-box">
 

@@ -20,7 +20,7 @@ identity, and another not evidence at all? The answer is a
 chain — a short chain of trust — and in this lesson we follow
 it, link by link.
 
-Start with the certificate the website presents: the leaf
+<span id="chain-links"></span>Start with the certificate the website presents: the leaf
 certificate — leaf, like the end of a branch, because it sits
 at the end of the chain. It is Module 2's ID card: names,
 validity dates, and a signature. But notice whose signature.
@@ -42,7 +42,7 @@ it, but because your browser or device already carries it on a
 built-in list of trusted roots — a root store, or trust store —
 installed before you ever visited the site.
 
-That gives the root a different job from the other two
+<span id="trust-anchor"></span>That gives the root a different job from the other two
 certificates, and the distinction matters. The leaf and the
 intermediates are certificates in the validated path: your
 browser checks each one — its signature, its dates, what it is
@@ -68,7 +68,7 @@ checks each signature up the chain, and whether that root is
 listed. If every answer is yes, the letter holds — for the
 narrow claim it actually makes.
 
-Why the middle link at all? Why doesn't the root sign every
+<span id="why-intermediates"></span>Why the middle link at all? Why doesn't the root sign every
 certificate directly? Two reasons. Safety: the root's key is
 the most valuable secret a CA owns, so it stays offline —
 disconnected, heavily guarded — used only rarely, to sign
@@ -79,7 +79,7 @@ replacing the root. A serious incident response, not a routine
 switch, and it protects people only once their browsers learn
 of it. Still, it beats replacing a root.
 
-So what does your browser check? Four checks on the
+<span id="browser-checks"></span>So what does your browser check? Four checks on the
 certificates, plus one live proof. Signatures: each link must
 really have been signed by the link above it. Dates: the leaf
 and each intermediate must be in their validity periods, by
@@ -100,7 +100,7 @@ explains. Pass, and the connection proceeds; fail, and you get
 a warning. Passing verifies an identity claim and a key — not
 that the site's content is truthful or its operator honest.
 
-One honest detail about that list: there is no single list for
+<span id="configured-trust"></span>One honest detail about that list: there is no single list for
 the whole internet. Chrome, Firefox, Microsoft, and Apple each
 keep their own; they largely agree, and root programs require
 CAs to meet industry requirements and pass audits to stay
@@ -138,50 +138,3 @@ intermediates in the middle, and a root at the top. You do not need
 to understand every field. Just notice that the chain is there,
 exactly as drawn in this lesson — and that the root at the top is
 the one your browser already held, not one the site sent you.
-
-## Check your understanding
-
-**1. In the chain, who signs the website's leaf certificate, and who
-signs that signer's certificate?**
-<details>
-<summary>Answer</summary>
-
-an intermediate CA signs the leaf, and the root CA signs
-the intermediate's certificate. The root signs itself. In your
-browser's store it acts as a trust anchor — trusted because a
-root program configured it there, not because it passed the same
-checks as the leaf and intermediate, which are the certificates
-in the validated path.
-
-</details>
-
-**2. Why do intermediate CAs exist?**
-<details>
-<summary>Answer</summary>
-
-so the root's key can stay offline and heavily guarded,
-used only rarely, while intermediates do the day-to-day issuing. If
-an intermediate is compromised or retired, it can be withdrawn —
-revoked and distrusted — without replacing the root every browser
-carries, though withdrawal protects people only once their
-browsers learn of it.
-
-</details>
-
-**3. Name the checks your browser runs, and say what passing them
-does not prove.**
-<details>
-<summary>Answer</summary>
-
-the signatures verify link by link; the leaf and each
-intermediate are inside their validity dates by your device's
-clock; the leaf covers the exact address you typed; the browser
-can build a path to a root it is configured to trust; and the
-server proves it holds the private key matching the leaf.
-Passing proves an identity claim and a key — a CA under a trusted
-root issued this certificate for these names. It does not prove
-the site is honest, well run, or uncompromised.
-
----
-
-</details>

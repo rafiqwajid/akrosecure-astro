@@ -19,7 +19,7 @@ through them one at a time: what to ask, why it matters, and what
 a reassuring answer sounds like. Then we check an expiry date
 ourselves, two ways.
 
-**Question 1: Who renews our certificates, and is renewal
+<span id="question-1-scope"></span>**Question 1: Who renews our certificates, and is renewal
 automatic?** This is the Teams question. Listen for a named owner
 — host, IT provider, specific team — and the word "automatic".
 Clarify its scope: issuance only, or deployment everywhere
@@ -29,7 +29,7 @@ happens in their absence. Reassuring: "Renewal and deployment are
 automatic, and we are responsible." Worrying: "Someone usually
 remembers."
 
-**Question 2: How will we know before one expires — who receives
+<span id="question-2-alerts"></span>**Question 2: How will we know before one expires — who receives
 the alerts, by name?** Good setups
 periodically check the certificate actually being served and alert
 early enough to fix a failed renewal. Ask who receives alerts,
@@ -40,7 +40,7 @@ older certificate, protects no one. A reassuring answer names the
 live check, lead time, and recipients — a primary owner and a
 backup, so one absence does not silence the alert.
 
-**Question 3: Which addresses does our certificate cover?** Its
+<span id="question-3-coverage"></span>**Question 3: Which addresses does our certificate cover?** Its
 names — Subject Alternative Names, or SANs — list the hostnames it
 is valid for: with www and without, plus subdomains like shop dot
 yoursite dot com. A wildcard, star dot yoursite dot com, covers
@@ -77,7 +77,7 @@ should finish well before it, on Lesson 4.2's schedule. Check both
 www and non-www: separate hostnames, even if one certificate
 covers both.
 
-For a second opinion, a free online checker examines your site
+<span id="checker-findings"></span>For a second opinion, a free online checker examines your site
 from outside. It does not copy one browser exactly; it makes its
 own test connections, including simulated clients, and reports a
 snapshot from assessment time: expiry date, issuer, chain, and
@@ -88,7 +88,7 @@ you something specific to fix or confirm. In the exercise you will run one yours
 change your configuration, though you must give it the hostname
 and results may be cached or public unless you choose otherwise.
 
-Finally, keep a simple record: domain, issuer, expiry date, and
+<span id="certificate-record"></span>Finally, keep a simple record: domain, issuer, expiry date, and
 owner — with a backup owner, the alert route, and evidence that
 each renewed certificate is actually being served. Four lines suit a small site; many services need a fuller
 inventory — names covered, renewal method, serving location.
@@ -109,47 +109,6 @@ checker and renewal date.
 through the site-information panel; Firefox through the padlock
 panel and "More information", then "View Certificate". The expiry
 field is labelled "Valid until" or similar.*
-
-## Check your understanding
-
-**1. Your host says, "Renewal is automatic." Which two follow-up
-questions from this lesson still matter most, and why?**
-<details>
-<summary>Answer</summary>
-
-Question 2 — how will we know, and who receives alerts —
-because automation can fail quietly and monitoring must check the
-live certificate. And Question 4 — what if renewal fails —
-because you need an accountable person, a proportionate response,
-and a fallback that deploys and verifies the replacement.
-
-</details>
-
-**2. Your certificate covers www.shop.example but not
-shop.example. What do visitors to shop.example see?**
-<details>
-<summary>Answer</summary>
-
-a name-mismatch warning — the certificate's names do not
-include that hostname (Module 3). A one-level wildcard would not
-cover the bare address either. Coverage must match every hostname
-visitors use (Question 3).
-
-</details>
-
-**3. What belongs in your own certificate record?**
-<details>
-<summary>Answer</summary>
-
-domain, issuer, expiry date, and owner — with a backup
-owner, the alert route, and evidence that each renewed
-certificate is actually being served. Update it at each
-renewal and after provider changes, check it against the live
-certificate, and keep a fuller inventory if you run many services.
-
----
-
-</details>
 
 <div class="exercise-box">
 

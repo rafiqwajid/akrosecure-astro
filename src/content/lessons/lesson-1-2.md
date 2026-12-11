@@ -24,7 +24,7 @@ secure-connection indicator meaningful.
 Encryption means scrambling a message so only the intended reader
 can unscramble it. To everyone else it looks like nonsense.
 
-A key controls the scrambling: a secret setting that turns the
+<span id="key-controls-scrambling"></span>A key controls the scrambling: a secret setting that turns the
 jumble back into the message. Without it, the jumble stays a jumble.
 
 Real systems use well-tested mathematics; your browser does it in
@@ -40,7 +40,7 @@ identity, below, is a separate job.
 
 What does that buy you? Three things, using the sealed envelope.
 
-**First, privacy.** The seal means handlers cannot read the letter.
+<span id="first-privacy"></span>**First, privacy.** The seal means handlers cannot read the letter.
 On the network, encryption does that job against observers on the
 path. Imagine checking your bank balance on café Wi-Fi, where others
 share the network and the café's equipment carries your traffic.
@@ -57,7 +57,7 @@ bank password over HTTP on café Wi-Fi share the vulnerability; the
 risks differ sharply. HTTPS removes that network vulnerability, not
 every risk.
 
-**Second, integrity.** The message that arrives is the message that
+<span id="second-integrity"></span>**Second, integrity.** The message that arrives is the message that
 was sent: nobody quietly changed it on the way — like a
 tamper-evident seal that shows interference.
 
@@ -85,7 +85,7 @@ courier's ID check, this ties the envelope to the right door — the
 address actually reached. Follow a link to a look-alike and identity
 correctly confirms the wrong door (Lesson 1.3).
 
-Without this step, an impostor who can redirect your traffic — by
+<span id="encryption-without-authentication"></span>Without this step, an impostor who can redirect your traffic — by
 spoofing a lookup or running a rogue network, for example — could
 agree on encryption with you and read everything: privately
 encrypted, straight to the wrong hands. Encryption without
@@ -97,7 +97,7 @@ Now the honest limits. HTTPS protects data in transit between your
 browser and the endpoint it connected to. It does not do three other
 jobs.
 
-First, it does not make a dishonest site honest or its content safe.
+<span id="honest-limits-dishonest-site"></span>First, it does not make a dishonest site honest or its content safe.
 A scammer's site can hold a valid certificate, because a
 domain-validated certificate proves only control of a domain, not
 the operator's character. HTTPS can deliver a phishing page or a malicious download
@@ -140,50 +140,3 @@ protections precisely: contents protected from path observers,
 changes in transit detected, and the endpoint authenticated for the
 address reached. That habit turns a tiny icon into a report you can
 read. The full Module 1 exercise comes after Lesson 1.3.
-
-## Check your understanding
-
-**1. In your own words, what does a key do in encryption?**
-<details>
-<summary>Answer</summary>
-
-a key is the secret setting that controls the scrambling.
-With the right key, the jumble turns back into the original message;
-without it, the message stays unreadable. During the handshake your
-browser and the endpoint derive traffic keys for this connection.
-Those are separate from the endpoint's private key, which proves
-identity and is never sent.
-
-</details>
-
-**2. Someone running a café network can see that you visited your
-bank's website, but cannot read your password. Which protection is
-working, and which limit is showing?**
-<details>
-<summary>Answer</summary>
-
-privacy is working — contents travel scrambled, assuming
-the endpoints themselves are sound. The limit showing is metadata:
-HTTPS does not reliably hide the destination, timing, or amount of
-data, like the address and size written on the outside of the
-envelope. The network cannot read the letter, but it can see where
-the envelope went.
-
-</details>
-
-**3. A website has a padlock, but it is run by scammers. Has HTTPS
-failed?**
-<details>
-<summary>Answer</summary>
-
-no. The indicator means the channel to that address is
-protected and the endpoint proved it holds the private key for a
-certificate your browser accepted for that address. A
-domain-validated certificate proves only domain control, not honesty
-— a scammer's site can hold a valid
-one, and HTTPS will deliver its pages privately. The indicator was
-never a character reference; Lesson 1.3 explores this.
-
----
-
-</details>

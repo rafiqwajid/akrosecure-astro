@@ -30,7 +30,7 @@ regular audits. A root program can restrict or remove a
 CA's trust for breaking them — sometimes for new
 certificates after a cutoff date.
 
-So what does a CA actually check? For the standard
+<span id="domain-validation"></span>So what does a CA actually check? For the standard
 certificate in this course, the check is called domain
 validation. The CA makes the applicant
 demonstrate control of each domain name at the time of the
@@ -47,7 +47,7 @@ identity in any deep sense, and certainly not their honesty.
 A scammer who controls a look-alike address can pass this
 check for their own address, quite legitimately.
 
-Now, why does your browser believe the signature? Your
+<span id="trust-store"></span>Now, why does your browser believe the signature? Your
 browser or operating system carries a trust store — often
 called the root store — of trust anchors maintained by its
 root program. The browser builds a chain from the site's
@@ -63,7 +63,7 @@ certificates in the chain — Module 3 explains that
 distinction, and how root programs add, replace, and remove
 anchors over time.
 
-Here is a consequence that surprises people. In general,
+<span id="any-trusted-ca"></span>Here is a consequence that surprises people. In general,
 any CA trusted for website certificates in that store can
 issue a certificate for any domain. Your bank and a small
 blog might use different issuers, and either could switch
@@ -71,7 +71,7 @@ tomorrow; the browser expects no particular issuer for a
 particular site. The system's strength therefore depends
 on every trusted CA's practices — validation, key
 protection, and incident response. That weakest-link
-property is real, and two mitigations matter. First, CAA
+property is real, and two mitigations matter. <span id="caa-and-ct"></span>First, CAA
 records: an owner can publish a DNS record listing which
 CAs may issue, for example: maple-books.example CAA 0
 issue "letsencrypt.org". Public CAs must check CAA before
@@ -85,7 +85,7 @@ logs for unexpected certificates, so mis-issuance can be
 detected and challenged. CT detects; it does not prevent
 issuance.
 
-One more practical point: price and validation type do
+<span id="price-ov-ev"></span>One more practical point: price and validation type do
 not set encryption strength. Browser and server negotiate
 the TLS protection, and the same modern encryption is
 available free or paid. Paid offers may bundle support or
@@ -120,48 +120,3 @@ unrelated site and look again. The issuers will often differ —
 different trusted authorities, same secure indicator. That is the system
 from this lesson, working exactly as designed. The full Module 2
 exercise comes after Lesson 2.3.
-
-## Check your understanding
-
-**1. What does domain validation prove — and what does it not
-prove?**
-<details>
-<summary>Answer</summary>
-
-it proves the applicant could demonstrate control
-of the domain name at the time of the check, for example by
-placing a random value in DNS or on the website. It does
-not prove legal ownership, who the owner really is in any
-deep sense, or honesty — which is why a scammer's own
-look-alike site can hold a valid certificate.
-
-</details>
-
-**2. A website switches from one trusted CA to another. Will
-visitors' browsers still accept its certificate? Why?**
-<details>
-<summary>Answer</summary>
-
-usually yes. Browsers trust CAs in their trust
-store to meet the same minimum rules; trust does not bind
-one issuer to one site. The exception is the owner's own
-CAA record: if it lists only the old CA, the new CA must
-refuse until the record is updated.
-
-</details>
-
-**3. A site presents a certificate from an issuer your browser has
-never heard of. What happens?**
-<details>
-<summary>Answer</summary>
-
-the browser shows a warning instead of loading the
-site normally. The certificate's chain does not lead to a
-trust anchor in the browser or system store, so the browser
-cannot verify the issuer — even if the certificate is well
-formed and the encryption could be sound. Module 3 decodes
-that warning.
-
----
-
-</details>

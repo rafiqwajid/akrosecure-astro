@@ -19,7 +19,7 @@ icon — Chrome retired the padlock because people read too much into
 it. Different picture, same job: the icon reports on your
 connection. This lesson reads that report honestly.
 
-So what does the icon actually certify? A narrow set of facts about
+<span id="what-icon-certifies"></span>So what does the icon actually certify? A narrow set of facts about
 the channel, and nothing beyond it. First, your connection to this
 exact address is protected in transit: scrambled so path observers
 cannot read it, with tampering detected. Second, the endpoint proved
@@ -67,12 +67,12 @@ site compromised by an attacker can serve harmful content over a
 perfectly valid connection. Whether a shop deserves your card
 number is a judgement the padlock cannot make for you.
 
-Second, it does not mean you reached the site you intended, or
+<span id="address-actually-reached"></span>Second, it does not mean you reached the site you intended, or
 that the page is safe or true. The padlock authenticates the
 address actually reached. A look-alike can hold its own valid
 certificate; both connections are genuinely protected, and only one
 is your bank. So read the address as an address, not as a familiar
-word. Find the registrable domain: read the host from the right —
+word. <span id="find-registrable-domain"></span>Find the registrable domain: read the host from the right —
 in `login.harbourbank.example`, the site is `harbourbank.example`,
 and `login` is a subdomain its owner chose. A familiar name in the
 wrong place proves nothing: `harbourbank.example.secure-login.example`
@@ -93,7 +93,7 @@ padlock on the main address does not vouch for every supplier behind
 the page. Treat the padlock as a statement about the road, never as
 a review of the destination or its suppliers.
 
-Everyday guidance, then, is three checks together. Before entering
+<span id="three-checks-together"></span>Everyday guidance, then, is three checks together. Before entering
 a password or payment details, confirm the connection is secure,
 the registrable domain is exactly the one you intended, and the
 request makes sense in context: how you arrived, and what you are
@@ -104,7 +104,7 @@ sensible request: you need all three, and together they still do
 not guarantee the operator is honest — they rule out specific
 failures, which is what good checks do.
 
-And if the browser says "Not secure"? On a public website that
+<span id="not-secure-public-site"></span>And if the browser says "Not secure"? On a public website that
 means no TLS channel: someone positioned on the network may view or
 change what you send and receive, and may inject content. Do not
 enter passwords or payment details there — and treat even reading
@@ -147,52 +147,6 @@ site-information icon, then "Connection is secure", then the
 certificate icon. Firefox — click the padlock icon, then
 "Connection secure", then "More information" (newer versions:
 "More site information"), then "View Certificate".*
-
-## Check your understanding
-
-**1. A website shows a secure connection. State what that
-certifies.**
-<details>
-<summary>Answer</summary>
-
-the channel to that exact address is protected in transit
-with tampering detected, and the endpoint proved it holds the
-private key matching a certificate your browser accepted for that
-address — the handshake succeeded. It certifies nothing about the
-site's honesty, its contents, or safety after arrival.
-
-</details>
-
-**2. Two sites both show a secure connection: your bank's real
-address, and a look-alike address spelled almost the same. Has
-the padlock failed on the look-alike?**
-<details>
-<summary>Answer</summary>
-
-no. The padlock authenticates the address actually
-reached, and the look-alike holds a valid certificate for its own
-registrable domain. Both channels are protected; only one is your
-bank. Reading the registrable domain — and arriving by a typed
-address, bookmark, or official app for sensitive visits — is your
-part of the check.
-
-</details>
-
-**3. Your browser says "Not secure" on a page asking for your
-password. What does that mean, and what should you do?**
-<details>
-<summary>Answer</summary>
-
-on a public website there is no TLS channel, so someone
-positioned on the network may view or change what you send and
-receive. Do not enter the password there. Leave, and reach the real
-site by an address you type or have saved yourself. (A developer's
-`localhost` page on their own machine is a different case; it does
-not excuse a public site.)
-
----
-
-</details>
 
 <div class="exercise-box">
 

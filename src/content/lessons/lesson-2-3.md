@@ -21,7 +21,7 @@ convenient — and would leave risks in place longer. This
 lesson explains why expiry exists, how long certificates
 last, and what you see when one runs out.
 
-**Reason one: expiry limits the exposure window.** Suppose
+<span id="exposure-window"></span>**Reason one: expiry limits the exposure window.** Suppose
 the private key from Lesson 2.1 leaks — copied by an
 attacker, or left on a retired server. The holder still
 needs a way to divert your connection to use it, but with
@@ -29,7 +29,7 @@ that position they can impersonate the site while the
 certificate remains valid and unrevoked. Revocation lets a
 CA withdraw a certificate early, yet status checking can
 be delayed or missed, so expiry is the backstop: after the
-end date, browsers refuse the certificate regardless. One
+end date, browsers refuse the certificate regardless. <span id="forward-secrecy"></span>One
 related protection deserves precision. Modern TLS can
 derive each connection's keys from a fresh, temporary key
 exchange — ephemeral key exchange — so a stolen long-term
@@ -47,7 +47,7 @@ with those two bounded exceptions. Shorter validity
 shrinks that window, and the window for a mis-issued
 certificate.
 
-**Reason two: expiry forces fresh checks.** Control of an
+<span id="fresh-checks"></span>**Reason two: expiry forces fresh checks.** Control of an
 address is not permanent. Domains are sold, companies
 close, hosting moves. Domain validation proved control at
 one moment, and the rules limit how long that evidence may
@@ -68,7 +68,7 @@ stale statement remains acceptable. An end date is not
 bureaucracy; it stops yesterday's proof being trusted
 forever.
 
-So what happens at expiry? After the end date, the
+<span id="what-happens-at-expiry"></span>So what happens at expiry? After the end date, the
 certificate is outside its validity period, and browsers
 refuse it: visitors get a full-page warning instead of the
 website. The encryption has not suddenly weakened, and
@@ -80,7 +80,7 @@ no longer current, so it cannot accept it. Module 3
 decodes these warnings; Module 4 tells the story of an
 expiry that took a major service down.
 
-How long do publicly trusted certificates last today?
+<span id="how-long-today"></span>How long do publicly trusted certificates last today?
 From September 2020, the maximum was 398 days. For
 certificates issued since 15 March 2026, it is 200 days,
 stepping down to 100 days from 15 March 2027 and 47 days
@@ -135,56 +135,6 @@ route from Lesson 2.1, and find the end date — the "Expires On" or
 ask the Module 4 question in advance: is this the kind of date
 someone should be tracking by hand, or should a system be
 renewing it automatically? The full Module 2 exercise comes next.
-
-## Check your understanding
-
-**1. A site's private key leaks, but its certificate expires in
-three weeks. Why is the short remaining lifetime good news?**
-<details>
-<summary>Answer</summary>
-
-impersonation also needs a position to divert
-connections, and revocation may end it sooner — but expiry
-is the firm backstop. After three weeks, browsers refuse
-the certificate, so the leaked key loses its usefulness
-for impersonation even if the compromise was never
-noticed. Recorded past sessions are a separate question:
-connections that used ephemeral key exchange stay
-protected by forward secrecy; PSK-only resumption and
-0-RTT early data do not carry that same guarantee.
-
-</details>
-
-**2. A domain is sold to a new owner. Why does expiry protect
-visitors better than a permanent certificate would?**
-<details>
-<summary>Answer</summary>
-
-the old certificate proved the previous owner's
-control at one moment, and reuse of that evidence is
-time-limited. When it expires, a fresh certificate
-requires control to be proved again within the current
-limits, so yesterday's proof cannot keep vouching for an
-address that has changed hands.
-
-</details>
-
-**3. You open a familiar site and get a full-page warning saying
-its certificate has expired. Has the site been hacked?**
-<details>
-<summary>Answer</summary>
-
-not necessarily. Expiry means the certificate is
-outside its validity period; it does not show the
-encryption weakened or the site was hacked. The usual
-causes are a missed renewal or a deployment failure, and
-a wrong device clock can produce a similar warning.
-Browsers still refuse the out-of-date statement. Module 3
-explains what to do next.
-
----
-
-</details>
 
 <div class="exercise-box">
 

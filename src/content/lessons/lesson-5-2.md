@@ -15,15 +15,15 @@ exerciseTitle: "TLS & Certificates Basics — Module 5 Exercise"
 
 You have reached the last lesson. You now know the handshake, what a certificate proves, how browsers decide trust, what expiry does, and why a padlock is not a character reference. This lesson turns that into one page you can keep, in four parts — designed to be used, not memorized. No single item guarantees safety; together they reduce risk.
 
-**Part A: reading any site.** Start with identity, not the padlock. Read the host right to left and find the registrable domain, as in Lesson 5.1: exactly the address you intended, nothing added? Then check its connection status. A padlock means TLS checks passed for that name and data is encrypted in transit. No padlock on a public website means plain HTTP, readable and alterable on the path — do not sign in, pay, or send personal information there. "Secure" describes TLS checks, not operator honesty.
+<span id="part-a-reading-any-site"></span>**Part A: reading any site.** Start with identity, not the padlock. Read the host right to left and find the registrable domain, as in Lesson 5.1: exactly the address you intended, nothing added? Then check its connection status. A padlock means TLS checks passed for that name and data is encrypted in transit. No padlock on a public website means plain HTTP, readable and alterable on the path — do not sign in, pay, or send personal information there. "Secure" describes TLS checks, not operator honesty.
 
-When it matters — signing in, paying, personal information — open connection details from the icon left of the address bar, then the certificate. Each field answers a different question. Names covered: does it name your intended address? That is the phishing check. Expiry: browsers reject certificates outside their dates. Issuer: which authority vouched for domain control? Phishing DV normally passes the last two, so neither vouches for the operator. Check on first sign-in, unexpected addresses, manager silence, and high-value transactions.
+<span id="certificate-fields"></span>When it matters — signing in, paying, personal information — open connection details from the icon left of the address bar, then the certificate. Each field answers a different question. Names covered: does it name your intended address? That is the phishing check. Expiry: browsers reject certificates outside their dates. Issuer: which authority vouched for domain control? Phishing DV normally passes the last two, so neither vouches for the operator. Check on first sign-in, unexpected addresses, manager silence, and high-value transactions.
 
-**Part B: when a warning appears.** A warning means your browser could not establish a trusted identity for that name: expired or not yet valid, wrong name, revoked, or an untrusted issuer — including self-signed certificates and incomplete chains. It does not prove malice; misconfiguration is common. But identity is unverified; proceeding trusts whoever holds the key. On public websites, and always at work, stop: enter nothing, do not click through, arrive your own way. The narrow Lesson 3.3 exception is your own local device expecting a self-signed certificate. Proceed only when trust is independently established — expected connection, fingerprint verified independently — applicable policy permits, and the configuration is sound; prefer a trusted certificate. A private network or owning the device is not, by itself, sufficient justification. Never ignore a certificate warning without understanding and verifying its cause.
+<span id="part-b-warning-appears"></span>**Part B: when a warning appears.** A warning means your browser could not establish a trusted identity for that name: expired or not yet valid, wrong name, revoked, or an untrusted issuer — including self-signed certificates and incomplete chains. It does not prove malice; misconfiguration is common. But identity is unverified; proceeding trusts whoever holds the key. On public websites, and always at work, stop: enter nothing, do not click through, arrive your own way. The narrow Lesson 3.3 exception is your own local device expecting a self-signed certificate. Proceed only when trust is independently established — expected connection, fingerprint verified independently — applicable policy permits, and the configuration is sound; prefer a trusted certificate. A private network or owning the device is not, by itself, sufficient justification. Never ignore a certificate warning without understanding and verifying its cause.
 
 Two checks explain warnings without bypassing them. First, your clock: browsers compare certificate dates with your device clock, so a wrong date makes a good certificate look expired. Set date and time to automatic and retry — never match the clock to an expired certificate; a remaining warning still stops you. Second, scope: one site, or every site? Scope hints, never proves, because filters, captive portals, and TLS-inspecting tools can fail many sites at once. At work, report address, wording, time, and scope to IT.
 
-**Part C: your own website.** Expiry outages grow from process vulnerabilities: manual renewal, one owner, unmonitored automation. The outage — visitors blocked, staff learning to click through warnings — is the risk. Three controls reduce it; none eliminates it. First, automatic renewal, such as ACME: software proves control and renews automatically. It fails quietly when DNS or firewall changes block the challenge, moves lose the job, or renewals never reach every server. Second, monitoring checks the served certificate from outside, alerting a named owner with a backup in time to act. Third, inventory hostnames, names, and expiries, and delete DNS for decommissioned services — a forgotten record can let an attacker claim your subdomain and obtain a valid certificate for it. Lifetimes are shortening: at most 200 days since 15 March 2026, 100 from March 2027, 47 from March 2029.
+<span id="part-c-own-website"></span>**Part C: your own website.** Expiry outages grow from process vulnerabilities: manual renewal, one owner, unmonitored automation. The outage — visitors blocked, staff learning to click through warnings — is the risk. Three controls reduce it; none eliminates it. First, automatic renewal, such as ACME: software proves control and renews automatically. It fails quietly when DNS or firewall changes block the challenge, moves lose the job, or renewals never reach every server. Second, monitoring checks the served certificate from outside, alerting a named owner with a backup in time to act. Third, inventory hostnames, names, and expiries, and delete DNS for decommissioned services — a forgotten record can let an attacker claim your subdomain and obtain a valid certificate for it. Lifetimes are shortening: at most 200 days since 15 March 2026, 100 from March 2027, 47 from March 2029.
 
 Five questions for your host or IT provider, from Module 4. One: Who renews our certificates, and is renewal automatic? Two: How will we know before one expires — who receives the alerts, by name? Three: Which addresses does our certificate cover? Four: What happens if renewal fails — who acts, and how quickly? Five: Can you show me the current expiry date and the renewal history? Each tests one control: ownership, monitoring, inventory, response, evidence. Treat answers as claims: demand the served expiry, history, and a test alert. Managed expiry is demonstrated, not described.
 
@@ -31,7 +31,7 @@ Five questions for your host or IT provider, from Module 4. One: Who renews our 
 
 Where next? Practise: each exercise is short and browser-only — connection details, certificates, warnings, expiry, look-alike comparison. Slow practice builds reliability; repeat after browser updates. For depth, AkroSecure is developing a PKI course — PKI, public key infrastructure, is the certificate system behind this course. It remains in development; this course is its foundation.
 
-Close where we began, each phrase honest. Encrypted
+<span id="closing-three-phrases"></span>Close where we began, each phrase honest. Encrypted
 communication: observers on the path cannot read your data,
 though destination metadata stays visible. Protected integrity:
 tampering in transit is detected — not a promise that server
@@ -45,34 +45,6 @@ channel's promise. Read the address, heed warnings, keep renewal automatic and m
 ## Keep this page
 
 Print or save `TLS_Basics_Checklist.md` — the one-page version of the checklist built in this lesson. Keep a copy with your website records if you manage a site, so the expiry date, the alert owner, and the five provider questions live in one place.
-
-## Check your understanding — final questions
-
-**1. A site shows a padlock, but the address reads `harbour-bank-secure.example` while your bank's address is `harbourbank.example`. The certificate is valid. Should you sign in? Why or why not?**
-<details>
-<summary>Answer</summary>
-
-no. The certificate authenticates `harbour-bank-secure.example`, a different registrable domain; its trusted issuer and future expiry do not change that. The padlock proves an encrypted connection to that look-alike name, not that the site is your bank. Leave, and arrive at `harbourbank.example` by your own route.
-
-</details>
-
-**2. Your browser shows a certificate warning for a work site, and a colleague says to click through because the deadline is near. What does the checklist say to do?**
-<details>
-<summary>Answer</summary>
-
-stop. At work, do not enter credentials or proceed past the warning; the own-device exception does not apply to a work service you cannot independently verify. Set your clock to automatic, note the address, exact wording, and time, reach the service by your own route if you can, and report it to IT. A deadline does not verify an identity.
-
-</details>
-
-**3. Your organization's website certificate expires in 20 days. Using Part C of the checklist, what three things should already be true, and what should you confirm today?**
-<details>
-<summary>Answer</summary>
-
-automatic renewal on, served-certificate monitoring alerting a named owner with a backup, and expiry date plus covered names recorded. Today confirm with evidence, not assurances: renewal scheduled, renewed certificate served on every hostname, failure owner and response time, and how you will verify the new served expiry — the five provider questions at work.
-
----
-
-</details>
 
 <div class="exercise-box">
 

@@ -20,7 +20,7 @@ authentication certificate prevented many people who needed to sign
 in again from accessing the service. We will follow what happened,
 how Microsoft recovered, and what it teaches every website owner.
 
-First, a quick recap — with one precision. A certificate carries a
+<span id="expiry-boundary"></span>First, a quick recap — with one precision. A certificate carries a
 validity period. Software relying on it checks, among other things,
 that the current time is inside that period, the name matches, and
 the chain leads to a trusted anchor. After the end time, the
@@ -34,7 +34,7 @@ is currently valid for that identity, so it warns or refuses.
 Expiry is a predictable deadline; managing it badly is the
 failure.
 
-Now the story. Microsoft Teams is a workplace service for chat,
+<span id="teams-cause"></span>Now the story. Microsoft Teams is a workplace service for chat,
 meetings, and calls. On Monday, February 3, 2020, many people
 opened Teams and could not get in; problems began around 13:00 UTC.
 Microsoft later confirmed the cause: an authentication certificate
@@ -44,7 +44,7 @@ public TLS certificate a browser checks for a website, although
 the validity principle is the same. When it expired, fresh sign-in
 checks could no longer succeed.
 
-Notice what Microsoft's reports do and do not say. They identify
+<span id="expiry-security-costs"></span>Notice what Microsoft's reports do and do not say. They identify
 expiry — not an attack — as the cause. That distinction matters,
 and it is worth stating precisely. Expiration is a validity
 boundary, not evidence of compromise, and not broken encryption.
@@ -65,7 +65,7 @@ their existing sign-in proof — had expired and they needed to sign
 in again. People with still-valid sessions were not all affected
 in the same way.
 
-Microsoft's timeline, published after the incident, shows how the
+<span id="fast-diagnosis-slow-recovery"></span>Microsoft's timeline, published after the incident, shows how the
 day unfolded. Times are in UTC, the shared clock for global
 incidents. At 13:44 UTC, alerts notified engineers something was
 wrong. Twelve minutes later, at 13:56 UTC, they had diagnosed the
@@ -90,7 +90,7 @@ and North Europe. An expired certificate sat on a shared sign-in
 path; when it lapsed, fresh access failed, with exact impact
 depending on session state and region.
 
-Now bring this home — carefully, because the failure surface
+<span id="website-expiry"></span>Now bring this home — carefully, because the failure surface
 differs. Your website's public TLS certificate is a different
 dependency, but the validity principle is the same. If it expires,
 clients that validate it warn or refuse. A browser user may see
@@ -118,46 +118,3 @@ website. If a certificate it depends on expired tonight, who would
 notice first, and how: a user, a warning, or a monitoring alert
 sent well before the deadline? Lessons 4.2 and 4.3 turn that into
 a checklist. The Module 4 exercise comes after Lesson 4.3.
-
-## Check your understanding
-
-**1. What caused the Microsoft Teams outage on February 3, 2020?**
-<details>
-<summary>Answer</summary>
-
-an authentication certificate used in sign-in had expired,
-so fresh sign-in checks could not succeed. People whose sign-in
-proof had expired and who needed to sign in again could not access
-the service until Microsoft deployed a replacement. The expiry was
-an operational failure, not evidence of attack or compromise.
-
-</details>
-
-**2. Microsoft diagnosed the cause in twelve minutes, yet the
-incident ran for hours. Why?**
-<details>
-<summary>Answer</summary>
-
-knowing the cause is not the fix. A replacement had to be
-deployed across the service, components restarted to pick it up,
-and reconnections managed. Most users were restored by around
-16:20 UTC; the service was largely restored at 20:06 UTC and the
-incident closed at 20:30 UTC.
-
-</details>
-
-**3. Your website's certificate expires overnight. What happens,
-and how does it differ from Teams?**
-<details>
-<summary>Answer</summary>
-
-validating clients warn or refuse because the validity
-check fails — a browser warning for people, outright failure for
-many apps and automated clients. Teams differed: an expired
-authentication certificate broke fresh sign-ins rather than
-producing a browser warning. The principle is the same: software
-could no longer verify a currently valid certificate.
-
----
-
-</details>
