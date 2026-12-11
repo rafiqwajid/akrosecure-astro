@@ -3,10 +3,38 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Quiz from '../../../components/Quiz.astro';
 import quizLesson11 from '../../../data/quizzes/lesson-1-1.json';
+import quizLesson12 from '../../../data/quizzes/lesson-1-2.json';
+import quizLesson13 from '../../../data/quizzes/lesson-1-3.json';
+import quizLesson21 from '../../../data/quizzes/lesson-2-1.json';
+import quizLesson22 from '../../../data/quizzes/lesson-2-2.json';
+import quizLesson23 from '../../../data/quizzes/lesson-2-3.json';
+import quizLesson31 from '../../../data/quizzes/lesson-3-1.json';
+import quizLesson32 from '../../../data/quizzes/lesson-3-2.json';
+import quizLesson33 from '../../../data/quizzes/lesson-3-3.json';
+import quizLesson41 from '../../../data/quizzes/lesson-4-1.json';
+import quizLesson42 from '../../../data/quizzes/lesson-4-2.json';
+import quizLesson43 from '../../../data/quizzes/lesson-4-3.json';
+import quizLesson51 from '../../../data/quizzes/lesson-5-1.json';
+import quizLesson52 from '../../../data/quizzes/lesson-5-2.json';
 
-// Interactive quizzes by lesson id (pilot: lesson-1-1 only, 2026-12-09).
+// Interactive quizzes by lesson id (pilot lesson-1-1 2026-12-09; full rollout 2026-12-10).
 // Lessons without an entry keep their in-text check questions.
-const quizzes = { 'lesson-1-1': quizLesson11 };
+const quizzes = {
+  'lesson-1-1': quizLesson11,
+  'lesson-1-2': quizLesson12,
+  'lesson-1-3': quizLesson13,
+  'lesson-2-1': quizLesson21,
+  'lesson-2-2': quizLesson22,
+  'lesson-2-3': quizLesson23,
+  'lesson-3-1': quizLesson31,
+  'lesson-3-2': quizLesson32,
+  'lesson-3-3': quizLesson33,
+  'lesson-4-1': quizLesson41,
+  'lesson-4-2': quizLesson42,
+  'lesson-4-3': quizLesson43,
+  'lesson-5-1': quizLesson51,
+  'lesson-5-2': quizLesson52,
+};
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
