@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-4-2",
+  "nextLessonLabel": "Lesson 4.3",
+  "questions": [
+    {
+      "correctIndex": 2,
+      "explanation": "Manual renewal fails in boring ways: a reminder dismissed in a busy week, the person who set it up changing jobs with nobody inheriting the task, or a notice going to an unread address. None of these need carelessness — only time. CA or host notices vary by provider and are not by themselves a reliable control. The thread is dependence on memory and handoffs every cycle, which shorter lifetimes make harder to sustain because a memory-based process must succeed far more often.",
+      "id": "q1",
+      "options": [
+        "The CA refuses to renew any certificate twice, and browsers delete certificates after their first month, so renewal always needs a new provider.",
+        "Encryption keys wear out from normal use, and domain names expire at the same moment as certificates, so both must be repurchased every cycle.",
+        "A reminder is dismissed in a busy week, and the person who set renewal up leaves with nobody inheriting the task, its notices, or its deadline.",
+        "Hosts are forbidden from sending renewal notices, and certificates can only be renewed on their expiry day, so timing is always last-minute."
+      ],
+      "question": "Which pair names ordinary ways manual renewal fails?",
+      "review": {
+        "anchor": "manual-renewal-fails",
+        "label": "Manual renewal fails in boring ways",
+        "videoSeconds": 62
+      },
+      "topic": "How manual renewal fails"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "ACME (Automatic Certificate Management Environment, RFC 8555) lets software handle the conversation with a CA: order, prove effective domain control, download, and repeat before expiry. The proof — HTTP-01 (a token served by the website), DNS-01 (a value in a DNS TXT record), or TLS-ALPN-01 (proof inside a TLS handshake) — shows control of the name at validation time, not legal identity for a domain-validated certificate. Downloading is not deploying: the certificate must be installed where connections terminate and verified live, and a recent validation may be reused briefly.",
+      "id": "q2",
+      "options": [
+        "It lets software order a certificate, prove effective control of the name through a CA challenge, and download it, repeating before expiry; it does not prove legal identity, and downloading is not deploying.",
+        "It lets software order a certificate, prove the legal identity of the organization behind the name to the CA, and guarantee that the new certificate is already live on every server and endpoint that visitors actually use.",
+        "It replaces the certificate authority entirely, letting a website issue its own publicly trusted certificates without any outside checks, challenges, or proof that it controls the domain name it claims in the request.",
+        "It monitors expiry dates and sends reminder emails to the site owner, who must still order, prove control, download, install, and verify each replacement certificate by hand before the old one expires each cycle."
+      ],
+      "question": "In plain words, what does ACME do — and what does it not do?",
+      "review": {
+        "anchor": "acme-cycle",
+        "label": "Here is the cycle",
+        "videoSeconds": 161
+      },
+      "topic": "What ACME does and does not do"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "“Set and forget” does not mean “set and ignore.” Someone must own the automation, with an inventory of names covered, issuer, expiry, where each certificate is served, renewal method, and owner — you cannot monitor a certificate nobody knows about. Independent monitoring, something other than the renewal job, must read the certificate visitors actually receive and alert early enough to act; on a 90-day certificate renewed around day 60, a first alert days before expiry is already late. And renewal must be verified live on every endpoint visitors use, not only in a job log.",
+      "id": "q3",
+      "options": [
+        "The CA takes ownership of every endpoint, monitoring is no longer needed because renewal jobs cannot fail silently, and a job log alone proves visitors receive the new certificate.",
+        "Someone checks the expiry date once a year, reminder emails from the CA are the only alert needed, and renewal on one server proves every other endpoint was updated at the same time.",
+        "The inventory can be deleted once automation starts, alerts can safely wait until the expiry day itself, and verification only matters if visitors first report seeing a warning.",
+        "A named owner and inventory exist, independent monitoring reads the live served expiry and alerts early enough to act, and the live date is verified forward on endpoints visitors use."
+      ],
+      "question": "Your host says renewal is automatic. What three things should still be true?",
+      "review": {
+        "anchor": "set-and-forget-catch",
+        "label": "Now the catch",
+        "videoSeconds": 333
+      },
+      "topic": "What automatic renewal still requires"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "No. Reusing a compromised key fixes nothing: ask the CA to revoke the certificate, obtain a replacement built on a new key, deploy it everywhere the old certificate served, and verify the new one is live. Know your CA's revocation route before you need it. Browser revocation checking is best-effort — background lists, stapled proofs, soft-fail defaults — so some clients may accept a revoked certificate for a while. That is why revocation and short lifetimes work as a pair, and why waiting for expiry is not a safe substitute for acting.",
+      "id": "q4",
+      "options": [
+        "Yes — a fresh certificate with a later expiry date restores trust, because browsers check the certificate dates and name, not whether the underlying private key has changed or stayed the same.",
+        "No — revoke through the CA, get a replacement on a new key, deploy it everywhere the old certificate served, and verify the new one is live; browser checking is best-effort, so act fast.",
+        "Yes, if renewal happens before expiry — revocation is only needed after a certificate expires, and keeping the same key avoids interrupting connections on busy endpoints.",
+        "No action is needed until expiry — short lifetimes end the exposure on their own, so waiting is safer than revoking and replacing a certificate during an incident."
+      ],
+      "question": "A server's private key is suspected compromised. Is renewing the certificate with the same key enough?",
+      "review": {
+        "anchor": "revocation-response",
+        "label": "One more operational duty: revocation",
+        "videoSeconds": 414
+      },
+      "topic": "Revocation and the new-key rule"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Shorter does not mean stronger encryption. A short lifetime limits how long a mis-issued certificate, or one whose private key was compromised, remains valid, and shrinks the window in which stale or wrong information can still be trusted, while making automation the practical norm. Renewing a 90-day certificate about every 60 days leaves roughly a month to fix a failed renewal; without working automation, short lifetimes would mean more frequent outages. The same direction is dated for publicly trusted TLS certificates: a 200-day maximum for certificates issued on or after 15 March 2026, then 100 days from 15 March 2027 and 47 days from 15 March 2029.",
+      "id": "q5",
+      "options": [
+        "Shorter lifetimes make the encryption itself stronger, so each connection is harder to break than one protected by a certificate that lasts for a full year.",
+        "Shorter lifetimes remove the need for monitoring, because a certificate that expires quickly can never cause an outage or leave stale information trusted for long by relying software.",
+        "They shrink how long a mis-issued certificate, or one with a compromised key, remains valid and keep certified information fresher — but only work safely with reliable automation.",
+        "They prove the website operator is more trustworthy, because frequent renewal shows the business has been checked again by the certificate authority every cycle."
+      ],
+      "question": "Why are shorter certificate lifetimes deliberate — for example, Let's Encrypt defaults of 90 days, renewed about every 60 days?",
+      "review": {
+        "anchor": "short-lifetimes",
+        "label": "The best-known example is Let's Encrypt",
+        "videoSeconds": 253
+      },
+      "topic": "Why lifetimes are short"
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "ihRLAFc4EoU"
+}

@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-4-1",
+  "nextLessonLabel": "Lesson 4.2",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "Microsoft identified expiry — not an attack — as the cause: an authentication certificate used in sign-in had expired, so fresh sign-in checks could no longer succeed until a replacement was deployed. The tempting website-certificate option names the wrong dependency: this was a sign-in certificate, not the public TLS certificate a browser checks, although the validity principle is the same. Impact varied by session state — people whose sign-in proof had expired and who needed to sign in again were the ones who could not connect.",
+      "id": "q1",
+      "options": [
+        "An attacker compromised Teams encryption, so Microsoft shut down sign-ins until the affected keys were replaced across the service.",
+        "An authentication certificate used in sign-in had expired, so fresh sign-in checks could no longer succeed for people signing in again.",
+        "The public website TLS certificate for Teams expired, so browsers warned every visitor and asked them to click through the warning.",
+        "Microsoft's DNS records expired, so users' devices could no longer find the Teams service address and every connection failed at lookup."
+      ],
+      "question": "What caused the Microsoft Teams outage on February 3, 2020?",
+      "review": {
+        "anchor": "teams-cause",
+        "label": "Now the story — the cause",
+        "videoSeconds": 106
+      },
+      "topic": "What caused the Teams outage"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Knowing the cause is not the fix. Alerts reached engineers at 13:44 UTC and the expired certificate was diagnosed at 13:56 UTC, but a replacement had to be deployed across the service, components selectively restarted to pick it up, remaining traffic moved, and a surge of reconnections managed. Most users were believed restored by around 16:20 UTC; the service was largely restored at 20:06 UTC and the incident closed at 20:30 UTC. Nothing in Microsoft's timeline suggests users installed anything or that the cause stayed unknown.",
+      "id": "q2",
+      "options": [
+        "The twelve minutes only covered the alert; the actual cause stayed unknown until the evening, when the incident was finally closed for the day after a long search.",
+        "Every user had to install a new certificate on their own device before Teams would let them sign in again, and that rollout took several hours.",
+        "Diagnosis named the cause, but a replacement still had to be deployed across the service, components restarted to pick it up, and reconnections managed.",
+        "Microsoft deliberately kept the service down after the fix was ready, so that it could complete a full security audit before reopening sign-ins."
+      ],
+      "question": "Microsoft diagnosed the cause in twelve minutes, yet the incident ran for hours. Why?",
+      "review": {
+        "anchor": "fast-diagnosis-slow-recovery",
+        "label": "Microsoft's timeline",
+        "videoSeconds": 237
+      },
+      "topic": "Fast diagnosis, slower recovery"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "After the end time the validity check fails, so clients that validate the certificate warn or refuse: a browser user may see the Module 3 warning, while an app or automated client often simply fails. Teams differed in failure surface, not principle — an expired authentication certificate broke fresh sign-ins rather than producing a browser warning. Ownership is not verification: never tell visitors to click through a warning because the site is yours, and never ignore a warning without understanding and verifying its cause.",
+      "id": "q3",
+      "options": [
+        "Validating clients warn or refuse — browsers warn people, many apps simply fail — because the certificate's current validity can no longer be verified.",
+        "The site stays fully trusted for visitors, because the encryption itself still works and only the renewal paperwork is out of date after the deadline passes.",
+        "Visitors get a Teams-style sign-in failure with no warning option, because every expired certificate blocks access in exactly the same way for every client.",
+        "Browsers keep trusting the site as long as the owner confirms it is really theirs, since ownership of the site replaces the expired validity check itself."
+      ],
+      "question": "Your website's certificate expires overnight. What happens, and how does it differ from Teams?",
+      "review": {
+        "anchor": "website-expiry",
+        "label": "Now bring this home",
+        "videoSeconds": 329
+      },
+      "topic": "Website expiry versus the Teams failure"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Expiration itself is simply the validity boundary arriving; it does not by itself mean encryption broke or the service was compromised, and it is not revocation — a CA cancelling a certificate before expiry. What turns the boundary into an incident is insecure lifecycle management: a depended-on certificate not replaced before its deadline. The immediate cost is loss of availability, because software can no longer verify the certificate is currently valid for that identity. Expiry is a predictable deadline; managing it badly is the failure.",
+      "id": "q4",
+      "options": [
+        "That the encryption protecting connections has broken, so traffic sent after the end time can be read by anyone watching the network path between the two endpoints.",
+        "That the service has been compromised by an attacker, because only an attack can make a previously trusted certificate stop being accepted.",
+        "That the certificate authority has revoked the certificate early, withdrawing trust because the private key is known to be unsafe to use now.",
+        "That a validity boundary has arrived: current validity can no longer be verified, so relying software warns or refuses and availability suffers for visitors."
+      ],
+      "question": "A certificate passes its end time. What has expiry itself established?",
+      "review": {
+        "anchor": "expiry-boundary",
+        "label": "First, a quick recap — with one precision",
+        "videoSeconds": 55
+      },
+      "topic": "Expiry is a boundary, not a breach"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Two further costs make expiry a security discipline. First, outage pressure invites unsafe exception handling — users and even staff clicking past warnings to get work done — which can mask a genuine substitution. Second, every day a stale certificate remains relied on is a day its identity claim goes unchecked: if a key had been compromised, expiry is the backstop that ends the exposure, and bypassing it extends the window an attacker could exploit. Expiry does not hand an attacker the private key, delete records, or permanently distrust a domain.",
+      "id": "q5",
+      "options": [
+        "Because expired certificates automatically give attackers the private key, letting them decrypt past traffic unless the certificate is renewed in time.",
+        "Because outage pressure can push people to click past warnings — masking a genuine substitution — and stale reliance extends the window if a key were compromised.",
+        "Because expiry deletes the site's DNS records and backups, so recovery requires rebuilding the service rather than simply deploying a replacement certificate and verifying it.",
+        "Because browsers permanently distrust a domain after one expiry, so a single missed deadline ends the site's ability to use HTTPS in the future."
+      ],
+      "question": "Beyond the outage itself, why does the lesson treat expiry handling as a security discipline, not just housekeeping?",
+      "review": {
+        "anchor": "expiry-security-costs",
+        "label": "Notice what Microsoft's reports do and do not say",
+        "videoSeconds": 171
+      },
+      "topic": "Why expiry handling is a security discipline"
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "fN1Lnp3AIFM"
+}

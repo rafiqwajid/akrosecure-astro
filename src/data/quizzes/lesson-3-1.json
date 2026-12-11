@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-3-1",
+  "title": "Check your understanding",
+  "videoId": "voCwq0gDNbo",
+  "nextLessonLabel": "Lesson 3.2",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "Signatures point upward: the intermediate signs the leaf, the root signs the intermediate, and the root signs itself. The root is not trusted because it vouched for itself — it is trusted because a root program placed it in the browser's store as a trust anchor. Saying the root signs the leaf directly is tempting because the root is the famous name, but roots sign intermediates, not day-to-day leaves.",
+      "id": "q1",
+      "options": [
+        "The root CA signs the leaf directly, and a root program then signs the root's certificate to show the root was audited and approved for inclusion in browser stores.",
+        "An intermediate CA signs the leaf, and the root CA signs the intermediate's certificate. The root signs itself and is trusted as an anchor in the browser's store.",
+        "The website signs its own leaf certificate, and an intermediate CA signs that signature afterwards to confirm the site controls the names listed in the certificate.",
+        "An intermediate CA signs the leaf, and the leaf's private key signs the intermediate's certificate in return, so each side vouches for the other during the handshake."
+      ],
+      "question": "In the chain, who signs the website's leaf certificate, and who signs that signer's certificate?",
+      "topic": "Who signs whom in the chain",
+      "review": {
+        "label": "The chain: leaf, intermediate, root",
+        "anchor": "chain-links",
+        "videoSeconds": 87
+      }
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Two reasons: safety and delegation. The root key stays offline, used only rarely to sign intermediates, and intermediates handle daily issuing. If an intermediate is compromised or retired, it can be revoked and distrusted without replacing the root in every browser — though that protection reaches people only once their browsers learn of it. Intermediates do not encrypt your connection; the TLS keys do that.",
+      "id": "q2",
+      "options": [
+        "Intermediates make certificates load faster, because browsers cache intermediate signatures and can then skip checking the leaf's dates, name, and signature on repeat visits to the same site.",
+        "Intermediates exist so each website can choose a different root, and so a site can keep its certificate working even if the root above it is removed from browser stores.",
+        "So the root's key can stay offline and heavily guarded, used rarely, while intermediates do day-to-day issuing — and a compromised intermediate can be withdrawn without replacing the root.",
+        "Intermediates encrypt the connection between the browser and the website, while the root only checks the site's identity once, when the certificate is first issued to it."
+      ],
+      "question": "Why do intermediate CAs exist instead of the root signing every certificate directly?",
+      "topic": "Why intermediate CAs exist",
+      "review": {
+        "label": "Why the middle link exists",
+        "anchor": "why-intermediates",
+        "videoSeconds": 209
+      }
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Passing verifies a narrow identity claim and a key: a CA under a trusted root issued this certificate for these names and this public key, after the checks required at issuance, and the server proved it holds the matching private key. It does not prove the site is honest, well run, or uncompromised today. The honesty reading is the tempting one — but no CA audit at issuance can promise how a site behaves later.",
+      "id": "q3",
+      "options": [
+        "Proved: signatures, dates, name, path to a trusted root, and the server's private-key proof all check out. Not proved: that the site is honest, well run, or uncompromised.",
+        "Proved: the site is honest and its content is safe, because a CA audited the operator before issuing. Not proved: only whether the connection will stay fast and reliable under load.",
+        "Proved: the encryption is strong and the site cannot be impersonated ever again. Not proved: whether the certificate will still be valid after its expiry date arrives.",
+        "Proved: the root program endorses this website and monitors it daily. Not proved: whether your device's clock is correct, which the browser never uses in these checks."
+      ],
+      "question": "Your browser's chain checks all pass. What has been proved — and what has not?",
+      "topic": "What passing the checks proves",
+      "review": {
+        "label": "What your browser checks",
+        "anchor": "browser-checks",
+        "videoSeconds": 251
+      }
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "The leaf and intermediates are certificates in the validated path — each is checked for signature, dates, and what it is allowed to do. The store root is a trust anchor, trusted because a root program configured it there under published rules, not verified the same way. Root certificates carry end dates too, but programs replace aging roots before expiry, so anchor expiry is program-managed — not a check you perform. The server also does not send the root; it comes from the browser's own list.",
+      "id": "q4",
+      "options": [
+        "It checks the root exactly like the leaf — signature, dates, and name — and rejects the whole chain if the root's own validity dates have passed on your device's clock at that moment.",
+        "It trusts the root only for one visit at a time, re-verifying it against the CA's website on every connection before it accepts any certificate chained beneath it.",
+        "It asks the website to send the root along with the leaf, then checks the root's signature using the leaf's public key to confirm the chain was assembled correctly.",
+        "The root is a trust anchor: the configured starting point of validation. The leaf and intermediates are the checked path certificates; anchor expiry is managed by the root program."
+      ],
+      "question": "How does your browser treat the root certificate in its store differently from the leaf and intermediates?",
+      "topic": "Trust anchors versus path certificates",
+      "review": {
+        "label": "Trust anchor versus path certificates",
+        "anchor": "trust-anchor",
+        "videoSeconds": 119
+      }
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Trust here means “configured to trust.” The organization installed its internal root on devices it manages, so the path ends at an anchor those devices trust. Your personal phone has no such configuration, so the same certificate cannot build a path to a trusted root and warns — correctly. A site refusing a connection produces a connection error, not a certificate warning; the warning here is the path check failing on the phone.",
+      "id": "q5",
+      "options": [
+        "The intranet site only accepts connections from work network addresses, and browsers show a certificate warning whenever a site refuses a connection from an unrecognized network.",
+        "The organization added its internal root to managed work devices, so the laptop is configured to trust that chain. Your phone was never configured with that root, so it correctly warns.",
+        "The phone's browser is out of date and no longer supports the intranet's encryption, while the work laptop received an update that restored support for that older method.",
+        "The intranet site presents two different certificates, a public one to work laptops and a self-signed one to phones, and only the phone's certificate fails the name check."
+      ],
+      "question": "A company intranet site loads cleanly on a work laptop but warns on your personal phone. What best explains this?",
+      "topic": "Configured trust and internal roots",
+      "review": {
+        "label": "Root stores and configured trust",
+        "anchor": "configured-trust",
+        "videoSeconds": 392
+      }
+    }
+  ]
+}

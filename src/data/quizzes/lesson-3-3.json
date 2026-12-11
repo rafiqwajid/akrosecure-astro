@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-3-3",
+  "title": "Check your understanding",
+  "videoId": "wuotAeFCwgo",
+  "nextLessonLabel": "Lesson 4.1",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "Stop first: the browser could not confirm who is on the other end, so anything you type could go to an impostor — the connection stopped before anything was sent, deliberately. Then read the address, headline, and code, and reach the bank by an address you typed, your bookmark, or the official app. If the warning appears again on the path you typed yourself, stop and report it with a screenshot. Never bypass an unexpected warning on a public website.",
+      "id": "q1",
+      "options": [
+        "Click through quickly and sign in before the session times out, then check the address bar carefully once you are on the account page to confirm you are in the right place and signed in safely.",
+        "Stop and enter nothing — no password or payment details. Read the code under “Advanced”, then reach the bank another way: type the address, use your bookmark, or open the official app.",
+        "Enter your password but not any payment details, since passwords travel encrypted even on a warned connection, while payment details need the warning to clear first.",
+        "Reply to the message asking the sender to confirm the link is genuine, and proceed once they reply, because a confirmed sender proves the destination is the real bank."
+      ],
+      "question": "A warning appears on your bank's site, reached from a link in a message. What do you do first?",
+      "topic": "Stop, enter nothing, go another way",
+      "review": {
+        "label": "Stop: enter nothing",
+        "anchor": "stop-enter-nothing",
+        "videoSeconds": 24
+      }
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Café, hotel, and airport networks intercept your first requests until you sign in — and an intercepted secure request cannot present the real site's certificate, so the browser warns instead of showing the sign-in page. Do not click through. Open a plain page such as http://example.com, sign in there, then return by the address you typed, your bookmark, or the official app — and carry on only once it loads with no warning and is the destination you intended.",
+      "id": "q2",
+      "options": [
+        "The hotel network has revoked every site's certificate at once. The safe fix is to proceed past each warning, since a network-wide cause means the sites themselves are fine.",
+        "Your device's clock drifted while travelling. The safe fix is to set the clock forward by one day, reload each site, and proceed once the date warnings stop appearing.",
+        "The sites all expired their certificates on the same day. The safe fix is to wait for the owners to renew, checking back each hour until the warnings clear by themselves.",
+        "The network's sign-in page is intercepting requests until you sign in. Open a plain http page so the network can redirect you to sign in, then retry your original site."
+      ],
+      "question": "Every secure site suddenly warns on hotel Wi-Fi. What is the likely cause, and what is the safe fix?",
+      "topic": "Captive-portal Wi-Fi warnings",
+      "review": {
+        "label": "Check your network second",
+        "anchor": "network-sign-in",
+        "videoSeconds": 121
+      }
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "At work, report it — do not click through. The three facts (address, headline and code, screenshot) are everything IT needs to tell a site's expired certificate from network interception, including malicious interception. Expiry itself is a validity boundary, not broken encryption — but letting it lapse is insecure lifecycle management by the owner, and pressuring people to click through is unsafe exception handling that can mask a genuine substitution. Legitimate public sites will not ask you to add an exception.",
+      "id": "q3",
+      "options": [
+        "Report it to IT with the site address, the warning headline and error code, and a screenshot. The owner must renew the certificate; clicking through destroys evidence and takes a risk that is not yours.",
+        "Proceed, but only to view pages without signing in, since an expired certificate still encrypts correctly and viewing alone cannot expose any credentials or company information to anyone.",
+        "Proceed after your colleague confirms the site looks normal on their screen, because two people seeing the same warning proves the site is genuine and the expiry is harmless.",
+        "Add a permanent exception for the supplier's certificate on your work device, so the warning stops interrupting work, and mention it to IT at the next team meeting."
+      ],
+      "question": "At work, a supplier's site shows an expired-certificate warning, and a colleague says to just proceed. What do you do?",
+      "topic": "Reporting warnings at work",
+      "review": {
+        "label": "At work: report it, do not click through",
+        "anchor": "report-at-work",
+        "videoSeconds": 204
+      }
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "A self-signed certificate is not automatically insecure — the encryption can be perfectly strong, but strong encryption does not prove who is on the other end, and the browser cannot verify identity without a chain to a configured trust anchor. Proceeding is defensible only when all three hold: the connection is the one you intended, you verified the fingerprint exactly — every group identical — through an independent route such as the device label, documentation, or local console, and policy permits. One mismatching group means a different certificate: stop. Neither your home network nor owning the device proves anything by itself — another compromised device or a misdirected address can still put an impostor in the path. Where practical, configure a trusted certificate so the warning disappears.",
+      "id": "q4",
+      "options": [
+        "Whenever you are on your home network, because traffic inside your own home cannot be intercepted, so the warning can safely be ignored for any device you own there.",
+        "Whenever the router is yours, because owning the device proves the certificate belongs to it, and the browser's warning is only a formality for devices on private networks.",
+        "When trust is independently established: you reached the intended address, the fingerprint matches exactly via an independent route, and applicable policy permits it.",
+        "When the warning appears every time you visit, because a consistent warning proves the same genuine router is answering, so repeated visits need no further verification."
+      ],
+      "question": "Your home router's admin page shows an untrusted-issuer warning. When is proceeding defensible?",
+      "topic": "The bounded local-device exception",
+      "review": {
+        "label": "Local devices: the bounded exception",
+        "anchor": "local-device-exception",
+        "videoSeconds": 282
+      }
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Dates are judged by your device's clock, so a clock set to the wrong day, month, or year makes good certificates look expired or not yet valid — Chrome even says “Your clock is behind” or “Your clock is ahead.” If your clock was wrong, set automatic date and time, reload the address you typed or bookmarked (or open the official app), and carry on only once the warning has cleared and the page is the destination you intended. Proceeding because a certificate “only recently” expired is never the fix: if your clock is right, the warning is the site's to fix by renewing.",
+      "id": "q5",
+      "options": [
+        "Check whether the site renewed its certificate by reloading every few minutes. Carry on as soon as the page loads, since a loading page proves the owner has fixed the problem for you.",
+        "Check your device's date and time first — browsers judge certificates by your clock. If it was wrong, set automatic time, reload your intended destination, and carry on only once the warning has cleared.",
+        "Check whether other people can reach the site, then proceed if they can, because a site that loads for others has a valid certificate and your warning must be a local glitch.",
+        "Check the site's certificate expiry date under “Advanced”, then proceed if it expired only recently, since a recently expired certificate still identifies the site reliably."
+      ],
+      "question": "You see NET::ERR_CERT_DATE_INVALID. What do you check first, and when may you carry on?",
+      "topic": "Checking your clock on a date warning",
+      "review": {
+        "label": "Check your clock first",
+        "anchor": "check-clock",
+        "videoSeconds": 73
+      }
+    }
+  ]
+}

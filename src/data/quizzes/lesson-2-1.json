@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-2-1",
+  "nextLessonLabel": "Lesson 2.2",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "The address you typed must match the certificate's list of covered names, and the bare name and the www name are separate entries, even though they feel like one website. A certificate validly signed for a different name does not pass the check for this one. Treating the two names as one website is tempting, but the browser compares the exact address against the list — no match, no authenticated connection for that name.",
+      "id": "q1",
+      "options": [
+        "The page loads normally, because the bare name and the www name count as one website for certificate checking in modern browsers.",
+        "Your browser shows a warning and stops, because the address must match the covered-names list, and bare and www are separate entries.",
+        "The page loads with a small notice, because a certificate signed for the bare name automatically extends to the www name as well.",
+        "Your browser shows a warning, but only because the certificate has expired; a name mismatch on its own never blocks a connection."
+      ],
+      "question": "A certificate covers maple-books.example but not www.maple-books.example. You visit the www address. What happens, and why?",
+      "review": {
+        "anchor": "names-covered",
+        "label": "First, the names it covers",
+        "videoSeconds": 68
+      },
+      "topic": "The name check: bare name vs www"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "The issuer's signature covers the certificate's exact contents, so changing any part — even one letter — makes verification fail, and the browser refuses the altered certificate. Only a new signature from a trusted issuer over the changed contents would pass, which is a new certificate, not an alteration. Note what the signature proves: the card was not altered after signing. It does not turn the issuer's check into a character reference for the site.",
+      "id": "q2",
+      "options": [
+        "The browser accepts it, because the end date is only display information and is not covered by the issuer's digital signature at all.",
+        "The browser accepts it for the bare name only, because changing the dates keeps the signature valid for names already listed on it.",
+        "Signature verification fails, because the issuer's signature covers the exact contents; only a newly signed certificate would pass.",
+        "The browser accepts it until the original end date, then treats the later date as a renewal the issuer must have intended to grant."
+      ],
+      "question": "Someone alters a certificate to change its end date to a later year. Why does the alteration fail?",
+      "review": {
+        "anchor": "issuer-signature",
+        "label": "Second, who issued it — the signature",
+        "videoSeconds": 146
+      },
+      "topic": "The issuer's signature detects alteration"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "The private key must be kept secret under the server operator's control — a protected file, protected hardware, or a hosting platform acting for the operator — and it is not sent to visitors. During the handshake the server signs with it, and your browser verifies that signature with the certificate's public key, showing the server holds the matching secret half at that moment. The visit's fresh keys come from a separate temporary key exchange, which that signature protects. Sending the private key to your browser, even briefly, would destroy the proof: anyone holding it could impersonate the site.",
+      "id": "q3",
+      "options": [
+        "It stays secret under the server operator's control, never sent to visitors; the public key verifies the server's handshake signature.",
+        "It is stored inside the certificate beside the public key, so your browser can use both halves to set up the protected connection.",
+        "It is sent to your browser during the handshake, then deleted after use, so only your browser and the server ever hold a copy of it.",
+        "It is held by the issuing authority, which lends it to the server for each handshake and takes it back when the connection closes."
+      ],
+      "question": "The certificate carries the site's public key. Where is the matching private key, and why does that matter?",
+      "review": {
+        "anchor": "public-key",
+        "label": "Fourth, the site's public key",
+        "videoSeconds": 215
+      },
+      "topic": "The public key in the certificate, the private key kept secret"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "A star name matches exactly one level — www or shop — but not the bare name maple-books.example, and not deeper names such as a.b.maple-books.example. The address you typed must match the covered-names list, exactly or through that one-level star. Reading the star as “everything underneath” is the tempting error: it stands for a single label, so both the bare name and two-level names fall outside it.",
+      "id": "q4",
+      "options": [
+        "It covers maple-books.example itself, www.maple-books.example, and a.b.maple-books.example — every name under the domain, at any depth.",
+        "It covers only maple-books.example itself, because the star stands for the domain name as a whole rather than for any single label.",
+        "It covers www.maple-books.example and a.b.maple-books.example, since the star can stand for one label or for several labels together.",
+        "It covers exactly one level, such as www or shop — not the bare name, and not deeper names such as a.b.maple-books.example."
+      ],
+      "question": "A certificate lists the star name *.maple-books.example. Which addresses does that star name cover?",
+      "review": {
+        "anchor": "star-names",
+        "label": "First, the names it covers — star names",
+        "videoSeconds": 84
+      },
+      "topic": "Star names cover exactly one level"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "The warning tells you a check failed; by itself it does not tell you why. The cause could be an attack, the wrong certificate installed, or a simple address mistake — which is why the safe response is to stop and understand the cause rather than guess. Assuming an attack is understandable, but the same warning appears for an ordinary misconfiguration, and treating every warning as proof of one cause teaches the wrong rule. Module 3 decodes these warning pages one by one.",
+      "id": "q5",
+      "options": [
+        "It proves an attacker is impersonating the site, because only an active attack can make a browser reject a certificate for a name.",
+        "It tells you a check failed, not why: the cause could be an attack, the wrong certificate installed, or a simple address mistake.",
+        "It proves the site's encryption is too weak to trust, because browsers warn whenever the protection itself is no longer strong enough.",
+        "It tells you the certificate has expired, because expiry is the only certificate problem that produces a full warning page in a browser."
+      ],
+      "question": "Your browser shows a warning because the certificate does not match the address you typed. What does the warning itself tell you?",
+      "review": {
+        "anchor": "name-check",
+        "label": "The name check your browser runs on every visit",
+        "videoSeconds": 286
+      },
+      "topic": "A warning reports a failed check, not its cause"
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "_6553Gk-Xig"
+}

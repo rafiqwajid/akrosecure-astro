@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-2-2",
+  "nextLessonLabel": "Lesson 2.3",
+  "questions": [
+    {
+      "correctIndex": 3,
+      "explanation": "Domain validation proves the applicant could demonstrate control of the domain name at the time of the check — for example by placing a CA-supplied random value in DNS or in a file on the website. It does not prove legal ownership, who the owner really is in any deep sense, or honesty, and control can later change. That limit is why a scammer who controls a look-alike address can pass this check for their own address, quite legitimately, and hold a valid certificate.",
+      "id": "q1",
+      "options": [
+        "It proves the applicant legally owns the domain and is a real, honest business, because the CA checked registration and company records.",
+        "It proves the applicant controls the domain today and will keep controlling it, because control is rechecked continuously after issuing.",
+        "It proves the website's content is safe and its operator is trustworthy, because the CA reviewed the site before signing the certificate.",
+        "It proves the applicant showed control of the name at check time — not legal ownership, deep identity, or honesty of the operator."
+      ],
+      "question": "What does domain validation prove — and what does it not prove?",
+      "review": {
+        "anchor": "domain-validation",
+        "label": "What a CA actually checks — domain validation",
+        "videoSeconds": 74
+      },
+      "topic": "What domain validation proves — and does not"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Usually yes. In general, any CA trusted for website certificates in the browser's trust store can issue for any domain; the browser expects no particular issuer for a particular site, so a bank and a small blog can use different issuers and either can switch. The exception is the owner's own CAA record: public CAs must check it before issuing, so if it lists only the old CA, a compliant new CA must refuse until the record is updated. Browsers do not remember a site's first issuer — trust sits in the store, not in a per-site history.",
+      "id": "q2",
+      "options": [
+        "Usually yes: browsers accept any store CA meeting the shared rules, with no fixed issuer per site — unless CAA lists only the old CA.",
+        "No: each browser remembers the first issuer it saw for a site and rejects certificates from any different authority from then on.",
+        "Only if the site keeps the old certificate as a backup, because browsers fall back to it whenever a new issuer's certificate appears.",
+        "Yes, but only after a waiting period, because root programs must approve each site's change of issuer before browsers accept it."
+      ],
+      "question": "A website switches from one trusted CA to another. Will visitors' browsers still accept its certificate?",
+      "review": {
+        "anchor": "any-trusted-ca",
+        "label": "Any trusted CA can issue for any site",
+        "videoSeconds": 189
+      },
+      "topic": "Switching CAs: any trusted CA can issue"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Your browser or operating system carries a trust store of trust anchors maintained by its root program. The browser builds a chain from the site's certificate, through any intermediate CAs, to an anchor in that store, checking signatures, names, dates, and permitted uses. If the chain does not lead to a configured anchor, the browser cannot verify who it is talking to, so it warns instead of loading the site normally. A well-formed certificate is not enough on its own: without a chain to an anchor, there is no verified issuer behind it. The encryption could still be sound — the warning is about unverified identity.",
+      "id": "q3",
+      "options": [
+        "The page loads normally, because a well-formed certificate is enough on its own and browsers do not need to know who issued it.",
+        "The page loads with weaker encryption, because unknown issuers are allowed but restricted to older, less secure connection settings.",
+        "The browser warns: the chain leads to no trust anchor in its store, so identity is unverified — even if the encryption could be sound.",
+        "The browser quietly replaces the certificate with one from a known issuer, then loads the page once the replacement is in place."
+      ],
+      "question": "A site presents a certificate from an issuer your browser has never heard of. What happens?",
+      "review": {
+        "anchor": "trust-store",
+        "label": "Why your browser believes the signature — the trust store",
+        "videoSeconds": 158
+      },
+      "topic": "Unknown issuer: no chain to a trust anchor"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Because any trusted CA can in general issue for any domain, the system's strength depends on every trusted CA's practices — and two mitigations matter. CAA lets an owner publish a DNS record listing which CAs may issue; public CAs must check it, so a compliant CA that is not listed must refuse. But CAA reduces mis-issuance risk; it cannot stop a compromised CA that ignores the rules. CT records new publicly trusted certificates in public, append-only logs that IT teams monitor, so mis-issuance can be detected and challenged. CT detects; it does not prevent issuance. Swapping the two jobs is the tempting error — CAA restricts beforehand, CT reveals afterwards.",
+      "id": "q4",
+      "options": [
+        "CAA prevents all mis-issuance, including by a compromised CA, and CT logs block any certificate that should not have been issued.",
+        "CAA narrows which CAs may issue and a compliant unlisted CA must refuse; CT logs detect mis-issuance for challenge, not prevent it.",
+        "CT narrows which CAs may issue for a domain, and CAA logs every new certificate publicly so teams can spot unexpected certificates.",
+        "Both work before issuance: CAA checks the applicant's honesty, and CT verifies the organization behind the site before signing."
+      ],
+      "question": "Which statement about CAA records and Certificate Transparency (CT) is correct?",
+      "review": {
+        "anchor": "caa-and-ct",
+        "label": "Two mitigations: CAA and Certificate Transparency",
+        "videoSeconds": 219
+      },
+      "topic": "CAA restricts, CT detects"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Price and validation type do not set encryption strength: browser and server negotiate the TLS protection, and the same modern encryption is available free or paid. OV means the CA verified the organization exists — legal name and address — as well as domain control; EV adds stricter checks of legal, physical, and operational existence and of the requester's authority. Neither proves a site is honest, well run, or secure. Browsers removed EV's special address-bar display in 2018–2019, so the indicator looks the same; organization details remain inside the certificate. Stronger encryption is the tempting assumption, but what the extra money buys is identity checking and possibly support or management tools — not a stronger connection.",
+      "id": "q5",
+      "options": [
+        "Identity checks are stricter, but encryption is negotiated the same way, the indicator looks the same, and honesty is still not proved.",
+        "The connection becomes more strongly encrypted, because EV certificates unlock stronger TLS settings that free certificates cannot use.",
+        "The address bar shows the organization's name in green, because browsers still give EV sites a special display that DV sites do not get.",
+        "Visitors can trust the site's content and business practices, because EV checks confirm the operator is honest, well run, and secure."
+      ],
+      "question": "A site pays for an EV certificate instead of using a free DV certificate. What changes for visitors?",
+      "review": {
+        "anchor": "price-ov-ev",
+        "label": "Price, OV and EV — what they do not change",
+        "videoSeconds": 271
+      },
+      "topic": "Price and validation type do not set encryption strength"
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "JOSpSM8YVAA"
+}

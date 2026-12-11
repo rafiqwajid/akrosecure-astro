@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-3-2",
+  "title": "Check your understanding",
+  "videoId": "VmtQPuep61Y",
+  "nextLessonLabel": "Lesson 3.3",
+  "questions": [
+    {
+      "correctIndex": 2,
+      "explanation": "The headline only says “stop.” It is the same across expired, wrong-name, untrusted-issuer, and revoked problems. Behind “Advanced” sits the error code: a date code, a name code, an authority or issuer code, or a revoked code. And these warnings concern verifying identity — not weak encryption, which is why the encryption reading fails.",
+      "id": "q1",
+      "options": [
+        "The dates check failed. That headline is reserved for expired certificates, while name and issuer problems each get their own distinct headline wording in every browser.",
+        "The name check failed. Chrome uses that headline only when the certificate covers a different address than the one shown in the address bar at the time.",
+        "The headline alone does not say — it is the same across these problems. Open “Advanced” and read the error code, which names the family of check that failed.",
+        "The encryption check failed. That headline means the browser and server could not agree on strong enough encryption, so the browser stopped before loading the page."
+      ],
+      "question": "The headline says “Your connection is not private.” Which check failed?",
+      "topic": "Reading the headline and code",
+      "review": {
+        "label": "The warning page's shape: headline and code",
+        "anchor": "warning-headline",
+        "videoSeconds": 34
+      }
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "This is the name-mismatch warning. The certificate may be entirely genuine — but for a different address than the one you typed, and a certificate authenticates the names listed in it, and only those. The encryption could be sound; you would be encrypting to whoever holds a certificate for some other name. Even a wildcard is bounded: *.example.com covers www.example.com, but not example.com, nor login.secure.example.com — one label only.",
+      "id": "q2",
+      "options": [
+        "The name check failed: the certificate authenticates only the names listed in it. Chrome shows NET::ERR_CERT_COMMON_NAME_INVALID; Firefox shows SSL_ERROR_BAD_CERT_DOMAIN.",
+        "The dates check failed: adding “www” changed the address, so the browser treated the certificate as newly issued and judged its validity period to have not yet started today.",
+        "The path check failed: the “www” address needs its own intermediate certificate, and without one the browser cannot build a path to a root it is configured to trust.",
+        "No check failed: the browser warns whenever an address contains “www”, as a precaution, even when the certificate covers that exact address and every check passes."
+      ],
+      "question": "A site's certificate covers example.com, but you typed www.example.com, and a warning appears. What happened?",
+      "topic": "Name mismatch and the www difference",
+      "review": {
+        "label": "Warning two: name mismatch",
+        "anchor": "name-mismatch",
+        "videoSeconds": 151
+      }
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Self-signed is not automatically insecure: the encryption can be perfectly sound. What fails is identity verification — the certificate chains to no trust anchor the browser is configured to trust, so the browser cannot verify who is on the other end. Trusted roots are self-signed too; they are trusted because they arrived through a trusted route and sit in the browser's store. Weak encryption is the tempting reading, but the warning is about identity.",
+      "id": "q3",
+      "options": [
+        "A certificate whose encryption is too weak for modern browsers. It warns because the browser cannot negotiate strong encryption with a site that signed its own certificate.",
+        "A certificate that has expired and been renewed by the site itself. It warns because renewal by the site, rather than by a CA, resets the validity dates the browser checks.",
+        "A certificate issued by a CA that later lost its root-store place. It warns because the browser must re-check every certificate that CA ever issued, including this one.",
+        "A certificate a site issued to itself, chaining to no trust anchor the browser trusts. The encryption can be sound; the browser cannot verify who it is talking to."
+      ],
+      "question": "What is a self-signed certificate, and why does it trigger a warning even though it can encrypt?",
+      "topic": "Self-signed certificates and identity",
+      "review": {
+        "label": "Warning three: untrusted issuer",
+        "anchor": "untrusted-issuer",
+        "videoSeconds": 244
+      }
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Browsers generally do not ask the CA live on each connection. They consult lists downloaded in the background, which do not cover every revocation or cover it instantly; some servers staple a CA-signed status proof into the handshake, and where no status can be obtained browsers generally soft-fail unless the certificate requires must-staple. So a revoked warning, when it appears, is a strong signal with no way through — but its absence is not proof a certificate is unrevoked.",
+      "id": "q4",
+      "options": [
+        "Yes. Browsers ask the issuing CA live on every connection whether the certificate is still good, so a revoked certificate can never load without a warning appearing on screen first.",
+        "No. Browsers generally consult background-downloaded lists — Chrome's CRLSets, Firefox's CRLite — which do not cover every revocation, or cover it instantly, so absence proves little.",
+        "Yes, provided the certificate is in date and correctly named. Revocation only matters after expiry, when the CA cancels certificates that sites failed to renew on time.",
+        "No, but only because revoked certificates always warn in Firefox and never in Chrome. Chrome ignores revocation entirely, while Firefox checks every certificate live."
+      ],
+      "question": "A site loads with no warning. Does that prove its certificate has not been revoked?",
+      "topic": "Revocation coverage limits",
+      "review": {
+        "label": "A fourth warning: revoked",
+        "anchor": "revoked-warning",
+        "videoSeconds": 298
+      }
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "The code names the check that failed, not the cause. One code family has several causes: a self-signed certificate, a private or internal CA whose root this device was never configured to trust, or a server that forgot to send its intermediate — which can look intermittent, since some browsers may already hold that intermediate. Concluding “self-signed” from the code alone is the tempting shortcut; the details decide which cause you have.",
+      "id": "q5",
+      "options": [
+        "It tells you the certificate is self-signed. That code is used only for self-signed certificates, so you can conclude the site issued its own certificate without any CA being involved.",
+        "It tells you the certificate was revoked by its issuer. Authority codes appear when a CA withdraws a certificate before expiry, whatever the underlying reason for withdrawal.",
+        "It tells you the path check failed — no path to a trusted root could be built. The cause may be a self-signed certificate, an uninstalled internal root, or a missing intermediate.",
+        "It tells you the site's encryption authority has expired. The site must renew its encryption licence with the browser vendor before the warning will clear on its own."
+      ],
+      "question": "Chrome shows NET::ERR_CERT_AUTHORITY_INVALID. What does that code tell you?",
+      "topic": "One code, several causes",
+      "review": {
+        "label": "One code family, several causes",
+        "anchor": "authority-causes",
+        "videoSeconds": 241
+      }
+    }
+  ]
+}

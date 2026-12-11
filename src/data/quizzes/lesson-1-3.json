@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-1-3",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "The icon certifies a narrow set of facts about the channel: the connection to this exact address is protected in transit — scrambled so path observers cannot read it, with tampering detected — and the endpoint proved it holds the private key matching a certificate your browser accepted for that address. Put together, the handshake succeeded. It certifies nothing about the site's honesty, its contents, or whether data stays safe after arrival. The option claiming privacy from everyone goes too far: the site still receives what you send, the network still sees destination and timing metadata, and the endpoint may be a content delivery network or, on a managed work device, an inspection service your organization configured your device to trust.",
+      "id": "q1",
+      "options": [
+        "That the website has been reviewed and found trustworthy, so its pages, downloads, and payment forms have all been confirmed safe for you to use without further checking of any kind on your part.",
+        "That the channel to this exact address is protected in transit with tampering detected, and the endpoint proved it holds the private key for a certificate your browser accepted for that address.",
+        "That everything you send stays private from everyone, including the website itself and the network carrying your traffic, for as long as the secure connection remains open.",
+        "That your device and everything stored on it are protected from malware and data theft while you browse this site, because the connection was checked at the start."
+      ],
+      "question": "A website shows a secure connection. What does that certify?",
+      "topic": "What a secure connection certifies",
+      "review": {
+        "label": "What the icon actually certifies",
+        "anchor": "what-icon-certifies",
+        "videoSeconds": 26
+      }
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "No. The padlock authenticates the address actually reached, and the look-alike holds a valid certificate for its own registrable domain. Both channels are genuinely protected; only one is your bank. The padlock was never built to confirm you reached the site you intended — reading the registrable domain, and arriving by a typed address, bookmark, or official app for sensitive visits, is your part of the check. A password manager helps here: it offers credentials only when the domain matches the saved one.",
+      "id": "q2",
+      "options": [
+        "Yes — a look-alike should never receive a valid certificate, so its secure connection means the issuer made an error and the browser should have shown a warning instead.",
+        "Yes — the padlock is supposed to confirm you reached the site you intended, so a protected connection to an impostor's address means the check did not work as designed.",
+        "No — but only because the look-alike's connection is not really protected: browsers encrypt look-alike sites more weakly, so the secure indicator there means something different in that case.",
+        "No — the padlock authenticates the address actually reached, and the look-alike holds a valid certificate for its own registrable domain. Both channels are protected; only one is your bank."
+      ],
+      "question": "Your bank's real address and a look-alike address, spelled almost the same, both show a secure connection. Has the padlock failed on the look-alike?",
+      "topic": "A look-alike with a secure connection",
+      "review": {
+        "label": "It does not mean you reached the intended site",
+        "anchor": "address-actually-reached",
+        "videoSeconds": 227
+      }
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "On a public website, “Not secure” means there is no TLS channel: someone positioned on the network may view or change what you send and receive, and may inject content. Do not enter the password there — leave, and reach the real site by an address you type or have saved yourself. Treat even reading with care, because modified pages can mislead or track; prefer the HTTPS version. Two bounded exceptions do not excuse this page: a developer's localhost page on their own machine stays on the device, and a café sign-in may need a plain page to reach the portal — neither is a public website asking for your password. And while Chrome normally shows sliders instead of a padlock, a “Not secure” label is a real connection state, not a missing image.",
+      "id": "q3",
+      "options": [
+        "There is no TLS channel, so someone positioned on the network may view or change what you send and receive. Do not enter the password — leave, and reach the real site by an address you typed or saved.",
+        "The site's certificate has expired, so the channel is still encrypted but no longer verified. You may enter the password if the page looks familiar and the address seems right to you at the time.",
+        "The page is safe to use as long as you only type the password once and sign out afterward, because “Not secure” refers to the site's reputation rather than the connection.",
+        "Your browser could not load the padlock image, which happens in Chrome normally. Click through and enter the password, then check the connection panel once you are signed in."
+      ],
+      "question": "Your browser says “Not secure” on a public page asking for your password. What does that mean, and what should you do?",
+      "topic": "“Not secure” on a public page",
+      "review": {
+        "label": "If the browser says “Not secure”",
+        "anchor": "not-secure-public-site",
+        "videoSeconds": 374
+      }
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Read the host from the right to find the registrable domain. In login.harbourbank.example the site is harbourbank.example and login is a subdomain its owner chose — so in harbourbank.example.secure-login.example, the site is secure-login.example, and the bank's name is parked in a subdomain the owner of secure-login.example chose. A familiar name in the wrong place proves nothing, and a bank's name after the first slash is just part of a page path. Eyes have a limit here too: look-alike letters from other alphabets can render almost identically, so an unexpected xn-- in a familiar brand's address is a stop sign.",
+      "id": "q4",
+      "options": [
+        "harbourbank.example — the first familiar name in the address is the site, and everything after it is extra detail added by your bank for this particular sign-in page.",
+        "Both sites together — harbourbank.example supplies the page while secure-login.example carries the connection, so either one could be trusted with your password or payment details.",
+        "secure-login.example — read the host from the right: harbourbank.example here is only a subdomain its owner chose, and a familiar name in the wrong place proves nothing.",
+        "Neither — an address with two site names in it cannot hold a valid certificate, so your browser would refuse the connection and show a warning before the page loads."
+      ],
+      "question": "You open harbourbank.example.secure-login.example. Which site are you actually visiting?",
+      "topic": "Reading the registrable domain",
+      "review": {
+        "label": "Find the registrable domain",
+        "anchor": "find-registrable-domain",
+        "videoSeconds": 244
+      }
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Secure channel plus correct domain plus a sensible request: you need all three. Confirm the connection is secure, the registrable domain is exactly the one you intended, and the request makes sense in context — how you arrived, and what you are being asked to do. Browser help pages give the same core advice: even on a secure connection, check the site name before sharing anything sensitive. The tempting shortcut — a padlock plus a familiar name appearing somewhere in the address — fails because a familiar name can sit in a subdomain or a page path that belongs to someone else. And together the three checks still do not guarantee the operator is honest; they rule out specific failures, which is what good checks do.",
+      "id": "q5",
+      "options": [
+        "That the site looks professional, that it appears near the top of your search results, and that it offers a discount or guarantee — together these show the operator is honest, safe, and trustworthy.",
+        "That the padlock is showing, that the page loaded quickly, and that the site's name appears somewhere in the address — together these confirm you reached the intended site.",
+        "That the connection is secure, that the site asks for your password on its first page, and that you arrived from a link in a message — together these show the request is genuine.",
+        "That the connection is secure, the registrable domain is exactly the one you intended, and the request makes sense in context. Together they rule out specific failures; they do not guarantee honesty."
+      ],
+      "question": "Before entering a password or payment details, what three checks does this lesson ask you to make together?",
+      "topic": "Three checks before you share",
+      "review": {
+        "label": "Everyday guidance: three checks together",
+        "anchor": "three-checks-together",
+        "videoSeconds": 334
+      }
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "BRZfE-TqYig",
+  "nextLessonLabel": "Lesson 2.1"
+}

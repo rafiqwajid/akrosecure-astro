@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-4-3",
+  "nextLessonLabel": "Lesson 5.1",
+  "questions": [
+    {
+      "correctIndex": 1,
+      "explanation": "Question 2 — how will we know, and who receives alerts by name — matters because automation can fail quietly: good setups periodically check the certificate actually being served and alert a primary owner and a backup early enough to fix a failed renewal. Question 4 — what if renewal fails, who acts and how quickly — matters because you need an accountable team, a proportionate response expectation, and a fallback that obtains, deploys, and verifies a replacement, including deployment access. Its harder version asks who would revoke and replace on a new key if a private key were compromised tonight.",
+      "id": "q1",
+      "options": [
+        "Question 1 again and Question 5's history — because repeating the automatic claim and viewing old renewals proves the live certificate can never fail silently on any endpoint.",
+        "Question 2 (who is alerted, by name) and Question 4 (who acts if renewal fails) — because automation can fail quietly and needs a monitored alert plus a deploy-and-verify fallback.",
+        "Question 3's name list and Question 5's history — because correct names and past renewals guarantee future renewals will deploy themselves without anyone acting or checking.",
+        "None — once renewal is automatic, alerts, owners, and fallbacks are unnecessary, because a successful renewal job on one server proves every endpoint is protected."
+      ],
+      "question": "Your host says, “Renewal is automatic.” Which two follow-up questions from this lesson still matter most, and why?",
+      "review": {
+        "anchor": "question-2-alerts",
+        "label": "Question 2: How will we know before one expires",
+        "videoSeconds": 60
+      },
+      "topic": "Follow-ups when renewal is automatic"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Browsers match the hostname against the certificate's names — its Subject Alternative Names, or SANs. If shop.example is not listed, visitors see a Module 3 name-mismatch warning, not an expiry warning. A wildcard such as *.shop.example covers exactly one subdomain level — not the bare address or deeper addresses — so it would not rescue the bare name either. Coverage must match every hostname visitors use; ask for the list and check it against the addresses you advertise, including both www and non-www forms.",
+      "id": "q2",
+      "options": [
+        "The site loads normally, because a certificate for any form of an address automatically covers the bare address and every deeper subdomain as well.",
+        "An expiry warning, because browsers treat a missing name as proof the certificate's validity period has ended and its encryption can no longer be trusted.",
+        "No warning if the site is genuinely yours, because ownership of the domain replaces the need for the hostname to appear among the certificate's names.",
+        "A name-mismatch warning, because that hostname is not among the certificate's names (SANs); even a one-level wildcard would not cover the bare address."
+      ],
+      "question": "Your certificate covers www.shop.example but not shop.example. What do visitors to shop.example see?",
+      "review": {
+        "anchor": "question-3-coverage",
+        "label": "Question 3: Which addresses does our certificate cover?",
+        "videoSeconds": 128
+      },
+      "topic": "Name coverage and the wildcard limit"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Keep domain, issuer, expiry date, and owner — with a backup owner, the alert route, and evidence that each renewed certificate is actually being served. Four lines suit a small site; many services need a fuller inventory of names covered, renewal method, and serving location. Update the record at each renewal and after any provider change, and check it against the live certificate: twice yearly could miss a whole short cycle, and history alone is not proof — the certificate visitors receive today counts. Private keys and passwords do not belong in the record.",
+      "id": "q3",
+      "options": [
+        "Domain, issuer, expiry date, and owner — plus a backup owner, the alert route, and evidence each renewed certificate is actually being served; update at each renewal and provider change.",
+        "Only the expiry date, checked twice a year — the issuer, owner, and alert route add nothing once the date is written down, and live checks are the host's concern alone to manage.",
+        "The renewal history alone, without the live expiry date — past renewals prove the current certificate visitors receive is valid, so checking it live is unnecessary work.",
+        "A copy of the private key and the host's password, stored with the expiry date — so anyone covering for the owner can renew and deploy without asking the provider."
+      ],
+      "question": "What belongs in your own certificate record?",
+      "review": {
+        "anchor": "certificate-record",
+        "label": "Finally, keep a simple record",
+        "videoSeconds": 297
+      },
+      "topic": "Your certificate record"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Listen for a named owner — host, IT provider, or specific team — and clarify what “automatic” covers: issuance only, or deployment everywhere visitors connect, including a load balancer or content-delivery service if used. The reassuring answer is “Renewal and deployment are automatic, and we are responsible”; the worrying one is “Someone usually remembers.” If renewal is manual, ask who holds the reminder and what happens in their absence. A certificate issued but never deployed to an endpoint visitors use protects no one.",
+      "id": "q4",
+      "options": [
+        "Whether automatic covers the domain registration and website content too, since certificate renewal alone cannot protect a site whose pages are out of date.",
+        "Whether the word automatic appears in the contract's marketing summary, since the wording matters more than which endpoints actually receive the new certificate when renewal runs.",
+        "Whether it covers deployment everywhere visitors connect — including a load balancer or content-delivery service if used — with a named owner responsible, not issuance only.",
+        "Whether renewal happens on the expiry day itself, since renewing earlier wastes validity and a named owner is unnecessary when a reminder email exists."
+      ],
+      "question": "Your host says renewal is “automatic.” What scope must you clarify under Question 1?",
+      "review": {
+        "anchor": "question-1-scope",
+        "label": "Question 1: Who renews our certificates, and is renewal automatic?",
+        "videoSeconds": 37
+      },
+      "topic": "Clarifying what automatic covers"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Read the findings, not just the grade. The checker does not copy one browser exactly; it makes its own test connections, including simulated clients, and reports a snapshot from assessment time — expiry date, issuer, chain, and configuration findings. The letter grade summarizes those findings, but its thresholds change as guidance evolves, while each finding tells you something specific to fix or confirm; the grade does not vouch for an operator's honesty. The checker does not change your configuration, though you must give it the hostname and results may be cached or public unless you choose otherwise.",
+      "id": "q5",
+      "options": [
+        "Trust the grade alone — it copies your browser exactly and its thresholds never change, so individual findings add nothing once the letter is known and recorded.",
+        "Read the findings first — the checker makes its own test connections as a snapshot, the grade is shorthand whose thresholds change, and each finding is specific.",
+        "Ignore expiry, issuer, and chain in the report — the grade proves the operator is trustworthy, which is what matters more than the certificate details shown in the findings.",
+        "Treat the report as a live guarantee — it changes your configuration for you and stays current, so checking the served certificate yourself is never needed again."
+      ],
+      "question": "An online checker gives your site a letter grade. How should you read its report?",
+      "review": {
+        "anchor": "checker-findings",
+        "label": "For a second opinion — the online checker",
+        "videoSeconds": 272
+      },
+      "topic": "Findings before the grade"
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "u8Qb64FOx0c"
+}

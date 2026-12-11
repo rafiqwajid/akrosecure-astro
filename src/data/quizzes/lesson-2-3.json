@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-2-3",
+  "nextLessonLabel": "Lesson 3.1",
+  "questions": [
+    {
+      "correctIndex": 2,
+      "explanation": "Impersonation also needs a way to divert your connection, and revocation may end the misuse sooner — but status checking can be delayed or missed, so expiry is the firm backstop. After three weeks, browsers refuse the certificate regardless, so the leaked key loses its usefulness for impersonation even if the compromise was never noticed. Recorded past sessions are a separate question: connections that used ephemeral key exchange stay protected by forward secrecy, while PSK-only resumption and 0-RTT early data do not carry that same guarantee. Browsers cannot detect that a key was copied — that is exactly why the backstop matters.",
+      "id": "q1",
+      "options": [
+        "The leaked key becomes useless at once, because browsers detect the leak right away and stop accepting the certificate as soon as a key is copied.",
+        "Past recorded sessions are now readable, so the short remaining lifetime mainly limits how much old traffic the attacker can decrypt.",
+        "Expiry is the firm backstop: after three weeks browsers refuse the certificate, ending impersonation use even if revocation was missed.",
+        "The certificate's encryption gets stronger as expiry nears, so the leaked key matters less with each passing day until it expires."
+      ],
+      "question": "A site's private key leaks, but its certificate expires in three weeks. Why is the short remaining lifetime good news?",
+      "review": {
+        "anchor": "exposure-window",
+        "label": "Reason one: expiry limits the exposure window",
+        "videoSeconds": 60
+      },
+      "topic": "Expiry as the backstop after a key leak"
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "Control of an address is not permanent: domains are sold, companies close, hosting moves. Domain validation proved control at one moment, and the rules limit how long that evidence may be reused — for domain validation, at most 200 days for certificates issued from 15 March 2026, falling to 10 days in 2029. Renewal therefore increasingly means proving control again, so a certificate issued to a previous owner cannot quietly live on, vouching for an address that has changed hands. A certificate does not follow the name on its own — it vouches for control that was checked, and expiry forces that check to be fresh.",
+      "id": "q2",
+      "options": [
+        "Expiry lets the new owner keep using the old certificate, because a certificate follows the domain name rather than whoever controls it.",
+        "The old proof was control at one moment and reuse is time-limited, so renewal requires proving control again instead of coasting on it.",
+        "Expiry transfers the old owner's private key to the new owner automatically, so the site keeps working without any fresh checks at all.",
+        "A permanent certificate would be checked more often by browsers, while an expiring one is trusted without checks until its end date."
+      ],
+      "question": "A domain is sold to a new owner. Why does expiry protect visitors better than a permanent certificate would?",
+      "review": {
+        "anchor": "fresh-checks",
+        "label": "Reason two: expiry forces fresh checks",
+        "videoSeconds": 130
+      },
+      "topic": "Expiry forces fresh checks when control changes"
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "Not necessarily. Expiry means the certificate is outside its validity period; it does not show the encryption weakened or the site was hacked. Usually someone missed a renewal, or a renewed certificate was never deployed; occasionally the visitor's own device clock is wrong. But the warning is not a formality: from the browser's side, the identity statement is no longer current, so it cannot accept it. Never ignore a certificate warning without understanding and verifying its cause — Module 3 explains what to do next.",
+      "id": "q3",
+      "options": [
+        "Yes: an expiry warning appears only when an attacker has replaced the site's certificate, so the site should be treated as hacked.",
+        "Yes, most likely: certificates expire early when a site is compromised, and browsers report that compromise as an expiry warning.",
+        "No, and you can safely continue: an expired certificate still proves identity fully, so the warning is only a formality to click past.",
+        "Not necessarily: expiry means the statement is out of date — usually a missed renewal or failed deployment, or your device clock is wrong."
+      ],
+      "question": "You open a familiar site and get a full-page warning saying its certificate has expired. Has the site been hacked?",
+      "review": {
+        "anchor": "what-happens-at-expiry",
+        "label": "What happens at expiry",
+        "videoSeconds": 216
+      },
+      "topic": "An expiry warning is not evidence of a hack"
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "For certificates issued since 15 March 2026, the maximum is 200 days, stepping down to 100 days from 15 March 2027 and 47 days from 15 March 2029 — the rules as of December 2026. (398 days was the maximum from September 2020 until that change.) Shorter validity does not strengthen encryption: it reduces the exposure window if a key is compromised, a certificate is mis-issued, or its information goes stale, and it makes manual renewal impractical, pushing operators toward automated renewal with monitoring. The 90-day figure is Let's Encrypt's current default within that maximum — announced to become 64 days from 10 February 2027 and 45 days from 16 February 2028 — not a limit on every issuer. Internal certificates from a private CA follow the organization's own policy, so an intranet certificate may differ.",
+      "id": "q4",
+      "options": [
+        "200 days, stepping to 100 in March 2027 and 47 in March 2029; shorter validity shrinks the exposure window — it does not strengthen encryption.",
+        "398 days, stepping to 200 in March 2027 and 100 in March 2029; shorter validity mainly makes the encryption itself stronger over time.",
+        "90 days for every issuer, stepping to 64 in 2027 and 45 in 2028; shorter validity removes the need for revocation or renewal monitoring.",
+        "200 days, with no further steps planned; shorter validity guarantees the operator is secure and that renewal can safely stay manual."
+      ],
+      "question": "As of December 2026, what is the maximum lifetime for a newly issued publicly trusted certificate, and what does shorter validity do?",
+      "review": {
+        "anchor": "how-long-today",
+        "label": "How long publicly trusted certificates last today",
+        "videoSeconds": 254
+      },
+      "topic": "Today's lifetimes: 200 days, stepping down"
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Forward secrecy belongs to the ephemeral modes: when each connection's keys come from a fresh, temporary key exchange — as the normal TLS 1.3 handshake does — a stolen long-term key cannot by itself decrypt recorded past sessions. But not every TLS 1.3 mode guarantees it. A resumed connection relying on a pre-shared key alone, without a fresh exchange, and the optional 0-RTT “early data” sent before the handshake completes, do not carry the same guarantee — early data can even be replayed, which is why it is restricted to requests that are safe to repeat. So the main risk from a leaked key is future impersonation, with those two bounded exceptions. Claiming every TLS 1.3 connection is protected is the oversimplified version to avoid.",
+      "id": "q5",
+      "options": [
+        "All of them, in every case: every TLS 1.3 connection is forward secret, including resumed connections and early data sent before the handshake ends.",
+        "None of them: a stolen long-term key can decrypt every recorded session, because session keys are derived directly from that key alone.",
+        "Those that used a fresh ephemeral exchange, as the normal handshake does; PSK-only resumption and 0-RTT early data lack that guarantee.",
+        "Only sessions to sites with EV certificates, because forward secrecy is a feature of the validation level rather than the key exchange."
+      ],
+      "question": "A site's long-term private key is stolen. Which recorded past sessions does forward secrecy protect?",
+      "review": {
+        "anchor": "forward-secrecy",
+        "label": "Reason one — forward secrecy, precisely",
+        "videoSeconds": 84
+      },
+      "topic": "Forward secrecy belongs to the ephemeral modes"
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "GpCTPYcZcJ8"
+}

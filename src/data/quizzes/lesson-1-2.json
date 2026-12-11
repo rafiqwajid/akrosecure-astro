@@ -1,0 +1,100 @@
+{
+  "course": "tls-certificates-basics",
+  "intro": "Pick an answer for each question. You will see right away whether it is correct, with a short explanation.",
+  "lesson": "lesson-1-2",
+  "questions": [
+    {
+      "correctIndex": 2,
+      "explanation": "A key is the secret setting that controls the scrambling: with the right key, the jumble turns back into the original message, and without it the message stays unreadable. During the handshake your browser and the endpoint derive traffic keys for this connection, and only the endpoints holding them can unscramble the traffic in transit. The tempting mix-up is with the certificate: the endpoint's private key is separate — it proves identity and is never sent, while certificates themselves are public. Note the boundary: data is readable before scrambling and after unscrambling, so a compromised endpoint can still read it.",
+      "id": "q1",
+      "options": [
+        "A key is the certificate your browser downloads during the handshake; the endpoint's private key is then sent to your browser so both sides can unscramble traffic for this connection, including every page that follows.",
+        "A key is a public setting anyone may use to scramble a message; once traffic is scrambled with it, any observer holding the same public setting can unscramble and read it in transit.",
+        "A key is the secret setting that controls the scrambling: with it the jumble becomes readable again. Browser and endpoint derive traffic keys per connection, separate from the endpoint's private key.",
+        "A key is the password you type to sign in to a website; the handshake sends it to the endpoint, which uses it to scramble everything that follows for the rest of the connection."
+      ],
+      "question": "What does a key do in encryption — and how do the keys in this lesson differ?",
+      "topic": "What a key does",
+      "review": {
+        "label": "A key controls the scrambling",
+        "anchor": "key-controls-scrambling",
+        "videoSeconds": 48
+      }
+    },
+    {
+      "correctIndex": 0,
+      "explanation": "Privacy is working: with HTTPS, an observer on the café path sees scrambled content, not your password or balance — assuming the endpoints themselves are sound. The limit showing is metadata: the network still sees the destination it delivers to, plus timing and roughly how much data moved, like the address and size written on the outside of the envelope. The option claiming the network sees nothing about the visit goes too far — HTTPS protects contents from path observers, not the delivery information, and never from the recipient: the bank itself still receives your password.",
+      "id": "q2",
+      "options": [
+        "Privacy is working: your password travels scrambled, assuming the endpoints are sound. The limit is metadata — HTTPS does not reliably hide the destination, timing, or amount of data.",
+        "Identity is working: the café network checked the bank's certificate and let the password through unread. The limit is that HTTPS hides contents only after you have signed in to the site.",
+        "Integrity is working: the café network can see the password but cannot change it without detection. The limit is that HTTPS protects amounts and balances, but not the site's address or name.",
+        "Privacy is working: your password travels scrambled, and the café network sees nothing about the visit. The limit is that this protection ends the moment you close the browser tab."
+      ],
+      "question": "Someone running a café network can see that you visited your bank's website, but cannot read your password. Which protection is working, and which limit is showing?",
+      "topic": "Privacy working, metadata showing",
+      "review": {
+        "label": "First, privacy — the café example",
+        "anchor": "first-privacy",
+        "videoSeconds": 116
+      }
+    },
+    {
+      "correctIndex": 3,
+      "explanation": "No. The indicator means the channel to that address is protected and the endpoint proved it holds the private key for a certificate your browser accepted for that address. A domain-validated certificate proves only control of a domain, not the operator's character — a scammer's site can hold a valid one, and HTTPS will deliver its phishing pages or malicious downloads privately. The indicator was never a character reference, and HTTPS was never built to block dishonest content; judging the operator remains your job.",
+      "id": "q3",
+      "options": [
+        "Yes — a valid certificate is issued only after the operator's honesty and business practices are checked, so a scammer holding one means the certificate checks themselves broke down in the first place.",
+        "Yes — HTTPS is meant to block phishing pages and malicious downloads, so if a scammer's page loads over a secure connection, the protection has not done its job properly.",
+        "No — the padlock means the site's content has been verified as safe, but scammers can still trick people with convincing wording, so the failure lies with the visitor's judgement.",
+        "No — the indicator reports a protected channel to that address, and a domain-validated certificate proves only domain control, not honesty, so HTTPS can deliver a scammer's pages privately."
+      ],
+      "question": "A website has a padlock, but it is run by scammers. Has HTTPS failed?",
+      "topic": "A padlock on a scammer's site",
+      "review": {
+        "label": "The honest limits — a dishonest site",
+        "anchor": "honest-limits-dishonest-site",
+        "videoSeconds": 326
+      }
+    },
+    {
+      "correctIndex": 1,
+      "explanation": "TLS uses authenticated encryption: scrambling plus a tamper-evident check that is verified before contents are released. Alter the data in transit and the check fails; the connection is rejected, not delivered altered — that is what makes a quietly changed payment amount or a swapped download detectable. Plain scrambling alone would not promise this, which is why the option saying encryption cannot detect changes describes only half the mechanism. Notice the boundary: integrity covers the journey, not the source. If the server itself sends a wrong amount or a harmful file, TLS delivers it faithfully — a protected download is not automatically a safe download.",
+      "id": "q4",
+      "options": [
+        "The altered amount is delivered as sent, because encryption scrambles the contents but cannot tell whether they were changed after the sender released them on their journey across the network to your browser.",
+        "TLS's tamper-evident check fails, so the connection is rejected, not delivered altered. Integrity covers the journey, not the source — a wrong amount sent by the server itself would arrive faithfully.",
+        "Your browser quietly corrects the amount back to what the sender intended, using the certificate to rebuild the original message before showing you the completed payment page on your screen.",
+        "The amount arrives altered, but your browser warns you afterward and asks whether to accept the change, so you can decide whether the new amount looks reasonable to you."
+      ],
+      "question": "Someone on the network alters a payment amount while it travels over HTTPS. What happens?",
+      "topic": "Integrity: tampering is detected, not delivered",
+      "review": {
+        "label": "Second, integrity",
+        "anchor": "second-integrity",
+        "videoSeconds": 170
+      }
+    },
+    {
+      "correctIndex": 2,
+      "explanation": "Encryption without authentication protects the conversation with whoever answered. An impostor who can redirect your traffic — by spoofing a lookup or running a rogue network — could agree on encryption with you and read everything: privately encrypted, straight to the wrong hands. That is why identity is a separate job: the certificate must chain to a trust anchor your browser is configured to trust, cover the exact hostname reached, and be in date, and the endpoint must prove it holds the matching private key. A self-signed certificate can name the right address and encrypt soundly, yet fail here because no trusted chain vouches for it. Check identity before trusting privacy — and remember identity confirms the address actually reached, which Lesson 1.3 takes further.",
+      "id": "q5",
+      "options": [
+        "It does not — once encryption is agreed, the conversation is private no matter who answered, so an impostor who sets up encryption first still cannot read what you send.",
+        "Identity matters only for the padlock's appearance: encryption alone already guarantees you are talking to the intended site, and the certificate simply makes that visible to you in the address bar.",
+        "Encryption without authentication protects the conversation with whoever answered. Identity checks — chain, exact hostname, validity, private-key proof — must pass before privacy is trusted.",
+        "Identity matters because certificates do the scrambling: without a certificate from the real site, your browser has no key and cannot encrypt anything it sends onward."
+      ],
+      "question": "An impostor redirects your traffic to their own computer and agrees on encryption with your browser. Why does identity matter here?",
+      "topic": "Encryption without authentication",
+      "review": {
+        "label": "Third, identity — encryption without authentication",
+        "anchor": "encryption-without-authentication",
+        "videoSeconds": 301
+      }
+    }
+  ],
+  "title": "Check your understanding",
+  "videoId": "eLMs0LsBL_4",
+  "nextLessonLabel": "Lesson 1.3"
+}
