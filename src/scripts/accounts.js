@@ -825,7 +825,7 @@
         : 'Private: the verification link does not show your name. Make it public when you want to share it.'
     );
     card.appendChild(status);
-    if (course && course.lessons.some(function (l) { return !l.completed; })) {
+    if (course && course.lessons.some(function (l) { return !l.done; })) {
       card.appendChild(
         el(
           'p',
@@ -985,7 +985,7 @@
         var cert = liveByCourse[course.id];
         var complete =
           course.lessons.length > 0 &&
-          course.lessons.every(function (l) { return l.completed; });
+          course.lessons.every(function (l) { return l.done; });
         if (cert) {
           host.appendChild(renderCertificateCard(cert, course, refresh));
           shown = true;
