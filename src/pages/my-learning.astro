@@ -61,15 +61,23 @@ const catalogue = courses
 
           <div data-akro-courses></div>
 
-          <div class="akro-account-box">
-            <h3>Certificates</h3>
-            <p>Verifiable certificates of completion are planned for a later phase of AkroSecure Training. They are not available yet, so there is nothing to download here today — your progress above is what will count when they arrive.</p>
-          </div>
+          <div data-akro-certificates></div>
 
-          <div class="akro-account-box">
+          <div class="akro-account-box" data-akro-account-actions>
             <h3>Your account and data</h3>
-            <p>We store only your name, email address and lesson progress. Read the <a href="/privacy/">privacy notice</a> for what that means in plain language.</p>
-            <p>To delete your account and all of your data, email <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a> from the address you signed in with. Self-serve deletion is planned for a later phase; until then, email is the way and we will confirm once it is done.</p>
+            <p>We store only your name, email address, lesson progress, quiz scores and any certificates you get. Read the <a href="/privacy/">privacy notice</a> for what that means in plain language.</p>
+            <div class="akro-dash-actions">
+              <button type="button" class="btn ghost" data-akro-signout-everywhere>Sign out everywhere</button>
+            </div>
+            <h4>Delete your account</h4>
+            <p>Deleting removes your account, progress, quiz scores and certificates permanently. Certificate verification links will stop showing your name, and signing in again later creates a new, empty account. We will email you a confirmation.</p>
+            <label class="akro-cert-name-label">Type DELETE to confirm
+              <input type="text" class="akro-cert-name-input" data-akro-delete-confirm autocomplete="off" />
+            </label>
+            <div class="akro-dash-actions">
+              <button type="button" class="btn ghost" data-akro-delete-account>Delete my account permanently</button>
+            </div>
+            <p class="akro-cert-status" data-akro-account-status></p>
           </div>
         </div>
 
