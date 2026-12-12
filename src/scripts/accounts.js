@@ -1,4 +1,4 @@
-/* AkroSecure accounts — Phase 1 client script.
+/* AkroSecure accounts — Phase 1 + Phase 2 certificates client script.
    No dependencies. Every failure degrades to "signed out" and never
    blocks reading: lessons are fully readable without an account.
 
@@ -14,6 +14,12 @@
                               embedded in the dashboard page)
      POST /api/progress  { course, lesson, completed }
      POST /auth/logout
+     POST /api/certificates/issue { course, name }
+     GET  /api/certificates/mine
+     POST /api/certificates/visibility { credential_id, visibility }
+     POST /api/certificates/withdraw { credential_id }
+     POST /api/account/sign-out-everywhere
+     POST /api/account/delete { confirm: 'DELETE' }
      GET  /auth/google | /auth/github | /auth/linkedin
      POST /auth/email    { email, next? }
    All requests send credentials: 'include'. Mutations also send the
@@ -579,6 +585,443 @@
     return card;
   }
 
+  /* ---------- Phase 2: certificates ---------- */
+  function postJson(path, payload) {
+    return fetch(apiUrl(path), {
+      method: 'POST',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json', 'X-Akro-Request': '1' },
+      body: JSON.stringify(payload || {}),
+    }).then(function (res) {
+      return res.json().then(function (data) {
+        if (!res.ok || !data.ok) {
+          throw new Error(
+            (data && data.message) || 'Something went wrong. Please try again.'
+          );
+        }
+        return data;
+      });
+    });
+  }
+
+  function fetchMyCertificates() {
+    return fetch(apiUrl('/api/certificates/mine'), {
+      credentials: 'include',
+      headers: { Accept: 'application/json' },
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('certificates: ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        return data && Array.isArray(data.certificates) ? data.certificates : [];
+      })
+      .catch(function () {
+        return [];
+      });
+  }
+
+  function formatCertDate(epochSeconds) {
+    try {
+      return new Date(epochSeconds * 1000).toLocaleDateString('en-CA', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function ridgeLogoSvg(innerFill) {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 56 48');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.innerHTML =
+      '<path d="M24 40 L36 15 L48 40 Z" fill="none" stroke="#0d7a6f" stroke-width="3" stroke-linejoin="round" opacity="0.75"/>' +
+      '<path d="M6 40 L24 8 L42 40 Z" fill="#0c2a44"/>' +
+      '<path d="M16.5 40 L24 26 L31.5 40 Z" fill="' + innerFill + '"/>' +
+      '<circle cx="24" cy="19" r="2.6" fill="#b7791f"/>';
+    return svg;
+  }
+
+  /* The chosen design: landscape navy university classic.
+     No lesson counts, hours, exercises, "free" or "introductory" wording. */
+  function buildCertificateElement(cert) {
+    var wrap = el('div', 'akro-cert-wrap');
+    var certEl = el('div', 'akro-cert');
+    var inner = el('div', 'akro-cert-inner');
+
+    var head = el('div', 'akro-cert-head');
+    var logo = ridgeLogoSvg('#fffdf7');
+    logo.setAttribute('class', 'akro-cert-logo');
+    head.appendChild(logo);
+    var brand = el('div', 'akro-cert-brand');
+    brand.appendChild(el('div', 'akro-cert-brand-name', 'AkroSecure'));
+    brand.appendChild(el('div', 'akro-cert-brand-sub', 'TRAINING INSTITUTE'));
+    head.appendChild(brand);
+    inner.appendChild(head);
+    inner.appendChild(el('div', 'akro-cert-rule'));
+    inner.appendChild(el('div', 'akro-cert-kicker', 'CERTIFICATE OF COMPLETION'));
+    inner.appendChild(el('div', 'akro-cert-italic', 'This is to certify that'));
+    var nameEl = el(
+      'div',
+      'akro-cert-name' +
+        (cert.name_on_certificate.length > 28 ? ' akro-cert-long' : ''),
+      cert.name_on_certificate
+    );
+    inner.appendChild(nameEl);
+    inner.appendChild(
+      el('div', 'akro-cert-italic', 'has successfully completed the course')
+    );
+    var courseEl = el(
+      'div',
+      'akro-cert-course' +
+        (cert.course_title.length > 34 ? ' akro-cert-long' : ''),
+      cert.course_title
+    );
+    inner.appendChild(courseEl);
+
+    var foot = el('div', 'akro-cert-foot');
+    var dateBox = el('div', 'akro-cert-foot-box');
+    dateBox.appendChild(el('div', 'akro-cert-foot-value', formatCertDate(cert.issued_at)));
+    dateBox.appendChild(el('div', 'akro-cert-foot-label', 'DATE ISSUED'));
+    foot.appendChild(dateBox);
+
+    var seal = el('div', 'akro-cert-seal');
+    var sealLogo = ridgeLogoSvg('#fdf6e3');
+    sealLogo.setAttribute('class', 'akro-cert-seal-logo');
+    seal.appendChild(sealLogo);
+    foot.appendChild(seal);
+
+    var issuerBox = el('div', 'akro-cert-foot-box akro-cert-foot-right');
+    issuerBox.appendChild(el('div', 'akro-cert-signature', 'AkroSecure Training'));
+    issuerBox.appendChild(el('div', 'akro-cert-foot-label', 'ISSUED BY'));
+    foot.appendChild(issuerBox);
+    inner.appendChild(foot);
+
+    inner.appendChild(
+      el(
+        'div',
+        'akro-cert-verify',
+        'Credential ID ' +
+          cert.credential_id +
+          ' \u00B7 Verify at akrosecure.com/certificates'
+      )
+    );
+    certEl.appendChild(inner);
+    wrap.appendChild(certEl);
+    return wrap;
+  }
+
+  function printCertificate(cert) {
+    var root = el('div', 'akro-print-root');
+    root.appendChild(buildCertificateElement(cert));
+    document.body.appendChild(root);
+    document.body.classList.add('akro-printing-cert');
+    function cleanup() {
+      document.body.classList.remove('akro-printing-cert');
+      if (root.parentNode) root.parentNode.removeChild(root);
+      window.removeEventListener('afterprint', cleanup);
+    }
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+    setTimeout(cleanup, 1000);
+  }
+
+  function linkedInAddUrl(cert) {
+    var issued = new Date(cert.issued_at * 1000);
+    var params = new URLSearchParams({
+      startTask: 'CERTIFICATION_NAME',
+      name: cert.course_title + ' — Certificate of Completion',
+      organizationName: 'AkroSecure',
+      issueYear: String(issued.getUTCFullYear()),
+      issueMonth: String(issued.getUTCMonth() + 1),
+      certUrl: cert.verify_url,
+      certId: cert.credential_id,
+    });
+    return 'https://www.linkedin.com/profile/add?' + params.toString();
+  }
+
+  function linkedInShareUrl(cert) {
+    return (
+      'https://www.linkedin.com/sharing/share-offsite/?url=' +
+      encodeURIComponent(cert.verify_url)
+    );
+  }
+
+  function certButton(label, className) {
+    var btn = el('button', className || 'btn ghost', label);
+    btn.type = 'button';
+    return btn;
+  }
+
+  function renderCertificateCard(cert, course, refresh) {
+    var card = el('div', 'akro-dash-card akro-cert-card');
+    var withdrawn = cert.withdrawn_at != null;
+    card.appendChild(
+      el('h3', '', cert.course_title + (withdrawn ? ' (withdrawn)' : ''))
+    );
+    if (withdrawn) {
+      card.appendChild(
+        el(
+          'p',
+          '',
+          'This certificate was withdrawn. Its verification page no longer shows your name. ' +
+            'You can get a new certificate below while the course is complete.'
+        )
+      );
+      return card;
+    }
+    card.appendChild(buildCertificateElement(cert));
+    var status = el(
+      'p',
+      'akro-cert-status',
+      cert.visibility === 'public'
+        ? 'Public: anyone with the verification link can see your name, the course and the issue date.'
+        : 'Private: the verification link does not show your name. Make it public when you want to share it.'
+    );
+    card.appendChild(status);
+    if (course && course.lessons.some(function (l) { return !l.completed; })) {
+      card.appendChild(
+        el(
+          'p',
+          'akro-cert-status',
+          'Certificate issued ' +
+            formatCertDate(cert.issued_at) +
+            '. A lesson in this course is currently marked incomplete; the certificate records your completion on the issue date and stays valid unless you withdraw it.'
+        )
+      );
+    }
+    var actions = el('div', 'akro-dash-actions');
+    var downloadBtn = certButton('Download / print (PDF)', 'btn');
+    downloadBtn.addEventListener('click', function () {
+      printCertificate(cert);
+    });
+    actions.appendChild(downloadBtn);
+
+    var toggleBtn = certButton(
+      cert.visibility === 'public' ? 'Make private' : 'Make public'
+    );
+    toggleBtn.addEventListener('click', function () {
+      toggleBtn.disabled = true;
+      postJson('/api/certificates/visibility', {
+        credential_id: cert.credential_id,
+        visibility: cert.visibility === 'public' ? 'private' : 'public',
+      })
+        .then(refresh)
+        .catch(function (err) {
+          toggleBtn.disabled = false;
+          status.textContent = err.message;
+        });
+    });
+    actions.appendChild(toggleBtn);
+
+    var copyBtn = certButton('Copy verification link');
+    copyBtn.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cert.verify_url).then(function () {
+          copyBtn.textContent = 'Link copied';
+        });
+      } else {
+        window.prompt('Copy your verification link:', cert.verify_url);
+      }
+    });
+    actions.appendChild(copyBtn);
+
+    var addLink = el('a', 'btn ghost', 'Add to LinkedIn profile');
+    addLink.href = linkedInAddUrl(cert);
+    addLink.target = '_blank';
+    addLink.rel = 'noopener';
+    actions.appendChild(addLink);
+
+    var shareLink = el('a', 'btn ghost', 'Share on LinkedIn');
+    shareLink.href = linkedInShareUrl(cert);
+    shareLink.target = '_blank';
+    shareLink.rel = 'noopener';
+    actions.appendChild(shareLink);
+
+    var withdrawBtn = certButton('Withdraw certificate');
+    withdrawBtn.addEventListener('click', function () {
+      if (
+        !window.confirm(
+          'Withdraw this certificate? Its verification page will stop showing your name. This cannot be undone, but you can get a new certificate while the course is complete.'
+        )
+      ) {
+        return;
+      }
+      withdrawBtn.disabled = true;
+      postJson('/api/certificates/withdraw', {
+        credential_id: cert.credential_id,
+      })
+        .then(refresh)
+        .catch(function (err) {
+          withdrawBtn.disabled = false;
+          status.textContent = err.message;
+        });
+    });
+    actions.appendChild(withdrawBtn);
+    card.appendChild(actions);
+    if (cert.visibility !== 'public') {
+      card.appendChild(
+        el(
+          'p',
+          'akro-cert-status',
+          'Tip: make the certificate public before sharing it on LinkedIn, so people who open the link can verify it.'
+        )
+      );
+    }
+    return card;
+  }
+
+  function renderGetCertificate(course, me, refresh) {
+    var card = el('div', 'akro-dash-card akro-cert-card');
+    card.appendChild(el('h3', '', 'Your certificate is ready'));
+    card.appendChild(
+      el(
+        'p',
+        '',
+        'You have completed every lesson of ' +
+          course.title +
+          '. Confirm the name to print on your certificate:'
+      )
+    );
+    var label = el('label', 'akro-cert-name-label', 'Name on certificate');
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 80;
+    input.className = 'akro-cert-name-input';
+    input.value = (me.user && me.user.name) || '';
+    label.appendChild(input);
+    card.appendChild(label);
+    var status = el('p', 'akro-cert-status', '');
+    var btn = certButton('Get my certificate', 'btn');
+    btn.addEventListener('click', function () {
+      btn.disabled = true;
+      status.textContent = 'Issuing your certificate\u2026';
+      postJson('/api/certificates/issue', {
+        course: course.id,
+        name: input.value,
+      })
+        .then(refresh)
+        .catch(function (err) {
+          btn.disabled = false;
+          status.textContent = err.message;
+        });
+    });
+    var actions = el('div', 'akro-dash-actions');
+    actions.appendChild(btn);
+    card.appendChild(actions);
+    card.appendChild(status);
+    card.appendChild(
+      el(
+        'p',
+        'akro-cert-status',
+        'Your certificate starts private. You choose if and when to make its verification page public.'
+      )
+    );
+    return card;
+  }
+
+  function renderCertificatesSection(me, courses) {
+    var host = document.querySelector('[data-akro-certificates]');
+    if (!host) return;
+    function refresh() {
+      renderCertificatesSection(me, courses);
+    }
+    fetchMyCertificates().then(function (certificates) {
+      host.textContent = '';
+      var heading = el('h2', 'akro-cert-heading', 'Certificates');
+      host.appendChild(heading);
+      var liveByCourse = {};
+      certificates.forEach(function (cert) {
+        if (cert.withdrawn_at == null) liveByCourse[cert.course_slug] = cert;
+      });
+      var shown = false;
+      (courses || []).forEach(function (course) {
+        var cert = liveByCourse[course.id];
+        var complete =
+          course.lessons.length > 0 &&
+          course.lessons.every(function (l) { return l.completed; });
+        if (cert) {
+          host.appendChild(renderCertificateCard(cert, course, refresh));
+          shown = true;
+        } else if (complete) {
+          host.appendChild(renderGetCertificate(course, me, refresh));
+          shown = true;
+        }
+      });
+      certificates
+        .filter(function (cert) { return cert.withdrawn_at != null; })
+        .forEach(function (cert) {
+          host.appendChild(renderCertificateCard(cert, null, refresh));
+          shown = true;
+        });
+      if (!shown) {
+        host.appendChild(
+          el(
+            'p',
+            '',
+            'Complete every lesson of a course and your verifiable certificate of completion will be available here.'
+          )
+        );
+      }
+    });
+  }
+
+  function wireAccountActions(me) {
+    var root = document.querySelector('[data-akro-account-actions]');
+    if (!root || root.dataset.akroWired) return;
+    root.dataset.akroWired = '1';
+    var status = root.querySelector('[data-akro-account-status]');
+    function say(message) {
+      if (status) status.textContent = message;
+    }
+    var everywhereBtn = root.querySelector('[data-akro-signout-everywhere]');
+    if (everywhereBtn) {
+      everywhereBtn.addEventListener('click', function () {
+        if (!window.confirm('Sign out on every device, including this one?')) return;
+        everywhereBtn.disabled = true;
+        postJson('/api/account/sign-out-everywhere', {})
+          .then(function () {
+            window.location.href = '/sign-in/';
+          })
+          .catch(function (err) {
+            everywhereBtn.disabled = false;
+            say(err.message);
+          });
+      });
+    }
+    var deleteInput = root.querySelector('[data-akro-delete-confirm]');
+    var deleteBtn = root.querySelector('[data-akro-delete-account]');
+    if (deleteBtn && deleteInput) {
+      deleteBtn.addEventListener('click', function () {
+        if (deleteInput.value !== 'DELETE') {
+          say('Type DELETE in the box to confirm.');
+          return;
+        }
+        if (
+          !window.confirm(
+            'Delete your account permanently? Your progress, quiz scores and certificates will be removed and certificate links will stop showing your name. This cannot be undone.'
+          )
+        ) {
+          return;
+        }
+        deleteBtn.disabled = true;
+        postJson('/api/account/delete', { confirm: 'DELETE' })
+          .then(function () {
+            window.location.href = '/training/?account=deleted';
+          })
+          .catch(function (err) {
+            deleteBtn.disabled = false;
+            say(err.message);
+          });
+      });
+    }
+  }
+
+
   function renderDashboard(me, dashboard) {
     var root = document.querySelector('[data-akro-dashboard]');
     if (!root) return;
@@ -604,10 +1047,10 @@
       accountLine.textContent = 'Signed in as ' + me.user.email + '.';
     }
 
+    var courses = normalizeCourses(dashboard, me, readCatalogue());
     var coursesHost = signedIn.querySelector('[data-akro-courses]');
     if (coursesHost) {
       coursesHost.textContent = '';
-      var courses = normalizeCourses(dashboard, me, readCatalogue());
       if (!courses.length) {
         coursesHost.appendChild(
           el('p', '', 'Your courses will appear here once you start learning.')
@@ -617,6 +1060,8 @@
         coursesHost.appendChild(renderCourseCard(course));
       });
     }
+    renderCertificatesSection(me, courses);
+    wireAccountActions(me);
     wireSignOutButtons(signedIn);
   }
 
