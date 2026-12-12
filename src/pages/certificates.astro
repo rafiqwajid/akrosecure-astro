@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Verify a certificate — AkroSecure"
+  description="Check an AkroSecure certificate of completion by its credential ID."
+>
+  <main id="top">
+    <div class="page-head">
+      <div class="wrap">
+        <p class="crumb"><a href="/">Home</a> / <a href="/training/">Training</a> / Verify a certificate</p>
+        <h1>Verify a certificate</h1>
+        <p class="lede">Enter the credential ID printed on the certificate to check it.</p>
+      </div>
+    </div>
+    <section class="block">
+      <div class="wrap narrow">
+        <form data-akro-cert-lookup>
+          <label class="akro-cert-name-label">Credential ID
+            <input type="text" class="akro-cert-name-input" data-akro-cert-id
+              placeholder="AKR-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XX" autocomplete="off" />
+          </label>
+          <div class="akro-dash-actions">
+            <button type="submit" class="btn">Verify</button>
+          </div>
+          <p class="akro-cert-status" data-akro-cert-lookup-status></p>
+        </form>
+        <p>Certificates are private unless the holder chooses to make them public. A private or withdrawn certificate will not show the holder's name here.</p>
+        <noscript><p>Verification needs JavaScript, or open the verification link from the certificate directly.</p></noscript>
+      </div>
+    </section>
+  </main>
+  <script is:inline>
+    document.querySelector('[data-akro-cert-lookup]').addEventListener('submit', function (event) {
+      event.preventDefault();
+      var id = document.querySelector('[data-akro-cert-id]').value.trim().toUpperCase();
+      var status = document.querySelector('[data-akro-cert-lookup-status]');
+      if (!id) { status.textContent = 'Please enter a credential ID.'; return; }
+      window.location.href = '/certificates/' + encodeURIComponent(id) + '/';
+    });
+  </script>
+</BaseLayout>
