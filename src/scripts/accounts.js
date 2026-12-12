@@ -212,8 +212,50 @@
     if (badge) badge.hidden = !completed;
   }
 
-  function hydrateLesson(me) {
+  function ensureLessonBar() {
     var bar = document.querySelector('[data-akro-lesson]');
+    if (bar) return bar;
+    var m = window.location.pathname.match(/^\/training\/([^/]+)\/([^/]+)\/?$/);
+    if (!m) return null;
+    bar = el('div', 'akro-complete-bar');
+    bar.setAttribute('data-akro-lesson', '');
+    bar.dataset.course = m[1];
+    bar.dataset.lesson = m[2];
+    var out = el('p', 'akro-complete-signedout');
+    out.setAttribute('data-akro-complete-signedout', '');
+    out.appendChild(document.createTextNode('Finished this lesson? '));
+    var link = el('a', '', 'Sign in to track your progress');
+    link.href = '/sign-in/?next=' + encodeURIComponent(window.location.pathname);
+    out.appendChild(link);
+    out.appendChild(document.createTextNode(' \u2014 the lesson stays free either way.'));
+    var inn = el('div', 'akro-complete-signedin');
+    inn.setAttribute('data-akro-complete-signedin', '');
+    inn.hidden = true;
+    var btn = el('button', 'btn ghost akro-complete-btn');
+    btn.type = 'button';
+    btn.setAttribute('data-akro-complete-btn', '');
+    btn.setAttribute('aria-pressed', 'false');
+    var tick = el('span', 'akro-complete-tick', '\u2713');
+    tick.setAttribute('aria-hidden', 'true');
+    var label = el('span', '', 'Mark complete');
+    label.setAttribute('data-akro-complete-label', '');
+    btn.appendChild(tick);
+    btn.appendChild(label);
+    var state = el('span', 'akro-complete-state');
+    state.setAttribute('data-akro-complete-state', '');
+    state.setAttribute('role', 'status');
+    inn.appendChild(btn);
+    inn.appendChild(state);
+    bar.appendChild(out);
+    bar.appendChild(inn);
+    var nav = document.querySelector('.lesson-nav');
+    if (nav && nav.parentNode) nav.parentNode.insertBefore(bar, nav);
+    else document.body.appendChild(bar);
+    return bar;
+  }
+
+  function hydrateLesson(me) {
+    var bar = ensureLessonBar();
     if (!bar) return;
     var signedOut = bar.querySelector('[data-akro-complete-signedout]');
     var signedIn = bar.querySelector('[data-akro-complete-signedin]');
