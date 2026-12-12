@@ -407,19 +407,46 @@
       dashboard.courses.length
     ) {
       return dashboard.courses.map(function (course) {
-        var lessons = Array.isArray(course.lessons) ? course.lessons : [];
+        var courseId = course.id || course.slug || '';
+        /* The Worker reports counts and completed lesson IDs, not a
+           lesson list; lesson titles and numbers come from the
+           catalogue embedded in the page. */
+        var cat = null;
+        for (var i = 0; i < catalogue.length; i++) {
+          if (catalogue[i].id === courseId) { cat = catalogue[i]; break; }
+        }
+        var completedIds = Array.isArray(course.completed)
+          ? course.completed
+          : [];
+        var scores =
+          course.quiz_scores && typeof course.quiz_scores === 'object'
+            ? course.quiz_scores
+            : {};
+        var source =
+          cat && Array.isArray(cat.lessons) && cat.lessons.length
+            ? cat.lessons
+            : Array.isArray(course.lessons)
+              ? course.lessons
+              : [];
         return {
-          id: course.id || course.slug || '',
-          title: course.title || 'Course',
-          lessons: lessons.map(function (lesson) {
+          id: courseId,
+          title: course.title || (cat && cat.title) || 'Course',
+          lessons: source.map(function (lesson) {
+            var lessonId = lesson.id || '';
+            var score = scores[lessonId];
             return {
-              id: lesson.id || '',
+              id: lessonId,
               num: lesson.lesson || lesson.num || '',
               title: lesson.title || '',
               moduleTitle: lesson.moduleTitle || '',
               done:
                 lesson.completed === true ||
-                isCompleted(me, course.id || course.slug, lesson.id),
+                completedIds.indexOf(lessonId) !== -1 ||
+                isCompleted(me, courseId, lessonId),
+              quiz:
+                score && typeof score.best_score === 'number'
+                  ? score
+                  : null,
             };
           }),
         };
@@ -532,6 +559,18 @@
       body.appendChild(heading);
       if (lesson.moduleTitle) {
         body.appendChild(el('p', 'akro-lesson-mod', lesson.moduleTitle));
+      }
+      if (lesson.quiz) {
+        body.appendChild(
+          el(
+            'p',
+            'akro-lesson-mod',
+            'Quiz best score: ' +
+              lesson.quiz.best_score +
+              ' of ' +
+              lesson.quiz.total
+          )
+        );
       }
       item.appendChild(body);
       list.appendChild(item);
