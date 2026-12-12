@@ -98,16 +98,16 @@ form.akro-email input:focus{outline:2px solid var(--teal);outline-offset:1px}
 .akro-cert-name-label{display:block;font-weight:600;margin-top:14px}
 .akro-cert-name-input{display:block;width:100%;max-width:26em;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--surface);color:var(--ink)}
 .akro-cert-wrap{container-type:inline-size;width:100%;margin-top:16px}
-.akro-cert{box-sizing:border-box;width:100%;aspect-ratio:297/210;background:#fffdf7;color:#1c2b3a;font-family:Georgia,'Times New Roman',serif;padding:2.2%;display:flex;font-size:2.35cqw}
-.akro-cert-inner{flex:1;border:.32em solid #0c2a44;outline:.11em solid #b7791f;outline-offset:-.95em;padding:4.5% 7%;text-align:center;display:flex;flex-direction:column}
+.akro-cert{overflow:hidden;box-sizing:border-box;width:100%;aspect-ratio:297/210;background:#fffdf7;color:#1c2b3a;font-family:Georgia,'Times New Roman',serif;padding:2.2%;display:flex;font-size:1.85cqw}
+.akro-cert-inner{flex:1;border:.32em solid #0c2a44;outline:.11em solid #b7791f;outline-offset:-.95em;padding:3.2% 6%;text-align:center;display:flex;flex-direction:column}
 .akro-cert-head{display:flex;align-items:center;justify-content:center;gap:1em}
 .akro-cert-logo{width:3.8em;height:auto}
 .akro-cert-brand{text-align:left}
 .akro-cert-brand-name{font-size:1.9em;font-weight:700;color:#0c2a44;letter-spacing:.05em;line-height:1.1}
 .akro-cert-brand-sub{font-family:Arial,Helvetica,sans-serif;font-size:.85em;letter-spacing:.34em;color:#8a6d2f}
-.akro-cert-rule{width:12em;height:.1em;background:#b7791f;margin:4.5% auto 0}
-.akro-cert-kicker{font-family:Arial,Helvetica,sans-serif;font-size:1.05em;letter-spacing:.42em;color:#5b6b7a;margin-top:4%}
-.akro-cert-italic{font-style:italic;font-size:1.2em;color:#5b6b7a;margin-top:3.5%}
+.akro-cert-rule{width:12em;height:.1em;background:#b7791f;margin:3% auto 0}
+.akro-cert-kicker{font-family:Arial,Helvetica,sans-serif;font-size:1.05em;letter-spacing:.42em;color:#5b6b7a;margin-top:2.6%}
+.akro-cert-italic{font-style:italic;font-size:1.2em;color:#5b6b7a;margin-top:2.4%}
 .akro-cert-name{font-size:3.6em;color:#0c2a44;margin-top:1.5%;line-height:1.15;overflow-wrap:break-word}
 .akro-cert-course{font-size:2.7em;color:#1c2b3a;margin-top:1.5%;line-height:1.2;overflow-wrap:break-word}
 .akro-cert-long{font-size:2.2em}
@@ -117,14 +117,14 @@ form.akro-email input:focus{outline:2px solid var(--teal);outline-offset:1px}
 .akro-cert-foot-value{font-size:1.1em;color:#1c2b3a}
 .akro-cert-foot-label{border-top:.09em solid #b9c4ce;padding-top:.3em;font-size:.85em;color:#7a8896;letter-spacing:.16em}
 .akro-cert-signature{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:1.5em;color:#0c2a44}
-.akro-cert-seal{width:6.8em;height:6.8em;border-radius:50%;border:.2em solid #b7791f;display:flex;align-items:center;justify-content:center;background:#fdf6e3;flex:none}
+.akro-cert-seal{width:5.6em;height:5.6em;border-radius:50%;border:.2em solid #b7791f;display:flex;align-items:center;justify-content:center;background:#fdf6e3;flex:none}
 .akro-cert-seal-logo{width:60%;height:auto}
-.akro-cert-verify{font-family:Arial,Helvetica,sans-serif;font-size:.9em;color:#7a8896;margin-top:3%}
+.akro-cert-verify{font-family:Arial,Helvetica,sans-serif;font-size:.9em;color:#7a8896;margin-top:2%}
 .akro-print-root{display:none}
 @media print{
   @page{size:A4 landscape;margin:0}
   body.akro-printing-cert>*{display:none!important}
   body.akro-printing-cert>.akro-print-root{display:block!important}
   .akro-print-root .akro-cert-wrap{margin:0;width:297mm}
-  .akro-print-root .akro-cert{width:297mm;height:210mm;aspect-ratio:auto;font-size:7mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .akro-print-root .akro-cert{width:297mm;height:210mm;aspect-ratio:auto;font-size:5.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
