@@ -19,7 +19,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <p class="akro-updated">Last updated: December 2026</p>
 
           <h2>The short version</h2>
-          <p>AkroSecure Training lessons are free to read and watch without an account. If you choose to create one, it exists for a single purpose: remembering which lessons you have finished so you can pick up where you left off. We collect the minimum needed for that, we never sell it, and you can have it deleted by emailing us.</p>
+          <p>AkroSecure Training lessons are free to read and watch without an account. If you choose to create one, it exists to remember which lessons you have finished so you can pick up where you left off, and to issue a certificate of completion when you finish a course. We collect the minimum needed for that, we never sell it, and you can delete your account yourself at any time.</p>
 
           <h2>What we collect</h2>
           <p>When you create an account and use it, we store:</p>
@@ -28,6 +28,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li><strong>Your email address</strong> — used to identify your account and, if you sign in by email, to send you sign-in links.</li>
             <li><strong>Your lesson progress</strong> — which lessons you have marked complete, and when.</li>
             <li><strong>Your quiz scores</strong> — your best score on each lesson quiz, how many questions it had, and how many times you attempted it.</li>
+            <li><strong>Your certificates</strong> — if you complete a course and ask for a certificate, we store the name you confirm for the certificate, the course, the issue date, a random credential ID, and whether you have made the certificate public or kept it private.</li>
             <li><strong>A session cookie</strong> — a small cookie in your browser that keeps you signed in. It contains a random session identifier, not your personal information, and it is set only when you sign in.</li>
           </ul>
           <p>That is the whole list. In particular:</p>
@@ -46,20 +47,24 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             <li>To sign you in and keep you signed in securely.</li>
             <li>To show your progress and your next lesson on your learning page.</li>
             <li>To send sign-in links you request, and to respond if you contact us about your account.</li>
+            <li>To issue your certificate of completion and, only if you make it public, to let anyone with its verification link confirm your name, the course and the issue date.</li>
           </ul>
           <p>We do not use your information for advertising, and we do not sell or rent it to anyone. We do not share it with third parties except the service providers strictly needed to run the site and send sign-in email, and only for those purposes.</p>
 
+          <h2>Certificates and public verification</h2>
+          <p>A certificate starts <strong>private</strong>: its verification page does not show your name. It becomes public only if you choose to make it public on your learning page, and you can make it private again or withdraw it at any time. Withdrawing removes your name from the verification page. Un-marking a lesson after a certificate is issued does not cancel the certificate, which records your completion on its issue date.</p>
+
           <h2>How long we keep it</h2>
-          <p>Your account information is kept while your account exists. If you ask us to delete your account, we delete your name, email address, progress records and quiz scores. We may keep a minimal record that a deletion took place, without your personal information, so we can show the request was honoured.</p>
+          <p>Your account information is kept while your account exists. If you delete your account, we delete your name, email address, progress records, quiz scores and certificates from the live system immediately, and email you a confirmation. Copies in platform backups age out on our hosting provider's backup cycle.</p>
 
           <h2>Deleting your account</h2>
-          <p>Email <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a> from the address you signed in with and ask for your account and data to be deleted. We will confirm once it is done. A self-serve delete button is planned for a later phase; until then, email is the way, and it works just as completely.</p>
+          <p>You can delete your account yourself on your <a href="/my-learning/">learning page</a>: type DELETE to confirm, and your account, progress, quiz scores and certificates are removed immediately and every sign-in session is ended. Certificate verification links will stop showing your name. We email a confirmation to your account address. If you cannot sign in, email <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a> from the address you signed in with and we will delete it for you.</p>
 
           <h2>Your rights</h2>
           <p>AkroSecure operates from Canada and handles personal information in line with the principles of the federal Personal Information Protection and Electronic Documents Act (PIPEDA): we collect only what we need, for purposes we have stated here, with your knowledge and consent. You may ask what personal information we hold about you, ask for it to be corrected, or ask for it to be deleted, by emailing <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a>.</p>
 
           <h2>Changes to this notice</h2>
-          <p>If what we collect or how we use it changes, this page will be updated and the date above will change with it. Material changes — for example, if a future phase adds certificates — will be described here before they take effect.</p>
+          <p>If what we collect or how we use it changes, this page will be updated and the date above will change with it. Material changes will be described here before they take effect.</p>
 
           <h2>Contact</h2>
           <p>Questions about this notice or your information: <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a>.</p>
