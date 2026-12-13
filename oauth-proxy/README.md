@@ -22,7 +22,8 @@ $0 on the Workers free tier (sign-ins are a handful of requests a month).
 
 ## Status
 
-UNTESTED — it cannot be tested until the GitHub account, repository and
-OAuth App exist. If sign-in fails after setup, the fallback is the GitHub
-web editor (edit the `.md` files directly on github.com); the site rebuilds
+LIVE AND VERIFIED — deployed as Worker `akrosecure-decap-oauth`;
+GitHub sign-in at akrosecure.com/admin verified working 2026-11-27
+(two-way handshake fix included). Fallback if sign-in ever fails: the
+GitHub web editor (edit files directly on github.com); the site rebuilds
 the same way.

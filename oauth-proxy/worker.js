@@ -13,10 +13,8 @@
  * 2026-11-27: the first version posted the token once and closed, but
  * Decap 3 expects a two-way handshake (see Step 3) — without it Decap
  * ignored the token, the popup closed, and the admin stayed logged out.
- * The fix below is NOT yet deployed to the Worker; deploy it from the
- * Cloudflare dashboard (Workers & Pages > akrosecure-decap-oauth >
- * Edit code > paste this file > Save and Deploy), then test the login
- * once at akrosecure.com/admin.
+ * The fix below IS deployed (Worker akrosecure-decap-oauth) and login
+ * was verified at akrosecure.com/admin on 2026-11-27.
  *
  * SETUP (after the GitHub OAuth App exists):
  *   1. Deploy: `npx wrangler deploy` from this folder (or paste this file
