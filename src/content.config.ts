@@ -45,6 +45,10 @@ const courses = defineCollection({
     shortTitle: z.string(),
     lede: z.string(),
     order: z.number().optional(),
+    // Small internal catalogue code label (catalogue/course page only;
+    // never on certificates). ogImage overrides the site-wide OG image.
+    code: z.string().optional(),
+    ogImage: z.string().optional(),
     introVideoId: z.string().optional(),
     introVideoDuration: z.string().optional(),
     cardMeta: z.array(metaCell),
