@@ -21,6 +21,13 @@ const catalogue = courses
         num: l.data.lesson,
         title: l.data.title,
         moduleTitle: l.data.moduleTitle,
+        // Module practice quizzes are scored under applied-module-N and
+        // shown on that module's final lesson row.
+        quizId:
+          course.id === 'applied-cybersecurity-fundamentals' &&
+          Number(l.data.lesson) % 4 === 0
+            ? 'applied-module-' + Number(l.data.lesson) / 4
+            : undefined,
       })),
   }))
   .filter((c) => c.lessons.length > 0);
@@ -46,7 +53,7 @@ const catalogue = courses
           <p>Your completed lessons and next step live here once you sign in. Signing in is free and passwordless — and every lesson remains free to read and watch without an account.</p>
           <div class="akro-dash-actions">
             <a class="btn" href="/sign-in/?next=%2Fmy-learning%2F">Sign in</a>
-            <a class="btn ghost" href="/training/tls-certificates-basics/">Browse the course</a>
+            <a class="btn ghost" href="/training/">Browse the courses</a>
           </div>
         </div>
 
@@ -84,7 +91,7 @@ const catalogue = courses
         <noscript>
           <div class="akro-dash-card akro-signedout-prompt">
             <h2>JavaScript is off</h2>
-            <p>Progress tracking needs JavaScript to load your account. The course itself does not: <a href="/training/tls-certificates-basics/">start TLS &amp; Certificates Basics</a> — every lesson is free to read and watch.</p>
+            <p>Progress tracking needs JavaScript to load your account. The course itself does not: <a href="/training/">browse the courses</a> — every lesson is free to read and watch.</p>
           </div>
         </noscript>
       </div>
