@@ -5,7 +5,7 @@ tag: PKI · CERTIFICATES · TLS / MTLS
 status: Coming soon
 statusBadge: Coming soon — in development
 shortTitle: Practical PKI, Certificates & TLS
-order: 2
+order: 3
 lede: "A lab-based course on the part of PKI that actually breaks in production: the certificate lifecycle. Design a PKI properly, automate issuance, configure TLS and mTLS correctly, and operate rotation, revocation and monitoring so certificates stop being an outage category."
 cardMeta:
   - label: Audience
