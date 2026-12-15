@@ -30,7 +30,9 @@ interface QuizQuestion {
   topic?: string;
   // Where to re-learn the idea: an in-page anchor (lesson section) and,
   // when known from the captions, the video moment in seconds.
-  review?: { label: string; anchor: string; videoSeconds?: number };
+  // href/videoId override the in-page anchor / quiz-level video for
+  // module quizzes whose review sections live on other lesson pages.
+  review?: { label: string; anchor: string; href?: string; videoId?: string; videoSeconds?: number };
 }
 interface Props {
   quiz: {
@@ -124,12 +126,12 @@ const introCheck =
             q.review && (
               <p class="quiz-review" data-review>
                 <strong>Review:</strong>{' '}
-                <a href={`#${q.review.anchor}`}>{q.review.label}</a>
-                {quiz.videoId && q.review.videoSeconds !== undefined && (
+                <a href={q.review.href ?? `#${q.review.anchor}`}>{q.review.label}</a>
+                {(q.review.videoId ?? quiz.videoId) && q.review.videoSeconds !== undefined && (
                   <>
                     {' · '}
                     <a
-                      href={`https://www.youtube.com/watch?v=${quiz.videoId}&t=${q.review.videoSeconds}s`}
+                      href={`https://www.youtube.com/watch?v=${q.review.videoId ?? quiz.videoId}&t=${q.review.videoSeconds}s`}
                       target="_blank"
                       rel="noopener"
                     >
@@ -160,9 +162,9 @@ const introCheck =
   </div>
   <noscript>
     <p class="quiz-noscript">
-      This quiz needs JavaScript to check your answers. The lesson above
-      covers every answer — re-read the five steps and the handshake
-      section to check yourself.
+      This quiz needs JavaScript to check your answers. The lessons in
+      this module cover every answer — re-read the review sections named
+      in each question to check yourself.
     </p>
   </noscript>
 </section>

@@ -11,7 +11,7 @@ const { course } = Astro.props;
 const badgeClass = course.data.status === 'Open for enrolment' ? 'badge now' : 'badge dev';
 ---
             <article class="course-card">
-              <div class="top"><span class={badgeClass}>{course.data.status}</span><span class="mono" style="font-size:13px;letter-spacing:1px;color:var(--muted);">{course.data.tag}</span></div>
+              <div class="top"><span class={badgeClass}>{course.data.status}</span>{course.data.code && <span class="mono" style="font-size:12px;letter-spacing:1px;color:var(--muted);">{course.data.code}</span>}<span class="mono" style="font-size:13px;letter-spacing:1px;color:var(--muted);">{course.data.tag}</span></div>
               <h3>{course.data.title}</h3>
               <p>{course.data.description}</p>
               <div class="meta-grid">
