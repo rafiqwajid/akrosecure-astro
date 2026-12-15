@@ -1,4 +1,5 @@
 /* AkroSecure accounts — Phase 1 + Phase 2 certificates client script.
+   Applied course update 2026-12-15: module quiz scores display.
    No dependencies. Every failure degrades to "signed out" and never
    blocks reading: lessons are fully readable without an account.
 
@@ -481,7 +482,9 @@
           title: course.title || (cat && cat.title) || 'Course',
           lessons: source.map(function (lesson) {
             var lessonId = lesson.id || '';
-            var score = scores[lessonId];
+            var score =
+              scores[lessonId] ||
+              (lesson.quizId ? scores[lesson.quizId] : undefined);
             return {
               id: lessonId,
               num: lesson.lesson || lesson.num || '',
@@ -491,6 +494,7 @@
                 lesson.completed === true ||
                 completedIds.indexOf(lessonId) !== -1 ||
                 isCompleted(me, courseId, lessonId),
+              quizId: lesson.quizId || null,
               quiz:
                 score && typeof score.best_score === 'number'
                   ? score
@@ -613,7 +617,7 @@
           el(
             'p',
             'akro-lesson-mod',
-            'Quiz best score: ' +
+            (lesson.quizId ? 'Module quiz best score: ' : 'Quiz best score: ') +
               lesson.quiz.best_score +
               ' of ' +
               lesson.quiz.total
