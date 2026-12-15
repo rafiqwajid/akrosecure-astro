@@ -1,0 +1,111 @@
+{
+  "id": "applied-module-4",
+  "title": "Module 4 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "applied-cybersecurity-fundamentals",
+  "lesson": "applied-module-4",
+  "videoId": "t9moIBLBbFE",
+  "nextLessonLabel": "Lesson 17: Know What You Have",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak's update service can distribute software to many customer systems. Which priority reasoning is strongest?",
+      "options": [
+        "Availability first, because every delayed update is always the greatest harm",
+        "Confidentiality first, because public release notes must never be readable",
+        "Integrity first, because altered or mistargeted updates can cause widespread incorrect behaviour",
+        "Equal priority always, because context must never change security decisions"
+      ],
+      "correctIndex": 2,
+      "explanation": "Integrity leads because altered or misdirected updates can affect many systems. A overstates delay as always greatest and ignores timing/context. B invents a need to hide public notes and misses distribution consequence. D rejects the contextual judgement taught in the lesson.",
+      "topic": "Lesson 13 — Priorities change by system",
+      "review": {
+        "label": "Lesson 13: Priorities change by system",
+        "anchor": "priorities-change-by-system",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-13/#priorities-change-by-system",
+        "videoId": "UNgw9iwHU7I",
+        "videoSeconds": 147
+      }
+    },
+    {
+      "id": "q2",
+      "question": "A supplier engineer authenticates with a passkey, then exports unrelated customer records. What is the best diagnosis?",
+      "options": [
+        "Authentication succeeded, but authorization scope and accountability review may have failed",
+        "Authentication failed automatically, because passkeys prevent every later harmful action",
+        "Authorization succeeded automatically, because strong sign-in grants all connected permissions",
+        "Accountability is unnecessary, because the passkey proves every action was appropriate"
+      ],
+      "correctIndex": 0,
+      "explanation": "The passkey can strongly support identity while permission remains excessive and evidence/review inadequate. B treats authentication as a guarantee over later actions. C collapses authentication into authorization. D confuses identity evidence with proof that actions were appropriate.",
+      "topic": "Lesson 14 — Alderpeak: Review remote support",
+      "review": {
+        "label": "Lesson 14: Alderpeak: Review remote support",
+        "anchor": "alderpeak-review-remote-support",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-14/#alderpeak-review-remote-support",
+        "videoId": "HdrjbL-SivQ",
+        "videoSeconds": 332
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Which emergency-access design best preserves least privilege during a serious outage?",
+      "options": [
+        "Permanent shared administrator access, because speed matters more than attribution",
+        "Individual time-limited elevation with alerting, records, expiry, and prompt review",
+        "Help-desk elevation after recognizing the caller's voice and urgent story",
+        "Broad access for all support staff, reviewed only after annual audit"
+      ],
+      "correctIndex": 1,
+      "explanation": "Governed break-glass access is individual, bounded, visible, and reviewed. A destroys attribution and leaves standing power. C relies on fragile voice/story verification. D recreates broad standing access and delays review.",
+      "topic": "Lesson 15 — Social engineering targets the exception path",
+      "review": {
+        "label": "Lesson 15: Social engineering targets the exception path",
+        "anchor": "social-engineering-targets-the-exception-path",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-15/#social-engineering-targets-the-exception-path",
+        "videoId": "8OdyjcJpb1k",
+        "videoSeconds": 277
+      }
+    },
+    {
+      "id": "q4",
+      "question": "A browser shows an encrypted connection to a convincing fake Alderpeak sign-in page. What does encryption prove?",
+      "options": [
+        "The operator is Alderpeak and the page content is safe",
+        "The password cannot be misused after the customer submits it",
+        "Traffic is protected from eavesdroppers, but the operator may be malicious",
+        "Authorization and accountability are handled by the encrypted connection itself"
+      ],
+      "correctIndex": 2,
+      "explanation": "Encryption can protect the channel while faithfully delivering credentials to the wrong operator. A confuses channel protection with business authenticity and content safety. B ignores endpoint/operator misuse. D assigns authorization and accountability to a control that does not provide them.",
+      "topic": "Lesson 16 — Encryption at the boundary",
+      "review": {
+        "label": "Lesson 16: Encryption at the boundary",
+        "anchor": "encryption-at-the-boundary",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-16/#encryption-at-the-boundary",
+        "videoId": "t9moIBLBbFE",
+        "videoSeconds": 224
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Which statement best distinguishes security from privacy?",
+      "options": [
+        "Security and privacy are identical whenever personal information is encrypted",
+        "Privacy removes the need for access control, logging, and recovery planning",
+        "Security only concerns technology, while privacy only concerns written policies",
+        "Security protects information; privacy governs collection, use, retention, sharing, and deletion"
+      ],
+      "correctIndex": 3,
+      "explanation": "The disciplines overlap but ask different questions. A ignores excessive collection or undisclosed use. B leaves remaining information exposed. C creates a false technology-versus-policy split and omits rights, purpose, and lifecycle.",
+      "topic": "Lesson 16 — Security and privacy are related, not identical",
+      "review": {
+        "label": "Lesson 16: Security and privacy are related, not identical",
+        "anchor": "security-and-privacy-are-related-not-identical",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-16/#security-and-privacy-are-related-not-identical",
+        "videoId": "t9moIBLBbFE",
+        "videoSeconds": 276
+      }
+    }
+  ]
+}

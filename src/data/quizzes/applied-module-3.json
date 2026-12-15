@@ -1,0 +1,111 @@
+{
+  "id": "applied-module-3",
+  "title": "Module 3 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "applied-cybersecurity-fundamentals",
+  "lesson": "applied-module-3",
+  "videoId": "P2AhyWJ_EDE",
+  "nextLessonLabel": "Lesson 13: Confidentiality, Integrity and Availability",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak's dashboard sign-in fails and the cause is unknown. What is the most defensible first classification?",
+      "options": [
+        "A confirmed data breach affecting every customer account",
+        "A service outage with wider consequences still being established",
+        "A cyberattack by an external adversary seeking payment",
+        "A minor technical error with no possible business impact"
+      ],
+      "correctIndex": 1,
+      "explanation": "** \n**Explanation:** B states the known service effect without inventing cause or scope. A is wrong because outage alone does not prove data access or disclosure. C is wrong because malicious action has not been evidenced. D is wrong because customer, support, maintenance, cost, and trust consequences may still emerge.",
+      "topic": "Lesson 9 — Separate known, possible, and unknown",
+      "review": {
+        "label": "Lesson 9: Separate known, possible, and unknown",
+        "anchor": "separate-known-possible-and-unknown",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-9/#separate-known-possible-and-unknown",
+        "videoId": "XMQWK65EZGY",
+        "videoSeconds": 132
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Alderpeak finds customer exports in a broadly accessible internal folder, with no evidence of outsider access. What should happen first?",
+      "options": [
+        "Delete every file immediately before anyone reviews contents",
+        "Announce a confirmed breach to every affected customer today",
+        "Restrict access, preserve evidence, and inventory the data",
+        "Leave access unchanged until an outsider proves misuse occurred"
+      ],
+      "correctIndex": 2,
+      "explanation": "** \n**Explanation:** C limits further spread while preserving facts needed for owner, retention, and disclosure decisions. A may destroy records needed for service, investigation, or duties. B overclaims breach without evidence. D preserves the exposure and weakens future evidence.",
+      "topic": "Lesson 10 — Ownership turns concern into action",
+      "review": {
+        "label": "Lesson 10: Ownership turns concern into action",
+        "anchor": "ownership-turns-concern-into-action",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-10/#ownership-turns-concern-into-action",
+        "videoId": "Byb989AqTJw",
+        "videoSeconds": 138
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Which statement about ransomware payment is technically and organizationally sound?",
+      "options": [
+        "Payment guarantees decryption, deletion, secrecy, and no further demands",
+        "Payment is a routine administrator task during system restoration work",
+        "Payment removes legal, insurance, and customer communication duties",
+        "Payment has uncertain outcomes and needs authorized specialist decision-making"
+      ],
+      "correctIndex": 3,
+      "explanation": "** \n**Explanation:** D bounds the outcome and places the decision with authorized leaders and legal/incident expertise. A promises results an extortionist may not deliver. B understates legal, ethical, insurance, and organizational consequences. C is false because duties and communication needs may remain or increase.",
+      "topic": "Lesson 11 — Payment is not a recovery guarantee",
+      "review": {
+        "label": "Lesson 11: Payment is not a recovery guarantee",
+        "anchor": "payment-is-not-a-recovery-guarantee",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-11/#payment-is-not-a-recovery-guarantee",
+        "videoId": "F7jI0qgOUw0",
+        "videoSeconds": 209
+      }
+    },
+    {
+      "id": "q4",
+      "question": "A supplier update is verified as coming from the expected supplier. What does that verification prove?",
+      "options": [
+        "The update is correct and safe for every Alderpeak environment",
+        "Origin and integrity checks passed; rollout still needs judgement",
+        "Alderpeak no longer needs monitoring, staging, or rollback planning",
+        "Any later failure must therefore be caused by Alderpeak staff"
+      ],
+      "correctIndex": 1,
+      "explanation": "** \n**Explanation:** B separates origin/integrity from correctness and suitability. A overclaims safety in every environment. C removes controls that limit faulty or malicious change. D invents causation and ignores supplier, design, dependency, and operational possibilities.",
+      "topic": "Lesson 11 — Updates: integrity is necessary, not sufficient",
+      "review": {
+        "label": "Lesson 11: Updates: integrity is necessary, not sufficient",
+        "anchor": "updates-integrity-is-necessary-not-sufficient",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-11/#updates-integrity-is-necessary-not-sufficient",
+        "videoId": "F7jI0qgOUw0",
+        "videoSeconds": 100
+      }
+    },
+    {
+      "id": "q5",
+      "question": "A supplier cloud outage disrupts Alderpeak service, and no fallback works. How should this be classified?",
+      "options": [
+        "A cyberattack, because customers cannot use the service normally",
+        "A resilience failure, because dependency and recovery arrangements proved inadequate",
+        "Neither problem, because the original failure happened outside Alderpeak",
+        "A data breach, because an external supplier was involved in service"
+      ],
+      "correctIndex": 1,
+      "explanation": "** \n**Explanation:** B identifies coping capacity: dependency, fallback, communication, and recovery were inadequate. A requires evidence of malicious action. C ignores Alderpeak's dependency and customer responsibilities. D confuses supplier involvement with unauthorized data access or disclosure.",
+      "topic": "Lesson 12 — Classify simulated failures",
+      "review": {
+        "label": "Lesson 12: Classify simulated failures",
+        "anchor": "classify-simulated-failures",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-12/#classify-simulated-failures",
+        "videoId": "P2AhyWJ_EDE",
+        "videoSeconds": 215
+      }
+    }
+  ]
+}

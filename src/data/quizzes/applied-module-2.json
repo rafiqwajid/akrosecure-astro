@@ -1,0 +1,111 @@
+{
+  "id": "applied-module-2",
+  "title": "Module 2 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "applied-cybersecurity-fundamentals",
+  "lesson": "applied-module-2",
+  "videoId": "oz7MjnQgmts",
+  "nextLessonLabel": "Lesson 9: From Technical Failure to Business Failure",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak's small configuration file costs almost nothing to replace, but connected equipment will not start correctly without the right version. How should its value be judged?",
+      "options": [
+        "By file size, because small files can only cause small operational problems",
+        "By dependency and consequence, because important work relies on it",
+        "By purchase price, because expensive assets always deserve protection first",
+        "By age, because older files automatically matter less than newer systems"
+      ],
+      "correctIndex": 1,
+      "explanation": "** A confuses size with consequence. C repeats the price error the lesson rejects. D invents an age rule. Value follows consequence, dependency, and recoverability.",
+      "topic": "Lesson 5 — Cheap can be critical; expensive can be replaceable",
+      "review": {
+        "label": "Lesson 5: Cheap can be critical; expensive can be replaceable",
+        "anchor": "cheap-can-be-critical-expensive-can-be-replaceable",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-5/#cheap-can-be-critical-expensive-can-be-replaceable",
+        "videoId": "vZ8KPnuZTcw",
+        "videoSeconds": 147
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Alderpeak discovers the dashboard has broad permission and no extra gate. No misuse has been found. What is the accurate label?",
+      "options": [
+        "An incident, because any serious weakness counts as an adverse event",
+        "A threat, because the dashboard itself is what could cause the harm",
+        "An exposed vulnerability, because weakness and reachability are established",
+        "A risk score, because broad permission measures likelihood and impact"
+      ],
+      "correctIndex": 2,
+      "explanation": "** A overstates: no adverse event established. B mislabels the asset/system as threat. D invents a score. Weakness plus internet reachability is exposed vulnerability; incident needs adverse occurrence and response.",
+      "topic": "Lesson 6 — Alderpeak: Label without overstating",
+      "review": {
+        "label": "Lesson 6: Alderpeak: Label without overstating",
+        "anchor": "alderpeak-label-without-overstating",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-6/#alderpeak-label-without-overstating",
+        "videoId": "ehWlCloODZ4",
+        "videoSeconds": 271
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Why can a compromised software update matter more than one malicious attachment, even though both involve malware?",
+      "options": [
+        "Updates are always malicious, while attachments are usually harmless files",
+        "The update path may reach many systems with significant installation access",
+        "Attachments cannot steal credentials, so their consequence is always minor",
+        "Endpoint protection guarantees updates are safe, so only attachments matter"
+      ],
+      "correctIndex": 1,
+      "explanation": "** A and C overstate in opposite directions; attachment spread via credentials/network is possible. D reverses the lesson: endpoint protection cannot guarantee safety, and trusted paths need checks.",
+      "topic": "Lesson 6 — Malware example 1: Malicious attachment",
+      "review": {
+        "label": "Lesson 6: Malware example 1: Malicious attachment",
+        "anchor": "malware-example-1-malicious-attachment",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-6/#malware-example-1-malicious-attachment",
+        "videoId": "ehWlCloODZ4",
+        "videoSeconds": 186
+      }
+    },
+    {
+      "id": "q4",
+      "question": "A vulnerability has a high CVSS base score. What does that score alone establish for Alderpeak?",
+      "options": [
+        "Organizational risk, because severity already includes Alderpeak's exposure",
+        "Patch deadline, because high scores always require same-day emergency work",
+        "Technical severity, because environment and targeting still need assessment",
+        "Exploitation, because high severity proves attackers are already using it"
+      ],
+      "correctIndex": 2,
+      "explanation": "** FIRST distinguishes base severity from environmental risk. A ignores exposure/controls/data/targeting. B turns one input into a deadline rule. D confuses severity with evidence of exploitation.",
+      "topic": "Lesson 7 — A score is one input",
+      "review": {
+        "label": "Lesson 7: A score is one input",
+        "anchor": "a-score-is-one-input",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-7/#a-score-is-one-input",
+        "videoId": "dujkEeRzuyg",
+        "videoSeconds": 172
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Dashboard logs are quiet, but log coverage and review are unconfirmed. What is the sound conclusion?",
+      "options": [
+        "No attack occurred, because silent logs prove the flaw was never probed",
+        "Evidence is weak, because unconfirmed logging cannot support strong reassurance",
+        "Urgency disappears, because uncertainty always favours waiting for certainty",
+        "Training goes first, because complete evidence matters more than exposure"
+      ],
+      "correctIndex": 1,
+      "explanation": "** A treats absence of evidence as evidence of absence. C contradicts proportionate action under uncertainty. D inverts Lesson 8: known dashboard exposure/consequence still lead, while evidence is gathered.",
+      "topic": "Lesson 7 — What the evidence can and cannot show",
+      "review": {
+        "label": "Lesson 7: What the evidence can and cannot show",
+        "anchor": "what-the-evidence-can-and-cannot-show",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-7/#what-the-evidence-can-and-cannot-show",
+        "videoId": "dujkEeRzuyg",
+        "videoSeconds": 212
+      }
+    }
+  ]
+}

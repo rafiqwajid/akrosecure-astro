@@ -1,0 +1,111 @@
+{
+  "id": "applied-module-1",
+  "title": "Module 1 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "applied-cybersecurity-fundamentals",
+  "lesson": "applied-module-1",
+  "videoId": "phBH-8NriRM",
+  "nextLessonLabel": "Lesson 5: Assets and Organizational Value",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak's systems are running, but shared accounts and stale supplier access mean nobody can tell who is using important accounts. What has broken first?",
+      "options": [
+        "The equipment hardware, because running systems cannot be trusted at all",
+        "Identity, because approvals and changes assume a known person behind them",
+        "The customer contract, because trust ends the moment any account is shared",
+        "The cloud provider, because suppliers are responsible for account cleanup"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 1 names identity as the first break —\nshared and stale accounts destroy the ability to say who stands behind an\naction. A is wrong because the systems still run; the failure is trust, not\nhardware. C overstates the consequence; trust is harmed over time, not ended\ninstantly by one shared account. D misassigns ownership; Alderpeak owns its\naccounts even when a supplier provides the platform.",
+      "topic": "Lesson 1 — What breaks first: identity, then operations, then knowledge",
+      "review": {
+        "label": "Lesson 1: What breaks first: identity, then operations, then knowledge",
+        "anchor": "what-breaks-first-identity-then-operations-then-knowledge",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-1/#what-breaks-first-identity-then-operations-then-knowledge",
+        "videoId": "M3RqTSg6ALc",
+        "videoSeconds": 119
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Alderpeak must choose where its small team looks first: a training system with invented data, the customer dashboard, or the update service. What should set the priority?",
+      "options": [
+        "Replacement price, because the most expensive computer matters most",
+        "Age of equipment, because older systems always carry the highest risk",
+        "Business consequence, because harm differs even when hardware looks similar",
+        "Team preference, because motivation matters more than customer impact"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 2 classifies assets by consequence and\nwho is harmed. A prices computers instead of consequences. B invents a rule;\nage alone does not set risk, and Module 2 adds threat and exposure. D ignores\nthe customer and trust consequences the classification exists to reveal.",
+      "topic": "Lesson 2 — Classify by consequence, not by price",
+      "review": {
+        "label": "Lesson 2: Classify by consequence, not by price",
+        "anchor": "classify-by-consequence-not-by-price",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-2/#classify-by-consequence-not-by-price",
+        "videoId": "gDrwyKGcXJ4",
+        "videoSeconds": 242
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Which statement best reflects foundation-level data protection for Alderpeak's customer and employee information?",
+      "options": [
+        "Keep everything forever, because deleting stored data can only ever create legal risk",
+        "Encrypt the data, because encryption alone settles who should reach it",
+        "Let all staff reach it, because internal access is automatically safe access",
+        "Know what is held, limit reach, retain as needed, and explain the choices"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 2 defines the habit as know, limit reach,\nretain only as long as needed, and be able to explain those choices. A carries\nrisk without benefit and ignores retention reasoning. B treats one protection\nas the whole answer; encryption is taught later and does not decide who should\nhave access. C repeats the \"protected in name only\" error the lesson warns\nagainst.",
+      "topic": "Lesson 2 — Asset layers beyond information",
+      "review": {
+        "label": "Lesson 2: Asset layers beyond information",
+        "anchor": "asset-layers-beyond-information",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-2/#asset-layers-beyond-information",
+        "videoId": "gDrwyKGcXJ4",
+        "videoSeconds": 52
+      }
+    },
+    {
+      "id": "q4",
+      "question": "Alderpeak's remote support path lets engineers help customers quickly. What is the lesson's recommended treatment of that path?",
+      "options": [
+        "Abolish it entirely, because any access path into customer equipment is unacceptable",
+        "Own it: known users, limited reach, recorded use, stale access removed",
+        "Hide it, because a path customers cannot see cannot be misused by anyone",
+        "Share it widely, because faster help matters more than knowing who connected"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 3 treats every convenience path as needing\nan owner, with known users, limited reach, recorded use, and removal when\nengagements end. A breaks the customer promise the path exists to keep. C\nconfuses obscurity with control and removes accountability. D recreates the\nshared-account identity failure from Lesson 1.",
+      "topic": "Lesson 3 — Tracing the promise chain",
+      "review": {
+        "label": "Lesson 3: Tracing the promise chain",
+        "anchor": "tracing-the-promise-chain",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-3/#tracing-the-promise-chain",
+        "videoId": "hMS2C7ky2uA",
+        "videoSeconds": 42
+      }
+    },
+    {
+      "id": "q5",
+      "question": "A major customer will expand its contract if Alderpeak demonstrates controlled remote access and honest incident communication. Which claim about this work is accurate?",
+      "options": [
+        "It guarantees the expansion, because security evidence always wins contracts",
+        "It is theatre, because customers only care about product features and price",
+        "It can enable the opportunity, because evidence lets prudent customers say yes",
+        "It removes risk, because controlled access means incidents cannot happen"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 4's bounded claim is that credible security\nallows an organization into conversations that would otherwise close; evidence\ncan be checked, assurances cannot. A overclaims a guarantee the lesson\nexplicitly rejects. B ignores the customer's stated condition. D repeats the\n\"nothing bad will happen\" promise Lesson 1 ruled out; controls limit and\nevidence risk, they do not eliminate it.",
+      "topic": "Lesson 4 — Enabling partnerships and customer confidence",
+      "review": {
+        "label": "Lesson 4: Enabling partnerships and customer confidence",
+        "anchor": "enabling-partnerships-and-customer-confidence",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-4/#enabling-partnerships-and-customer-confidence",
+        "videoId": "phBH-8NriRM",
+        "videoSeconds": 124
+      }
+    }
+  ]
+}

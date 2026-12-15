@@ -1,0 +1,111 @@
+{
+  "id": "applied-module-5",
+  "title": "Module 5 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "applied-cybersecurity-fundamentals",
+  "lesson": "applied-module-5",
+  "videoId": "TqmzDIMGUGE",
+  "nextLessonLabel": "Lesson 21: Why Risk Cannot Be Eliminated",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak finds an unknown internet-reachable test server holding copied support records. What is the strongest first response?",
+      "options": [
+        "Delete it immediately without checking data, ownership, dependencies, or evidence",
+        "Assign temporary owner, restrict proportionately, investigate purpose, decide by date",
+        "Leave it running because unknown systems are outside security responsibility",
+        "Add it to inventory and assume existing controls already protect it"
+      ],
+      "correctIndex": 1,
+      "explanation": "Unknown reachable items need ownership, proportionate restriction, investigation, and a decision deadline. A may destroy evidence, data, or a needed dependency. C treats uncertainty as safety. D confuses recording an item with protecting it.",
+      "topic": "Lesson 17 — An inventory cannot prove completeness",
+      "review": {
+        "label": "Lesson 17: An inventory cannot prove completeness",
+        "anchor": "an-inventory-cannot-prove-completeness",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-17/#an-inventory-cannot-prove-completeness",
+        "videoId": "yVPTOQ8Y0kU",
+        "videoSeconds": 192
+      }
+    },
+    {
+      "id": "q2",
+      "question": "A supplier project ends and the engineer's remote access is no longer needed. What completes removal?",
+      "options": [
+        "Disable password only and leave sessions, tokens, supplier access unchanged",
+        "Wait for annual review because contract closure eventually removes access automatically",
+        "Revoke access and sessions, transfer ownership, confirm completion with evidence",
+        "Convert it to shared account so remaining supplier staff retain convenience"
+      ],
+      "correctIndex": 2,
+      "explanation": "Leaver removal covers access, active sessions and tokens, ownership transfer, and evidence. A leaves alternate paths open. B relies on an unproven automatic process and delays removal. D destroys individual accountability.",
+      "topic": "Lesson 18 — Suppliers and service accounts",
+      "review": {
+        "label": "Lesson 18: Suppliers and service accounts",
+        "anchor": "suppliers-and-service-accounts",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-18/#suppliers-and-service-accounts",
+        "videoId": "e8bVgfRPQXI",
+        "videoSeconds": 114
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Alderpeak can patch only one flaw in tonight's window. Which reasoning is strongest?",
+      "options": [
+        "Severe isolated training flaw first, because severity labels always decide priority",
+        "Moderate reachable portal flaw first, because permission and exposure increase consequence",
+        "Whichever patch is smallest, because maintenance speed matters more than risk",
+        "Neither until exploitation is proven, because preventive action requires confirmed harm"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reachable consequence combines exposure, permission, data, exploitability, and compensating controls. A lets a label override architecture. C optimizes convenience over harm. D waits for the outcome preventive controls exist to avoid.",
+      "topic": "Lesson 19 — Prioritize by reachable consequence",
+      "review": {
+        "label": "Lesson 19: Prioritize by reachable consequence",
+        "anchor": "prioritize-by-reachable-consequence",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-19/#prioritize-by-reachable-consequence",
+        "videoId": "mn8qubKeEAQ",
+        "videoSeconds": 94
+      }
+    },
+    {
+      "id": "q4",
+      "question": "What best proves Alderpeak can recover a critical service after ransomware?",
+      "options": [
+        "Successful backup jobs prove services will restore within required time",
+        "Encrypted backups guarantee ransomware cannot affect availability or disclosure outcomes",
+        "Paying attackers reliably restores systems, deletes stolen data, prevents return",
+        "Tested isolated restoration proves copies, accounts, order, timing actually work"
+      ],
+      "correctIndex": 3,
+      "explanation": "Restoration testing proves copies, recovery identities, dependencies, order, and timing under realistic conditions. A confuses job success with recovery outcome. B overstates encryption and ignores disclosure. C treats an uncertain payment as a guarantee.",
+      "topic": "Lesson 20 — Backups that can actually restore",
+      "review": {
+        "label": "Lesson 20: Backups that can actually restore",
+        "anchor": "backups-that-can-actually-restore",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-20/#backups-that-can-actually-restore",
+        "videoId": "TqmzDIMGUGE",
+        "videoSeconds": 40
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Which recovery design best resists social engineering without blaming help-desk staff?",
+      "options": [
+        "Independent verification, approval, notification, records protect recovery without blaming staff",
+        "Recognizing caller voice and urgency is sufficient for privileged recovery changes",
+        "Awareness training alone makes social engineering unable to affect recovery processes",
+        "Shared administrator recovery is safest because several people know the password"
+      ],
+      "correctIndex": 0,
+      "explanation": "Independent channels, approval, notification, limits, records, and authority to pause make the process resilient on a busy day. B relies on fragile voice and pressure cues. C overstates training. D destroys attribution and widens credential exposure.",
+      "topic": "Lesson 18 — Recovery is part of authentication",
+      "review": {
+        "label": "Lesson 18: Recovery is part of authentication",
+        "anchor": "recovery-is-part-of-authentication",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-18/#recovery-is-part-of-authentication",
+        "videoId": "e8bVgfRPQXI",
+        "videoSeconds": 215
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "applied-module-7",
+  "title": "Module 7 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "applied-cybersecurity-fundamentals",
+  "lesson": "applied-module-7",
+  "videoId": "nQ4QXPyAtzQ",
+  "nextLessonLabel": "Lesson 29: Why Regulations and Standards Exist",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak's device has encryption but shared administrator credentials. What is the best conclusion?",
+      "options": [
+        "Encryption makes shared credentials acceptable because traffic remains protected in transit.",
+        "A security feature exists, while shipped identity defaults still create system risk.",
+        "Customers should discover hardening steps themselves after installing the product.",
+        "Logging removes the need for unique accounts when support reviews activity."
+      ],
+      "correctIndex": 1,
+      "explanation": "** \n**Explanation:** A feature does not make the whole system secure; shared administrator credentials remain reachable identity risk. A overclaims encryption. C transfers maker burden to customers. D treats detection as prevention.",
+      "topic": "Lesson 25 — Hook: The feature list looked impressive",
+      "review": {
+        "label": "Lesson 25: Hook: The feature list looked impressive",
+        "anchor": "hook-the-feature-list-looked-impressive",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-25/#hook-the-feature-list-looked-impressive",
+        "videoId": "g1NraNT9ZA4",
+        "videoSeconds": 3
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Which dashboard requirement is testable enough for design and release evidence?",
+      "options": [
+        "Support access must always remain secure, private, convenient, and fully trusted.",
+        "Engineering should prevent every possible dashboard attack before customers use it.",
+        "Customer administrators approve time-limited support; expiry and decisions are recorded.",
+        "Threat modelling should prove no unlisted abuse case can ever succeed."
+      ],
+      "correctIndex": 2,
+      "explanation": "** \n**Explanation:** It names actor, action, condition, behaviour, and evidence. A is vague. B promises elimination. D treats a model as proof.",
+      "topic": "Lesson 26 — Threat modelling makes assumptions visible",
+      "review": {
+        "label": "Lesson 26: Threat modelling makes assumptions visible",
+        "anchor": "threat-modelling-makes-assumptions-visible",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-26/#threat-modelling-makes-assumptions-visible",
+        "videoId": "NtLdVgmJVH0",
+        "videoSeconds": 142
+      }
+    },
+    {
+      "id": "q3",
+      "question": "A penetration test finds no critical issue in a limited scope. What may Alderpeak claim?",
+      "options": [
+        "Bounded evidence for tested version, configuration, accounts, paths, and date.",
+        "Complete product security, including untested features and future supplier changes.",
+        "Architecture review becomes unnecessary because simulated attacks found nothing critical.",
+        "Operations will detect and recover from all untested misuse."
+      ],
+      "correctIndex": 0,
+      "explanation": "** \n**Explanation:** Test evidence is bounded by scope, version, configuration, accounts, paths, and date. B, C, and D extend the result to untested design, suppliers, detection, and recovery.",
+      "topic": "Lesson 27 — Layer evidence by question",
+      "review": {
+        "label": "Lesson 27: Layer evidence by question",
+        "anchor": "layer-evidence-by-question",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-27/#layer-evidence-by-question",
+        "videoId": "avNqg65sC1g",
+        "videoSeconds": 105
+      }
+    },
+    {
+      "id": "q4",
+      "question": "A supplier component has a known flaw, but Alderpeak cannot yet tell reachability. Best next step?",
+      "options": [
+        "Ignore it because component presence never affects product security decisions.",
+        "Announce customer compromise immediately before checking affected versions or exposure.",
+        "Treat inventory listing alone as proof that every customer is exploitable.",
+        "Establish affected versions, reachable behaviour, consequence, workaround, and supplier response."
+      ],
+      "correctIndex": 3,
+      "explanation": "** \n**Explanation:** Component presence starts impact analysis; reachability and consequence decide urgency. A dismisses supply-chain risk. B outruns evidence. C confuses inventory with exploitability.",
+      "topic": "Lesson 27 — Findings need risk decisions, not theatre",
+      "review": {
+        "label": "Lesson 27: Findings need risk decisions, not theatre",
+        "anchor": "findings-need-risk-decisions-not-theatre",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-27/#findings-need-risk-decisions-not-theatre",
+        "videoId": "avNqg65sC1g",
+        "videoSeconds": 191
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Alderpeak plans end of support for a reachable connected device. What is responsible?",
+      "options": [
+        "Stop updates silently while customers continue using dependent cloud features.",
+        "State support life, migration, data and key handling, residual risk, owners.",
+        "Promise indefinite fixes without supplier, staffing, or evidence commitments.",
+        "Delete customer data and accounts immediately without notice or export path."
+      ],
+      "correctIndex": 1,
+      "explanation": "** \n**Explanation:** Retirement needs stated support life, migration, data/key handling, residual risk, and owners. A hides exposure. C promises beyond evidence. D creates new customer harm.",
+      "topic": "Lesson 28 — Alderpeak: Publish the lifecycle plan",
+      "review": {
+        "label": "Lesson 28: Alderpeak: Publish the lifecycle plan",
+        "anchor": "alderpeak-publish-the-lifecycle-plan",
+        "href": "/training/applied-cybersecurity-fundamentals/lesson-28/#alderpeak-publish-the-lifecycle-plan",
+        "videoId": "nQ4QXPyAtzQ",
+        "videoSeconds": 287
+      }
+    }
+  ]
+}
