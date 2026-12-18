@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Regulation Trackers: AkroSecure">
+  <main class="trk">
+    <section class="trk-section">
+      <div class="wrap">
+        <div class="trk-eyebrow">Regulation trackers</div>
+        <h1 class="trk-h1">Dates that matter, kept current.</h1>
+        <p class="trk-lead">Product security rules keep moving. Each tracker puts the dates, who it applies to, what changed and what to do next on one page. Checked against official sources and date stamped.</p>
+      </div>
+    </section>
+
+    <section class="trk-section trk-tight">
+      <div class="wrap">
+        <h2 class="trk-h2">Live now</h2>
+        <div class="trk-cards">
+          <article class="trk-card trk-live">
+            <span class="trk-tag trk-tag-gold">Live tracker</span>
+            <h3>Cyber Resilience Act</h3>
+            <p>EU Regulation 2024/2847 for products with digital elements. Reporting duties already apply. Main obligations start 11 December 2027.</p>
+            <div class="trk-facts">Checked 18 December 2026<br />Dates, reporting clocks, standards status</div>
+            <a href="/trackers/cyber-resilience-act/">Open the CRA tracker →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trk-section trk-band">
+      <div class="wrap">
+        <h2 class="trk-h2">Coming soon</h2>
+        <p class="trk-lead">Same format, added one at a time when we can keep them current. No empty pages.</p>
+        <div class="trk-cards">
+          <article class="trk-card"><span class="trk-tag">Coming soon</span><h3>EU AI Act</h3><p>For connected products with AI features. Risk classes, duties and dates.</p></article>
+          <article class="trk-card"><span class="trk-tag">Coming soon</span><h3>NIS2</h3><p>For essential and important entities. Scope, incident reporting and national transposition.</p></article>
+          <article class="trk-card"><span class="trk-tag">Coming soon</span><h3>Radio Equipment Directive</h3><p>Cybersecurity requirements for wireless and connected radio equipment in the EU.</p></article>
+          <article class="trk-card"><span class="trk-tag">Coming soon</span><h3>UK PSTI Act</h3><p>UK product security requirements for consumer connectable products.</p></article>
+          <article class="trk-card"><span class="trk-tag">Coming soon</span><h3>US Cyber Trust Mark</h3><p>US labelling programme for consumer IoT product security.</p></article>
+        </div>
+        <p class="trk-note">Trackers are educational summaries, not legal advice. Always confirm duties against the official text for your product and market.</p>
+      </div>
+    </section>
+  </main>
+  <style>
+    .trk { background: #f7f9fb; color: #16283a; }
+    .trk-section { padding: 52px 0; }
+    .trk-tight { padding-top: 0; }
+    .trk-band { background: #eef5f3; }
+    .trk-eyebrow { color: #0d7a6f; font-weight: 800; letter-spacing: .14em; font-size: 13px; text-transform: uppercase; }
+    .trk-h1 { color: #0c2a44; font-size: clamp(36px, 6vw, 52px); line-height: 1.08; margin: 16px 0; }
+    .trk-h2 { color: #0c2a44; font-size: clamp(26px, 4vw, 34px); margin: 8px 0 14px; }
+    .trk h3 { color: #0c2a44; margin: 0 0 10px; font-size: 21px; }
+    .trk-lead { font-size: 19px; line-height: 1.55; color: #43576b; max-width: 760px; }
+    .trk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+    .trk-card { background: #fff; border: 1px solid #e1e9ef; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .trk-live { border-top: 5px solid #b7791f; }
+    .trk-card p { color: #43576b; line-height: 1.55; margin: 0; }
+    .trk-card a { color: #0d7a6f; font-weight: 700; text-decoration: none; }
+    .trk-tag { align-self: flex-start; background: #eef5f3; color: #0d7a6f; border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 800; }
+    .trk-tag-gold { background: #fbf6ea; color: #8a5d14; }
+    .trk-facts { border-top: 1px solid #e1e9ef; padding-top: 14px; color: #43576b; font-size: 15px; line-height: 1.7; margin-top: auto; }
+    .trk-note { color: #43576b; line-height: 1.6; margin-top: 26px; }
+    @media (prefers-color-scheme: dark) {
+      .trk { background: #0a141f; color: #e8eff5; }
+      .trk-band { background: #0e1d2c; }
+      .trk-h1, .trk-h2, .trk h3 { color: #e8eff5; }
+      .trk-lead, .trk-card p, .trk-facts, .trk-note { color: #b3c4d4; }
+      .trk-card { background: #122232; border-color: #24384d; }
+      .trk-facts { border-top-color: #24384d; }
+    }
+    @media (max-width: 760px) { .trk-cards { grid-template-columns: 1fr; } .trk-section { padding: 40px 0; } }
+  </style>
+</BaseLayout>

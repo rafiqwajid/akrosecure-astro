@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Cyber Resilience Act Tracker: AkroSecure">
+  <main class="trk">
+    <section class="trk-section">
+      <div class="wrap">
+        <div class="trk-eyebrow">Regulation tracker · Checked 18 December 2026</div>
+        <h1 class="trk-h1">Cyber Resilience Act tracker</h1>
+        <p class="trk-lead">Regulation (EU) 2024/2847 for products with digital elements. Reporting duties already apply. Main obligations start 11 December 2027. This page keeps the dates and status in one place.</p>
+        <p class="trk-ctas"><a class="trk-btn" href="/training/cyber-resilience-act-for-product-teams/">Start the free CRA course</a> <a class="trk-ghost" href="/trackers/">All trackers</a></p>
+      </div>
+    </section>
+
+    <section class="trk-section trk-tight">
+      <div class="wrap">
+        <h2 class="trk-h2">Key dates</h2>
+        <div class="trk-timeline">
+          <article class="trk-date"><span class="trk-tag">Done</span><h3>10 December 2024</h3><p>Regulation entered into force.</p></article>
+          <article class="trk-date trk-now"><span class="trk-tag trk-tag-gold">Applies now</span><h3>11 September 2026</h3><p>Reporting obligations apply. Actively exploited vulnerabilities and severe incidents are reported through the Single Reporting Platform.</p></article>
+          <article class="trk-date"><span class="trk-tag">Prepare now</span><h3>11 December 2027</h3><p>Main obligations apply for products placed on the EU market, within the scope of the Regulation.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trk-section trk-band">
+      <div class="wrap">
+        <h2 class="trk-h2">Article 14 reporting clocks</h2>
+        <div class="trk-cards">
+          <article class="trk-card"><h3>24 hours</h3><p>Early warning after becoming aware of an actively exploited vulnerability or severe incident.</p></article>
+          <article class="trk-card"><h3>72 hours</h3><p>Notification with available details, impact and measures taken.</p></article>
+          <article class="trk-card"><h3>Final report</h3><p>14 days after a corrective measure is available for a vulnerability, or one month after the 72 hour notification for an incident, as the Regulation specifies.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trk-section">
+      <div class="wrap">
+        <h2 class="trk-h2">Status to watch</h2>
+        <div class="trk-rows">
+          <div class="trk-row"><h3>Commission guidance</h3><p>Guidance published July 2026 helps interpretation. It is non-binding. The Regulation text governs.</p></div>
+          <div class="trk-row"><h3>Harmonised standards</h3><p>EN 40000 series standards were published in November 2026. Until citation in the Official Journal, they do not yet give presumption of conformity. We will update this page when citation happens.</p></div>
+          <div class="trk-row"><h3>Who it applies to</h3><p>Manufacturers, importers and distributors of products with digital elements made available on the EU market, with exclusions and class based conformity routes in the Regulation.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trk-section trk-tight">
+      <div class="wrap">
+        <div class="trk-cta">
+          <div>
+            <h2 class="trk-h2 trk-cta-h">What to do next</h2>
+            <p>Confirm scope and class, set up vulnerability handling and reporting, build your SBOM process, and plan conformity evidence well before December 2027. Our free course walks through each step.</p>
+          </div>
+          <a class="trk-mail" href="/training/cyber-resilience-act-for-product-teams/">Free CRA course</a>
+        </div>
+        <h2 class="trk-h2 trk-sources-h">Official sources</h2>
+        <ul class="trk-sources">
+          <li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">EUR-Lex: Regulation (EU) 2024/2847</a></li>
+          <li><a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener">European Commission: Cyber Resilience Act</a></li>
+          <li><a href="https://www.enisa.europa.eu/" target="_blank" rel="noopener">ENISA</a></li>
+        </ul>
+        <p class="trk-note">Checked 18 December 2026. Educational summary only, not legal advice. Confirm duties against the official text for your product and market.</p>
+      </div>
+    </section>
+  </main>
+  <style>
+    .trk { background: #f7f9fb; color: #16283a; }
+    .trk-section { padding: 52px 0; }
+    .trk-tight { padding-top: 0; }
+    .trk-band { background: #eef5f3; }
+    .trk-eyebrow { color: #0d7a6f; font-weight: 800; letter-spacing: .14em; font-size: 13px; text-transform: uppercase; }
+    .trk-h1 { color: #0c2a44; font-size: clamp(36px, 6vw, 52px); line-height: 1.08; margin: 16px 0; }
+    .trk-h2 { color: #0c2a44; font-size: clamp(26px, 4vw, 34px); margin: 8px 0 14px; }
+    .trk h3 { color: #0c2a44; margin: 0 0 10px; font-size: 21px; }
+    .trk-lead { font-size: 19px; line-height: 1.55; color: #43576b; max-width: 780px; }
+    .trk-ctas { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; }
+    .trk-btn { display: inline-block; background: #0d7a6f; color: #fff; padding: 15px 24px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+    .trk-ghost { color: #0c2a44; font-weight: 700; text-decoration: none; border-bottom: 3px solid #b7791f; padding-bottom: 3px; }
+    .trk-timeline, .trk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 26px; }
+    .trk-date, .trk-card { background: #fff; border: 1px solid #e1e9ef; border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .trk-now { border-top: 5px solid #b7791f; }
+    .trk-date p, .trk-card p, .trk-row p { color: #43576b; line-height: 1.55; margin: 0; }
+    .trk-tag { align-self: flex-start; background: #eef5f3; color: #0d7a6f; border-radius: 999px; padding: 6px 11px; font-size: 13px; font-weight: 800; }
+    .trk-tag-gold { background: #fbf6ea; color: #8a5d14; }
+    .trk-rows { display: grid; gap: 18px; margin-top: 24px; }
+    .trk-row { background: #fff; border-left: 5px solid #0d7a6f; border-radius: 16px; padding: 24px; }
+    .trk-cta { background: #0c2a44; color: #fff; border-radius: 26px; padding: 42px; display: flex; justify-content: space-between; gap: 30px; align-items: center; }
+    .trk-cta-h { color: #fff; }
+    .trk-cta p { color: #c7d5e1; line-height: 1.55; margin: 0; }
+    .trk-mail { background: #b7791f; color: #fff; padding: 15px 22px; border-radius: 12px; white-space: nowrap; font-weight: 700; text-decoration: none; }
+    .trk-sources-h { margin-top: 40px; }
+    .trk-sources { line-height: 1.9; color: #43576b; }
+    .trk-sources a { color: #0d7a6f; font-weight: 700; }
+    .trk-note { color: #43576b; line-height: 1.6; margin-top: 22px; }
+    @media (prefers-color-scheme: dark) {
+      .trk { background: #0a141f; color: #e8eff5; }
+      .trk-band { background: #0e1d2c; }
+      .trk-h1, .trk-h2, .trk h3, .trk-ghost { color: #e8eff5; }
+      .trk-lead, .trk-date p, .trk-card p, .trk-row p, .trk-note, .trk-sources { color: #b3c4d4; }
+      .trk-date, .trk-card, .trk-row { background: #122232; border-color: #24384d; }
+    }
+    @media (max-width: 760px) {
+      .trk-timeline, .trk-cards { grid-template-columns: 1fr; }
+      .trk-cta { flex-direction: column; align-items: flex-start; padding: 30px 24px; }
+      .trk-section { padding: 40px 0; }
+    }
+  </style>
+</BaseLayout>
