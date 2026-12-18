@@ -24,6 +24,14 @@ import quizAppliedModule5 from '../../../data/quizzes/applied-module-5.json';
 import quizAppliedModule6 from '../../../data/quizzes/applied-module-6.json';
 import quizAppliedModule7 from '../../../data/quizzes/applied-module-7.json';
 import quizAppliedModule8 from '../../../data/quizzes/applied-module-8.json';
+import quizCraModule1 from '../../../data/quizzes/cra-module-1.json';
+import quizCraModule2 from '../../../data/quizzes/cra-module-2.json';
+import quizCraModule3 from '../../../data/quizzes/cra-module-3.json';
+import quizCraModule4 from '../../../data/quizzes/cra-module-4.json';
+import quizCraModule5 from '../../../data/quizzes/cra-module-5.json';
+import quizCraModule6 from '../../../data/quizzes/cra-module-6.json';
+import quizCraModule7 from '../../../data/quizzes/cra-module-7.json';
+import quizCraModule8 from '../../../data/quizzes/cra-module-8.json';
 
 // Interactive quizzes by lesson id (pilot lesson-1-1 2026-12-09; full rollout 2026-12-10).
 // Lessons without an entry keep their in-text check questions.
@@ -53,6 +61,16 @@ const quizzes = {
   'applied-cybersecurity-fundamentals/lesson-24': quizAppliedModule6,
   'applied-cybersecurity-fundamentals/lesson-28': quizAppliedModule7,
   'applied-cybersecurity-fundamentals/lesson-32': quizAppliedModule8,
+  // CRA module quizzes sit on each module's final lesson page
+  // (cra-lesson-4, 8, 12, 16, 20, 24, 28 and 30 = Lessons 1.4-8.2).
+  'cyber-resilience-act-for-product-teams/cra-lesson-4': quizCraModule1,
+  'cyber-resilience-act-for-product-teams/cra-lesson-8': quizCraModule2,
+  'cyber-resilience-act-for-product-teams/cra-lesson-12': quizCraModule3,
+  'cyber-resilience-act-for-product-teams/cra-lesson-16': quizCraModule4,
+  'cyber-resilience-act-for-product-teams/cra-lesson-20': quizCraModule5,
+  'cyber-resilience-act-for-product-teams/cra-lesson-24': quizCraModule6,
+  'cyber-resilience-act-for-product-teams/cra-lesson-28': quizCraModule7,
+  'cyber-resilience-act-for-product-teams/cra-lesson-30': quizCraModule8,
 };
 
 export async function getStaticPaths() {
