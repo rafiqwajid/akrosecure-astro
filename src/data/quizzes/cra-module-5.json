@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-5",
+  "title": "Module 5 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-5",
+  "videoId": "Z3S_HQPR7_8",
+  "nextLessonLabel": "Lesson 6.1: Secure software development lifecycle (SSDLC)",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak has a vulnerability mailbox monitored by one person, with no escalation path. What is missing?",
+      "options": [
+        "Only a public web form, which the CRA prescribes for all manufacturers",
+        "A larger shared mailbox, so that vulnerability reports are never lost",
+        "Nothing — a published contact address by itself satisfies vulnerability handling",
+        "Ownership, intake, investigation, escalation and communication capability"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 5.1: a policy document or mailbox is valuable only if it translates into real capability — ownership with backups, reliable intake, technical investigation, escalation and communication, rehearsed before a deadline depends on it.",
+      "topic": "Lesson 5.1 — Rehearse",
+      "review": {
+        "label": "Lesson 5.1: Rehearse",
+        "anchor": "rehearse",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-17/#rehearse",
+        "videoId": "x4n0AF9c6UI",
+        "videoSeconds": 170
+      }
+    },
+    {
+      "id": "q2",
+      "question": "A component advisory carries a high severity score. What must Alderpeak still determine before prioritising remediation?",
+      "options": [
+        "Product impact: affected versions, reachability, exposure and consequences",
+        "Whether the advisory author will agree to delay public disclosure",
+        "Whether customers have already applied a workaround",
+        "Nothing further — the severity score alone sets the product remediation priority"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 5.2: distinguish component severity from product risk. Triage establishes product impact, prioritises action, verifies the fix, communicates, and updates evidence — and separately evaluates whether the Article 14 reporting trigger is met.",
+      "topic": "Lesson 5.2 — Checkpoint",
+      "review": {
+        "label": "Lesson 5.2: Checkpoint",
+        "anchor": "checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-18/#checkpoint",
+        "videoId": "TC7WCqSgNHc",
+        "videoSeconds": 187
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Which events trigger mandatory Article 14 reporting for an in-scope product?",
+      "options": [
+        "Only incidents that customers have already reported publicly",
+        "Every vulnerability discovered in the product or in any of its components at all",
+        "Actively exploited vulnerabilities and severe incidents affecting product security",
+        "Any high-severity advisory affecting a component in the SBOM"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 5.3: Article 14 has two triggers — actively exploited vulnerabilities (reliable evidence of malicious exploitation) and severe incidents affecting product security, as defined. Not every discovered vulnerability or high-severity advisory is reportable; assess the facts promptly against the exact definitions.",
+      "topic": "Lesson 5.3 — Two reporting triggers",
+      "review": {
+        "label": "Lesson 5.3: Two reporting triggers",
+        "anchor": "two-reporting-triggers",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-19/#two-reporting-triggers",
+        "videoId": "AfnKQn4PXVM",
+        "videoSeconds": 16
+      }
+    },
+    {
+      "id": "q4",
+      "question": "Alderpeak becomes aware of reliable evidence of active exploitation at 10:00 UTC on Monday. Assuming the trigger is established, what are the outer deadlines?",
+      "options": [
+        "Early warning within 24 hours of the patch being ready; notification 72 hours after that",
+        "Early warning by 10:00 Tuesday and notification by 10:00 Thursday, both from awareness",
+        "Early warning within 72 hours and notification within 24 hours of awareness",
+        "Both reports within 14 days, once a corrective measure is available"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 5.3: submit the early warning without undue delay and at the latest within 24 hours of becoming aware, and the notification within 72 hours from awareness — not 72 hours after the early warning. These are outer deadlines, not reasons to wait, and not measured from patch availability.",
+      "topic": "Lesson 5.3 — Start the clock at awareness",
+      "review": {
+        "label": "Lesson 5.3: Start the clock at awareness",
+        "anchor": "start-the-clock-at-awareness",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-19/#start-the-clock-at-awareness",
+        "videoId": "AfnKQn4PXVM",
+        "videoSeconds": 59
+      }
+    },
+    {
+      "id": "q5",
+      "question": "How do the two Article 14 final-report clocks differ?",
+      "options": [
+        "Both run 1 month from submission of the incident notification to the CSIRT",
+        "Vulnerability: 1 month after awareness; incident: 14 days after awareness",
+        "Both final reports run 14 days from the corrective or mitigating measure becoming available",
+        "Vulnerability: 14 days after a corrective measure; incident: 1 month after notification"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 5.3: do not merge the two timelines. The actively-exploited-vulnerability final report is due no later than 14 days after a corrective or mitigating measure becomes available; the severe-incident final report within 1 month after submission of the incident notification, including applied and ongoing mitigation.",
+      "topic": "Lesson 5.3 — Different final-report clocks",
+      "review": {
+        "label": "Lesson 5.3: Different final-report clocks",
+        "anchor": "different-final-report-clocks",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-19/#different-final-report-clocks",
+        "videoId": "AfnKQn4PXVM",
+        "videoSeconds": 88
+      }
+    }
+  ]
+}

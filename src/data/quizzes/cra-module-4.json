@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-4",
+  "title": "Module 4 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-4",
+  "videoId": "NLVzc1YmB20",
+  "nextLessonLabel": "Lesson 5.1: Product Security Incident Response Teams (PSIRT)",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A supplier component in Alderpeak's gateway is found to be unsupported, with no fix path. Who remains responsible for the product?",
+      "options": [
+        "Alderpeak, which must exercise due diligence and act on its product",
+        "Nobody, until a harmonised standard covers the component",
+        "The component supplier, because the weakness originated inside their component",
+        "The customer, because they chose to deploy the gateway"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 4.1: product security extends through the supply chain, while the manufacturer remains responsible for its product — including due diligence when integrating third-party and non-commercial open-source components, and decisions such as isolating or replacing a component where justified.",
+      "topic": "Lesson 4.1 — Decision evidence",
+      "review": {
+        "label": "Lesson 4.1: Decision evidence",
+        "anchor": "decision-evidence",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-13/#decision-evidence",
+        "videoId": "fPQk89w_jw8",
+        "videoSeconds": 159
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Which statement about the CRA SBOM requirement is accurate?",
+      "options": [
+        "The SBOM must list every transitive dependency at every depth",
+        "The SBOM must be published publicly, in full, for every product release made",
+        "A machine-readable SBOM covering at least top-level dependencies is required",
+        "An accurate SBOM proves the product has no exploitable vulnerabilities"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 4.2: Annex I Part II requires a machine-readable SBOM in a commonly used format covering at least top-level dependencies. There is no blanket public-SBOM requirement, and an inventory — however accurate — does not prove components are invulnerable or used securely.",
+      "topic": "Lesson 4.2 — Check and takeaway",
+      "review": {
+        "label": "Lesson 4.2: Check and takeaway",
+        "anchor": "check-and-takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-14/#check-and-takeaway",
+        "videoId": "BCAbb3S4NRA",
+        "videoSeconds": 189
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Alderpeak generates its SBOM in CycloneDX format. What does the format choice by itself prove?",
+      "options": [
+        "That the product conforms to Annex I Part II in full",
+        "Nothing about accuracy: format syntax is not reliable inventory or traceability",
+        "That SPDX would have been required for an industrial gateway",
+        "That the inventory is complete, accurate and current for the shipped release"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 4.3: distinguish format syntax from reliable inventory. Traceability comes from release-specific identity, accurate component data and links to builds and evidence — check current specification versions and guidance, and do not invent required fields or format-specific compliance claims.",
+      "topic": "Lesson 4.3 — Takeaway",
+      "review": {
+        "label": "Lesson 4.3: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-15/#takeaway",
+        "videoId": "UDZkK0kV3lQ",
+        "videoSeconds": 179
+      }
+    },
+    {
+      "id": "q4",
+      "question": "An advisory alleges a vulnerability in CommLib 1.4. Alderpeak release 2.1-S may contain CommLib 1.4, but supplier evidence is incomplete. What is the correct status?",
+      "options": [
+        "Fixed, because a later release uses CommLib 1.5",
+        "Not affected, because there is no evidence the component is present in the release",
+        "Affected, because the advisory names the component version",
+        "Under investigation, until component identity and reachability are established"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 4.4 and the Module 4 exercise: an SBOM finds candidate matches; VEX conveys product impact status with evidence. Absent evidence does not support a not-affected conclusion, and a version number alone does not prove a fix — verify remediation against the specific advisory.",
+      "topic": "Lesson 4.4 — Takeaway",
+      "review": {
+        "label": "Lesson 4.4: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-16/#takeaway",
+        "videoId": "NLVzc1YmB20",
+        "videoSeconds": 114
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Which statement about VEX under the CRA is accurate?",
+      "options": [
+        "VEX is a universally named, mandatory deliverable in the base CRA regulation text",
+        "A not-affected VEX record overrides Article 14 reporting duties",
+        "VEX documents evidence-based product impact status, with justification and review",
+        "VEX replaces the SBOM once a product reaches the market"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 4.4: VEX is useful evidence-based status communication, not a universally named mandatory deliverable under the base regulation, and a not-affected record cannot override reporting if the actual Article 14 trigger is met. Distinguish a component advisory from product impact, then substantiate the conclusion.",
+      "topic": "Lesson 4.4 — Takeaway",
+      "review": {
+        "label": "Lesson 4.4: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-16/#takeaway",
+        "videoId": "NLVzc1YmB20",
+        "videoSeconds": 114
+      }
+    }
+  ]
+}

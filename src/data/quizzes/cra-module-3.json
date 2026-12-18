@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-3",
+  "title": "Module 3 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-3",
+  "videoId": "000OruR2pHA",
+  "nextLessonLabel": "Lesson 4.1: Software supply-chain risks",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The same vulnerable component version is present in two Alderpeak releases, one reachable from a management network and one not reachable in its deployed configuration. What does risk assessment conclude?",
+      "options": [
+        "Higher risk in the unreachable release, because it is harder to patch",
+        "Identical risk in both cases, because the component version is the same in both releases",
+        "No risk in either, until exploitation is observed in the wild",
+        "Risk may differ: version, exposure, foreseeable use and consequences all matter"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 3.1: determine the actual affected version, exposure and potential consequences, and validate the assumptions. The output is a defensible set of design and maintenance decisions, not just a coloured matrix — and absence of observed exploitation does not make risk zero.",
+      "topic": "Lesson 3.1 — Mini-check",
+      "review": {
+        "label": "Lesson 3.1: Mini-check",
+        "anchor": "mini-check",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-9/#mini-check",
+        "videoId": "lFTr6DrgjnA",
+        "videoSeconds": 204
+      }
+    },
+    {
+      "id": "q2",
+      "question": "What is the distinction between Annex I Part I and Part II?",
+      "options": [
+        "Part I is mandatory law and Part II is voluntary guidance for manufacturers to follow",
+        "Part I covers product properties; Part II covers vulnerability-handling processes",
+        "Part I applies to hardware and Part II applies only to software products",
+        "Part I is for critical products and Part II is for default-category products"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 3.2: Annex I Part I sets essential requirements for product properties, Part II for the manufacturer's vulnerability-handling processes. Both are part of the legal requirements where applicable; map the clauses to risk assessment, controls, processes and evidence.",
+      "topic": "Lesson 3.2 — Checkpoint",
+      "review": {
+        "label": "Lesson 3.2: Checkpoint",
+        "anchor": "checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-10/#checkpoint",
+        "videoId": "TqUIsw40oBM",
+        "videoSeconds": 210
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Alderpeak concludes one Annex I requirement does not apply to its gateway. What must happen?",
+      "options": [
+        "Nothing — non-applicable requirements can simply be ignored in silence",
+        "The requirement must be implemented anyway, to be safe",
+        "A clear justification must be recorded in the technical documentation",
+        "The gateway must be reclassified until the requirement applies"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 3.2: where a particular requirement does not apply, Article 13 requires a clear justification in the technical documentation, informed by the risk assessment. Silence is not a justification, and implementing or reclassifying without analysis is not the rule either.",
+      "topic": "Lesson 3.2 — Checkpoint",
+      "review": {
+        "label": "Lesson 3.2: Checkpoint",
+        "anchor": "checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-10/#checkpoint",
+        "videoId": "TqUIsw40oBM",
+        "videoSeconds": 210
+      }
+    },
+    {
+      "id": "q4",
+      "question": "A viewing account can change a gateway setting because of an authorization weakness, but the management endpoint sits on an internal network. Why is that not enough to dismiss the vulnerability?",
+      "options": [
+        "Network restriction reduces exposure, but other paths and compromised hosts matter",
+        "Authorization weaknesses are reportable under Article 14 in every case",
+        "Secure defaults require every management function to be internet-facing",
+        "Internal factory networks are always treated as public networks under the CRA rules"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 3.3 and the Module 3 exercise: restricting access may reduce risk but does not fix a vulnerable component or a broken authorization check. Enforce authorization at the trusted service, test that a viewer is denied the change, and record residual risk — risk acceptance does not override legal duties.",
+      "topic": "Lesson 3.3 — Takeaway",
+      "review": {
+        "label": "Lesson 3.3: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-11/#takeaway",
+        "videoId": "_PS47ynGNtg",
+        "videoSeconds": 181
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Alderpeak encrypts gateway traffic and claims authentication, authorization and Annex I are therefore satisfied. What is wrong?",
+      "options": [
+        "Nothing — encryption is the mechanism Annex I prescribes for every product",
+        "Encryption protects data in transit; it does not decide who may do what",
+        "The claim fails only because the cipher was not named in the claim",
+        "Authentication is unnecessary where traffic is encrypted end to end"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 3.4: identity, permissions and cryptographic protection are different mechanisms with different limits. The CRA sets outcomes, not a single scheme or cipher for every product — connect each mechanism to the risk it reduces and the evidence that it works.",
+      "topic": "Lesson 3.4 — Evidence and close",
+      "review": {
+        "label": "Lesson 3.4: Evidence and close",
+        "anchor": "evidence-and-close",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-12/#evidence-and-close",
+        "videoId": "000OruR2pHA",
+        "videoSeconds": 125
+      }
+    }
+  ]
+}

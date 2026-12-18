@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-1",
+  "title": "Module 1 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-1",
+  "videoId": "q1xj44DGnLM",
+  "nextLessonLabel": "Lesson 2.1: Products with digital elements",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A researcher finds a vulnerability in a component inside Alderpeak's shipped gateway. The gateway still performs its intended function. What is the correct first engineering question?",
+      "options": [
+        "Whether the customer has already blocked the gateway at their own firewall or gateway",
+        "Whether the affected version and function are present and reachable in the product",
+        "Whether the component supplier will accept public blame for the weakness",
+        "Whether the gateway can be recalled before any customer notices the issue"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 1.1: a vulnerable component does not automatically mean the product can be attacked — engineers determine whether the affected version is present, the function is used, and an attacker could reach it. Customer controls matter but do not replace that product analysis, and blame or recall decisions come after impact is known.",
+      "topic": "Lesson 1.1 — Shipping is not the end",
+      "review": {
+        "label": "Lesson 1.1: Shipping is not the end",
+        "anchor": "shipping-is-not-the-end",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-1/#shipping-is-not-the-end",
+        "videoId": "--xbw_wZbfo",
+        "videoSeconds": 72
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Which statement best describes the Cyber Resilience Act for an in-scope product placed on the EU market?",
+      "options": [
+        "A product label awarded after a one-time laboratory security test",
+        "A voluntary framework that manufacturers may adopt to signal good security practice",
+        "A customer contract template that applies only where buyers request it",
+        "Binding cybersecurity requirements, with duties that extend beyond EU manufacturers"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 1.2: the Act establishes binding product cybersecurity rules for the EU market, extending beyond European manufacturers. It is not voluntary guidance, a contract option, or a one-time test label — engineering, vulnerability handling and evidence are linked across the lifecycle.",
+      "topic": "Lesson 1.2 — Practical consequence",
+      "review": {
+        "label": "Lesson 1.2: Practical consequence",
+        "anchor": "practical-consequence",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-2/#practical-consequence",
+        "videoId": "1f9Ad-1nZVY",
+        "videoSeconds": 208
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Which set of CRA dates is correct?",
+      "options": [
+        "In force 10 Dec 2024; Article 14 reporting 11 Sep 2026; main obligations 11 Dec 2027",
+        "In force 11 Dec 2027; Article 14 reporting 10 Dec 2024; main obligations 11 Sep 2026",
+        "In force 11 Sep 2026; Article 14 reporting 11 Dec 2027; main obligations 10 Dec 2024",
+        "In force 10 Dec 2024; Article 14 reporting 11 Dec 2027; main obligations 11 Sep 2026"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 1.3: entry into force, reporting application and general application are different milestones — 10 December 2024, 11 September 2026 and 11 December 2027. Chapter IV (notification of conformity assessment bodies) applies 11 June 2026. Re-verify against EUR-Lex before relying on any date.",
+      "topic": "Lesson 1.3 — Checkpoint",
+      "review": {
+        "label": "Lesson 1.3: Checkpoint",
+        "anchor": "checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-3/#checkpoint",
+        "videoId": "YQ8IZuUlyk8",
+        "videoSeconds": 193
+      }
+    },
+    {
+      "id": "q4",
+      "question": "Alderpeak placed a gateway on the EU market before 11 December 2027. Does that earlier placement alone exclude it from Article 14 reporting?",
+      "options": [
+        "Yes — products placed before the general application date are outside all CRA duties",
+        "Yes — reporting applies only to units manufactured after 11 December 2027",
+        "No — Article 14 is an explicit exception applying to prior in-scope products",
+        "No — but only if Alderpeak voluntarily registers the product for reporting"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 1.3 and the Module 1 exercise: Article 69(3) makes Article 14 reporting applicable to in-scope products already placed on the market before the general application date. Earlier placement is not a blanket exclusion, and reporting is a duty, not a voluntary registration.",
+      "topic": "Lesson 1.3 — Existing products",
+      "review": {
+        "label": "Lesson 1.3: Existing products",
+        "anchor": "existing-products",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-3/#existing-products",
+        "videoId": "YQ8IZuUlyk8",
+        "videoSeconds": 98
+      }
+    },
+    {
+      "id": "q5",
+      "question": "A CRA obligation has been identified for Alderpeak's gateway. What turns it into engineering work rather than paperwork?",
+      "options": [
+        "Assigning it to the legal team, since the obligation comes from a regulation",
+        "Waiting for a harmonised standard to specify the exact design to build",
+        "Copying the legal text into a policy document that the whole team signs annually",
+        "Mapping it to an owner, a product-specific control, verification and retained evidence"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 1.4: the takeaway is to connect a legal outcome to product-specific implementation, reliable verification and owned evidence. A signed policy, a legal-team handoff, or waiting for a standard does not by itself change or prove the product.",
+      "topic": "Lesson 1.4 — Apply it",
+      "review": {
+        "label": "Lesson 1.4: Apply it",
+        "anchor": "apply-it",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-4/#apply-it",
+        "videoId": "q1xj44DGnLM",
+        "videoSeconds": 154
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-8",
+  "title": "Module 8 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-8",
+  "videoId": "M1SSIe-r3Kg",
+  "nextLessonLabel": "the course page and your certificate",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak's SBOM misses supplier firmware version details, but no vulnerability is known in that firmware. How should the gap be recorded?",
+      "options": [
+        "As a legal exemption, because supplier data is the supplier's problem",
+        "As a failed control, because missing data proves the firmware is vulnerable today",
+        "As an inventory evidence gap, with an owner, action and completion evidence",
+        "As closed, because no known vulnerability means no further action is needed"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 8.1 and the capstone template: distinguish missing evidence from an actual failed control. Record source/requirement, facts, gap type, implication, action, accountable owner and completion evidence — here, a validated release SBOM.",
+      "topic": "Lesson 8.1 — Learner checkpoint",
+      "review": {
+        "label": "Lesson 8.1: Learner checkpoint",
+        "anchor": "learner-checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-29/#learner-checkpoint",
+        "videoId": "2QdV85zay9c",
+        "videoSeconds": 193
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Alderpeak's vulnerability mailbox has one owner and its category review is unfinished. What should the roadmap prioritise?",
+      "options": [
+        "Marketing launch first, since reporting readiness can safely follow the first sales",
+        "Reporting readiness and release blockers first, other work in parallel where safe",
+        "Only the cheapest gaps first, to show visible progress as quickly as possible",
+        "Rewriting the gateway firmware before any process or evidence work begins"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 8.1: prioritise present Article 14 reporting readiness and release blockers — backup ownership and a rehearsed procedure with measured timestamps, and a reviewed category and route — while parallel work proceeds. Priorities are not waivers of legal duties.",
+      "topic": "Lesson 8.1 — Learner checkpoint",
+      "review": {
+        "label": "Lesson 8.1: Learner checkpoint",
+        "anchor": "learner-checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-29/#learner-checkpoint",
+        "videoId": "2QdV85zay9c",
+        "videoSeconds": 193
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Required conformity for Alderpeak's gateway has not yet been demonstrated, but a customer wants units shipped into the EU now. What is the defensible decision?",
+      "options": [
+        "Defer placing the product on the EU market until conformity is demonstrated",
+        "Ship only to customers who sign a security waiver",
+        "Ship the units now and complete the conformity evidence after the launch date",
+        "Ship with CE marking, since the declaration can be corrected later"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 8.2 and the Module 8 exercise: if required conformity has not been demonstrated, defer placing the product on the EU market until it is resolved. Continue vulnerability handling, verified updates, record retention and reassessment in the meantime — customer pressure and waivers do not change the legal position.",
+      "topic": "Lesson 8.2 — Course close",
+      "review": {
+        "label": "Lesson 8.2: Course close",
+        "anchor": "course-close",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-30/#course-close",
+        "videoId": "M1SSIe-r3Kg",
+        "videoSeconds": 103
+      }
+    },
+    {
+      "id": "q4",
+      "question": "Which gap record is complete enough to manage to closure?",
+      "options": [
+        "A severity score, the component name and the supplier's contact details",
+        "A note that the gap will be reviewed again after the next product release",
+        "'Fix the SBOM' assigned to the engineering team, with no target date or owner set",
+        "Requirement, facts, gap type, action, owner, completion evidence and target date"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 8.2 and the capstone template columns: Gap ID, product release, applicable article or annex, applicability rationale, current facts, gap type, implication, proposed action, accountable owner and backup, completion evidence, target date, status and review date.",
+      "topic": "Lesson 8.2 — Course close",
+      "review": {
+        "label": "Lesson 8.2: Course close",
+        "anchor": "course-close",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-30/#course-close",
+        "videoId": "M1SSIe-r3Kg",
+        "videoSeconds": 103
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Alderpeak's secure update path has never been tested with an invalid artifact. What closes this gap?",
+      "options": [
+        "A statement in the technical file that all product updates are cryptographically signed",
+        "Positive and negative tests tied to the version, with failures fixed and evidence kept",
+        "Waiting for a customer to report a failed or rejected update in service",
+        "Removing the update feature entirely so that it cannot be attacked at all"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 8.1: convert regulatory requirements into defensible, product-specific improvement work — run appropriate tests (authentic update accepted, invalid artifact rejected), remediate failures, and retain release-specific evidence with requirement and risk links, environment, expected and actual results, and retest history.",
+      "topic": "Lesson 8.1 — Use evidence to close gaps",
+      "review": {
+        "label": "Lesson 8.1: Use evidence to close gaps",
+        "anchor": "use-evidence-to-close-gaps",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-29/#use-evidence-to-close-gaps",
+        "videoId": "2QdV85zay9c",
+        "videoSeconds": 123
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-6",
+  "title": "Module 6 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-6",
+  "videoId": "Yvjm6a9pnZM",
+  "nextLessonLabel": "Lesson 7.1: Understanding conformity assessment",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What does a secure software development lifecycle (SSDLC) mean in this course?",
+      "options": [
+        "A separate security phase added after development is complete, frozen and handed over",
+        "Security integrated into ordinary engineering work, with release-specific records",
+        "Buying a named SSDLC tool that the CRA requires every manufacturer to use",
+        "Freezing the design early so no security changes are ever needed"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 6.1: integrate cybersecurity into ordinary engineering work, keep records specific to releases, and use new evidence to improve the product. The CRA sets outcomes; engineering practices such as threat modelling are practical means, not universally mandated named tools.",
+      "topic": "Lesson 6.1 — Takeaway",
+      "review": {
+        "label": "Lesson 6.1: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-21/#takeaway",
+        "videoId": "kmBimJDmjlM",
+        "videoSeconds": 190
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Alderpeak tests that an authentic security update installs correctly. Which additional test best fits Lesson 6.2?",
+      "options": [
+        "Repeating the same successful install test ten times",
+        "Testing that the signed update file is smaller than the previous release package",
+        "A negative test: an update with an invalid signature is rejected safely",
+        "Testing on the oldest gateway the team can find in the lab"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 6.2 and the Module 6 exercise: meaningful tests are tied to requirements and assumptions, including negative cases — invalid signature rejected, interrupted update recovering safely, regression checks — with results recorded against the identified release. Passing tests do not prove every attack path was considered.",
+      "topic": "Lesson 6.2 — Takeaway",
+      "review": {
+        "label": "Lesson 6.2: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-22/#takeaway",
+        "videoId": "WuPTa7f5598",
+        "videoSeconds": 190
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Alderpeak's gateway is expected to be used for 8 years. Is a 5-year support period automatically adequate?",
+      "options": [
+        "No — support must always match the longest supplier component contract",
+        "Yes — 5 years is the fixed, standard support period for every product under the CRA",
+        "Yes — support periods are capped at 5 years by Article 13",
+        "No — support reflects expected use and required factors; longer may be needed"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 6.3: Article 13(8) support reflects expected use, reasonable user expectations and other factors — generally at least 5 years unless expected use is shorter, and longer where the assessment requires it. Document the reasoning; a supplier's shorter offer is a risk to manage, not the answer.",
+      "topic": "Lesson 6.3 — Checkpoint",
+      "review": {
+        "label": "Lesson 6.3: Checkpoint",
+        "anchor": "checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-23/#checkpoint",
+        "videoId": "IiEYHZAQ52c",
+        "videoSeconds": 201
+      }
+    },
+    {
+      "id": "q4",
+      "question": "Security update U1 is issued during the support period. What does the 10-year rule require?",
+      "options": [
+        "U1 stays available 10 years after issue, or the rest of support if longer",
+        "The product must be supported for exactly 10 years from its launch date",
+        "Customers must install U1 within 10 years or the product loses conformity",
+        "Ten years of new security patches for the product after U1 is issued"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 6.3: Article 13(9) concerns continued availability of each issued security update — minimum 10 years after issue or the remainder of the support period, whichever is longer. It is not automatically 10 years of new patches, and it must not be conflated with the support period itself.",
+      "topic": "Lesson 6.3 — Checkpoint",
+      "review": {
+        "label": "Lesson 6.3: Checkpoint",
+        "anchor": "checkpoint",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-23/#checkpoint",
+        "videoId": "IiEYHZAQ52c",
+        "videoSeconds": 201
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Alderpeak reaches end of support for a gateway still in customer use. What does Lesson 6.4 require of the plan?",
+      "options": [
+        "Deleting the technical documentation to close the product file cleanly",
+        "Announce clearly that all product security risk ends when the support period ends",
+        "A planned transition: exact clocks, retained archives, and customer migration guidance",
+        "Immediate remote disabling of every deployed gateway still in customer use"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 6.4: retirement is a planned security transition, not just a sales decision — determine the exact clocks, maintain necessary archives and update availability, and guide customers, without promising zero post-support risk.",
+      "topic": "Lesson 6.4 — Takeaway",
+      "review": {
+        "label": "Lesson 6.4: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-24/#takeaway",
+        "videoId": "Yvjm6a9pnZM",
+        "videoSeconds": 128
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-2",
+  "title": "Module 2 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-2",
+  "videoId": "ESk-OBqI9Eg",
+  "nextLessonLabel": "Lesson 3.1: Product cybersecurity risk assessment",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Alderpeak's gateway connects only to a local factory network, with no public internet access. What follows for CRA scope?",
+      "options": [
+        "It is excluded, because CRA scope always requires a public internet connection",
+        "It is automatically in scope, because every industrial gateway is covered",
+        "Local-only connection does not by itself exclude it; the full scope test decides",
+        "It is excluded until a customer connects it to a cloud service"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 2.1: a physical or logical connection to another device or network may be relevant even without internet access. Evaluate the product definition, intended and foreseeable use, market placement and exclusions together — neither automatic inclusion nor automatic exclusion is correct.",
+      "topic": "Lesson 2.1 — Check",
+      "review": {
+        "label": "Lesson 2.1: Check",
+        "anchor": "check",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-5/#check",
+        "videoId": "PeWOI4OLCu0",
+        "videoSeconds": 197
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Alderpeak offers a manufacturer-designed remote service that is essential to one advertised gateway function. How should it be assessed?",
+      "options": [
+        "On manufacturer responsibility for it and whether a product function needs it",
+        "As in scope only if customers pay for it under a separate subscription",
+        "On whether the service is hosted inside the European Union",
+        "As out of scope, because anything called a cloud service is excluded from the Act"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 2.2: remote data processing matters where it is designed or developed by or under the manufacturer's responsibility and is necessary for a product function. Labels like cloud, hosting location, or separate payment do not settle the question.",
+      "topic": "Lesson 2.2 — Evidence and conclusion",
+      "review": {
+        "label": "Lesson 2.2: Evidence and conclusion",
+        "anchor": "evidence-and-conclusion",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-6/#evidence-and-conclusion",
+        "videoId": "f3AXOhNgH7M",
+        "videoSeconds": 170
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Before concluding Alderpeak's gateway is an important or critical product, what must a reviewer do?",
+      "options": [
+        "Ask the largest customer which classification they would prefer",
+        "Check whether it contains any component listed in Annex III or Annex IV of the Act",
+        "Score its known vulnerabilities and assign the class matching their severity",
+        "Compare its core functionality with Articles 7–8, Annexes III–IV and technical descriptions"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 2.3: classification follows core functionality against Articles 7–8, Annexes III–IV and Implementing Regulation (EU) 2025/2392 descriptions, with the rationale recorded. Integrating a listed component does not by itself assign that category to the integrating product, and classes are not vulnerability scores.",
+      "topic": "Lesson 2.3 — Record a decision",
+      "review": {
+        "label": "Lesson 2.3: Record a decision",
+        "anchor": "record-a-decision",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-7/#record-a-decision",
+        "videoId": "7DL9AdtFKns",
+        "videoSeconds": 179
+      }
+    },
+    {
+      "id": "q4",
+      "question": "Alderpeak's commercial gateway incorporates a community-maintained open-source library. What is the correct position?",
+      "options": [
+        "The library maintainers become responsible for the gateway's conformity",
+        "Alderpeak keeps its manufacturer duties, including due diligence on the component",
+        "Alderpeak must remove the library before the gateway can be sold",
+        "The gateway is exempt, because open-source software sits outside the CRA entirely"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 2.4: open-source software outside commercial activity may be excluded, but commercial integration is not an exemption — the manufacturer retains due diligence and product duties. Open-source stewards have their own tailored duties; they do not take over the manufacturer's conformity.",
+      "topic": "Lesson 2.4 — Takeaway",
+      "review": {
+        "label": "Lesson 2.4: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-8/#takeaway",
+        "videoId": "ESk-OBqI9Eg",
+        "videoSeconds": 156
+      }
+    },
+    {
+      "id": "q5",
+      "question": "Alderpeak imports a finished connected product from a non-EU maker and sells it under its own arrangements in the EU. What is the safest assumption?",
+      "options": [
+        "Duties follow the actual economic-operator role and route to market, and must be mapped",
+        "Importers and distributors never have duties if the maker is outside the EU",
+        "The customer becomes the manufacturer by placing the product into service",
+        "Only the original maker has CRA duties, wherever in the world the product is sold"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 2.4: manufacturer, importer, distributor, steward and integrator responsibilities differ by role and route to market. Map the roles for each product and assign owners for conformity checks, vulnerability intake, fixes and communication — do not assume duties sit only with the original maker.",
+      "topic": "Lesson 2.4 — Importers and distributors",
+      "review": {
+        "label": "Lesson 2.4: Importers and distributors",
+        "anchor": "importers-and-distributors",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-8/#importers-and-distributors",
+        "videoId": "ESk-OBqI9Eg",
+        "videoSeconds": 33
+      }
+    }
+  ]
+}

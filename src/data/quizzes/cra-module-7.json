@@ -1,0 +1,111 @@
+{
+  "id": "cra-module-7",
+  "title": "Module 7 practice questions",
+  "intro": "Five scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "cyber-resilience-act-for-product-teams",
+  "lesson": "cra-module-7",
+  "videoId": "BTtNqr3G6Tc",
+  "nextLessonLabel": "Lesson 8.1: Performing a product-level CRA gap assessment",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "When may Alderpeak draw up the EU Declaration of Conformity and affix CE marking?",
+      "options": [
+        "Only when applicable conformity has been demonstrated for the exact release",
+        "When an organizational security certification has been obtained",
+        "When the first customer order is received from the EU",
+        "As soon as the product design is frozen, before conformity assessment begins"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 7.1: conformity assessment is product and process evidence tied to the exact release. An organizational certificate does not demonstrate product conformity by itself, and assessment is not a security guarantee.",
+      "topic": "Lesson 7.1 — Verify before declaring",
+      "review": {
+        "label": "Lesson 7.1: Verify before declaring",
+        "anchor": "verify-before-declaring",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-25/#verify-before-declaring",
+        "videoId": "igmSov_gziM",
+        "videoSeconds": 157
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Alderpeak follows a well-known industry cybersecurity standard. Does that create presumption of conformity?",
+      "options": [
+        "No — presumption of conformity does not exist under the CRA",
+        "Yes — any widely recognized industry cybersecurity standard creates the presumption",
+        "Yes — provided the standard is the latest published edition",
+        "No — only officially referenced harmonised standards, for the requirements they cover"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Lesson 7.2: Article 27 presumption applies only for requirements covered by harmonised standards whose references are published in the Official Journal (or applicable common specifications/certification mechanisms) — not drafts, and not any industry standard. Verify current status before relying on it.",
+      "topic": "Lesson 7.2 — Takeaway",
+      "review": {
+        "label": "Lesson 7.2: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-26/#takeaway",
+        "videoId": "rlMCOSwufpk",
+        "videoSeconds": 199
+      }
+    },
+    {
+      "id": "q3",
+      "question": "What decides which conformity assessment route Alderpeak may use for its gateway?",
+      "options": [
+        "The same route its largest competitor used for a similar product last year",
+        "Its classification and the procedures legally available for it, including exceptions",
+        "Whichever route is cheapest, since every route is always available to choose",
+        "The route named in the SBOM format specification"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Lesson 7.2: ask what procedure is legally available for this actual product — classification under Articles 7–8, Article 32 routes, standards/certification conditions and specific exceptions such as Article 32(5) — then choose early and account for assessment time.",
+      "topic": "Lesson 7.2 — Takeaway",
+      "review": {
+        "label": "Lesson 7.2: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-26/#takeaway",
+        "videoId": "rlMCOSwufpk",
+        "videoSeconds": 199
+      }
+    },
+    {
+      "id": "q4",
+      "question": "What must Alderpeak's technical documentation allow a competent reviewer to do?",
+      "options": [
+        "Check that every Annex I requirement was implemented without exception",
+        "Confirm the marketing claims made for the gateway",
+        "Trace what was required, what was implemented and how it was verified",
+        "Rebuild the gateway from source without engineering help"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Lesson 7.3: documentation maps applicable requirements to release-specific risk assessment, design and process evidence, tests and the assessment — using the exact Annex VII list, retained for the required period. It supports conformity; it is not a substitute for fixing product issues.",
+      "topic": "Lesson 7.3 — Takeaway",
+      "review": {
+        "label": "Lesson 7.3: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-27/#takeaway",
+        "videoId": "z-J7E-0YmZA",
+        "videoSeconds": 183
+      }
+    },
+    {
+      "id": "q5",
+      "question": "What does CE marking on Alderpeak's gateway communicate?",
+      "options": [
+        "That the manufacturer declares conformity, supported by its documented process",
+        "That a notified body tested every individual unit leaving the factory",
+        "That customers no longer need to install security updates for the product",
+        "An official EU endorsement that the gateway will never be compromised in service"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Lesson 7.4: the declaration is the manufacturer's legally significant statement of conformity with applicable requirements — the outward statement supported by a documented engineering and assessment process. It is not a safety certificate, an official endorsement, or a guarantee against compromise.",
+      "topic": "Lesson 7.4 — Takeaway",
+      "review": {
+        "label": "Lesson 7.4: Takeaway",
+        "anchor": "takeaway",
+        "href": "/training/cyber-resilience-act-for-product-teams/cra-lesson-28/#takeaway",
+        "videoId": "BTtNqr3G6Tc",
+        "videoSeconds": 116
+      }
+    }
+  ]
+}
