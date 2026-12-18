@@ -14,8 +14,8 @@ const courses = (await getCollection('courses')).sort(
           <div class="wrap">
             <p class="crumb"><a href="/">Home</a> / Training</p>
             <h1>Cybersecurity training &amp; capability development</h1>
-            <p class="lede">Training is the fourth AkroSecure practice: practitioner-led courses in security architecture and engineering. Two foundation courses are open now — Applied Cybersecurity Fundamentals and TLS &amp; Certificates Basics — both free and self-paced, with no account needed to read or watch and nothing to buy. Practical PKI, Certificates &amp; TLS for Engineers is in development; its full syllabus is free to read, and register-interest is open.</p>
-            <span class="badge now">Two courses open — free, self-paced</span>
+            <p class="lede">Training is the fourth AkroSecure practice: practitioner-led courses in security architecture and engineering. Three courses are open now — Cyber Resilience Act for Product Teams, Applied Cybersecurity Fundamentals and TLS &amp; Certificates Basics — all free and self-paced, with no account needed to read or watch and nothing to buy. Practical PKI, Certificates &amp; TLS for Engineers is in development; its full syllabus is free to read, and register-interest is open.</p>
+            <span class="badge now">Three courses open — free, self-paced</span>
           </div>
         </div>
 
@@ -24,7 +24,7 @@ const courses = (await getCollection('courses')).sort(
             <div class="sec-head">
               <div class="kicker">Course catalogue</div>
               <h2>Courses</h2>
-              <p>Applied Cybersecurity Fundamentals is the flagship foundation course: threats, vulnerabilities, risk and security controls in real organizations, taught through scenario judgement and written exercises. TLS &amp; Certificates Basics is a free foundation course on HTTPS and certificates for everyone who works around websites. Both are open now. A practitioner course on PKI engineering is in development. Further courses will be added to this page only when they can be described honestly — with a syllabus, prerequisites and an instructor — not as titles alone.</p>
+              <p>Cyber Resilience Act for Product Teams is the flagship practitioner course: scope and classification, Annex I requirements, SBOM and VEX, Article 14 reporting and conformity evidence for products placed on the EU market. Applied Cybersecurity Fundamentals is the foundation course on threats, vulnerabilities, risk and security controls in real organizations, taught through scenario judgement and written exercises. TLS &amp; Certificates Basics is a free foundation course on HTTPS and certificates for everyone who works around websites. All three are open now. A practitioner course on PKI engineering is in development. Further courses will be added to this page only when they can be described honestly — with a syllabus, prerequisites and an instructor — not as titles alone.</p>
             </div>
             {courses.map((course) => <CourseCard course={course} />)}
           </div>
@@ -35,11 +35,11 @@ const courses = (await getCollection('courses')).sort(
             <div class="sec-head">
               <div class="kicker">Training roadmap</div>
               <h2>Three learning paths</h2>
-              <p>The catalogue will grow into three paths, from first principles to architecture leadership. Applied Cybersecurity Fundamentals and TLS &amp; Certificates Basics are the Foundation courses and are open now; Practical PKI, Certificates &amp; TLS for Engineers is the first Practitioner-level course and is in development. No other courses are being promised yet.</p>
+              <p>The catalogue will grow into three paths, from first principles to architecture leadership. Applied Cybersecurity Fundamentals and TLS &amp; Certificates Basics are the Foundation courses and are open now; Cyber Resilience Act for Product Teams is the flagship Practitioner-level course and is open now, and Practical PKI, Certificates &amp; TLS for Engineers is in development on the same path. No other courses are being promised yet.</p>
             </div>
             <div class="path-grid">
               <div class="path-card"><h3>Foundation</h3><p>How systems fit together, where they break, and the vocabulary of architecture — trust boundaries, assets, controls. Applied Cybersecurity Fundamentals and TLS &amp; Certificates Basics are open on this path.</p><div class="tm">Open now — free</div></div>
-              <div class="path-card"><h3>Practitioner</h3><p>Threat modelling, design reviews, cloud and identity architecture for engineers and consultants whose judgement must hold up in the room. Practical PKI, Certificates &amp; TLS for Engineers is the first course on this path.</p><div class="tm">In development</div></div>
+              <div class="path-card"><h3>Practitioner</h3><p>Product security engineering, design reviews, cloud and identity architecture for engineers and consultants whose judgement must hold up in the room. Cyber Resilience Act for Product Teams is open on this path; Practical PKI, Certificates &amp; TLS for Engineers is in development.</p><div class="tm">Open now — free</div></div>
               <div class="path-card"><h3>Advanced</h3><p>Architecture strategy, roadmaps and governance for senior architects and security leaders setting direction across teams and suppliers.</p><div class="tm">In development</div></div>
             </div>
           </div>
@@ -50,9 +50,9 @@ const courses = (await getCollection('courses')).sort(
             <div class="sec-head">
               <div class="kicker">Video</div>
               <h2>Lessons and walkthroughs</h2>
-              <p>Every lesson video plays on its lesson page, with captions and a text version. Both open courses are also on the AkroSecure YouTube channel as full-course playlists.</p>
+              <p>Every lesson video plays on its lesson page, with captions and a text version. All open courses are also on the AkroSecure YouTube channel as full-course playlists.</p>
             </div>
-            <p style="margin-top:14px;"><a class="btn" href="/training/applied-cybersecurity-fundamentals/lesson-1/">Watch Applied Lesson 1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLBrVU5bIme6A">Applied full course on YouTube</a> <a class="btn ghost" href="/training/tls-certificates-basics/lesson-1-1/">Watch TLS Lesson 1.1</a></p>
+            <p style="margin-top:14px;"><a class="btn" href="/training/cyber-resilience-act-for-product-teams/cra-lesson-1/">Watch CRA Lesson 1.1</a> <a class="btn ghost" href="/training/applied-cybersecurity-fundamentals/lesson-1/">Watch Applied Lesson 1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLBrVU5bIme6A">Applied full course on YouTube</a> <a class="btn ghost" href="/training/tls-certificates-basics/lesson-1-1/">Watch TLS Lesson 1.1</a></p>
           </div>
         </section>
 
@@ -74,7 +74,7 @@ const courses = (await getCollection('courses')).sort(
 
         <section class="block" id="delivery">
           <div class="wrap">
-            <div class="note-box"><strong>How enrolment works:</strong> both open courses are free and need no account to read or watch — start with Lesson 1 and work at your own pace. A free account is optional: it tracks your progress, saves practice-question best scores, and issues a verifiable certificate of completion when you finish a course. No payment is taken anywhere on this site.</div>
+            <div class="note-box"><strong>How enrolment works:</strong> all open courses are free and need no account to read or watch — start with Lesson 1 and work at your own pace. A free account is optional: it tracks your progress, saves practice-question best scores, and issues a verifiable certificate of completion when you finish a course. No payment is taken anywhere on this site.</div>
           </div>
         </section>
 
