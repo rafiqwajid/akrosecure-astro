@@ -5,6 +5,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // The course catalogue is embedded in the page at build time so the
 // dashboard can render progress from /api/me alone; /api/dashboard
 // data, when present, takes precedence (see accounts.js).
+// CRA module practice quizzes are scored under cra-module-1..8 and shown
+// on each module's final lesson row (Lessons 1.4, 2.4, ..., 7.4, 8.2).
+const CRA_MODULE_FINAL = {
+  'cra-lesson-4': 'cra-module-1',
+  'cra-lesson-8': 'cra-module-2',
+  'cra-lesson-12': 'cra-module-3',
+  'cra-lesson-16': 'cra-module-4',
+  'cra-lesson-20': 'cra-module-5',
+  'cra-lesson-24': 'cra-module-6',
+  'cra-lesson-28': 'cra-module-7',
+  'cra-lesson-30': 'cra-module-8',
+};
 const courses = (await getCollection('courses')).sort(
   (a, b) => (a.data.order ?? 99) - (b.data.order ?? 99)
 );
@@ -27,7 +39,10 @@ const catalogue = courses
           course.id === 'applied-cybersecurity-fundamentals' &&
           Number(l.data.lesson) % 4 === 0
             ? 'applied-module-' + Number(l.data.lesson) / 4
-            : undefined,
+            : course.id === 'cyber-resilience-act-for-product-teams' &&
+                CRA_MODULE_FINAL[l.id]
+              ? CRA_MODULE_FINAL[l.id]
+              : undefined,
       })),
   }))
   .filter((c) => c.lessons.length > 0);
