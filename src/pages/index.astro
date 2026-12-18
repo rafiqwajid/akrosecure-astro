@@ -107,7 +107,97 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   </main>
 
-<a class="jv2-float" href="mailto:contact@akrosecure.com" aria-label="Contact AkroSecure by email">Contact</a>
+<button class="jv2-float" id="jv2-contact-open" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="jv2-contact-panel">Contact</button>
+  <section class="jv2-panel" id="jv2-contact-panel" role="dialog" aria-modal="false" aria-labelledby="jv2-panel-title" hidden>
+    <div class="jv2-panel-head">
+      <div>
+        <h2 id="jv2-panel-title">Contact AkroSecure</h2>
+        <p>We reply by email.</p>
+      </div>
+      <button class="jv2-panel-close" id="jv2-contact-close" type="button" aria-label="Close contact panel">&times;</button>
+    </div>
+    <form id="jv2-contact-form" novalidate>
+      <label>Name
+        <input name="name" type="text" autocomplete="name" maxlength="100" required />
+      </label>
+      <label>Email
+        <input name="email" type="email" autocomplete="email" maxlength="254" required />
+      </label>
+      <label>Topic
+        <select name="topic">
+          <option>Course question</option>
+          <option>Advisory</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message
+        <textarea name="message" rows="4" maxlength="2000" required></textarea>
+      </label>
+      <label class="jv2-honeypot" aria-hidden="true">Website
+        <input name="website" type="text" tabindex="-1" autocomplete="off" />
+      </label>
+      <button class="jv2-panel-send" type="submit">Send</button>
+      <p class="jv2-panel-status" id="jv2-contact-status" role="status" aria-live="polite"></p>
+      <p class="jv2-panel-privacy">Only used to reply. No marketing.</p>
+      <p class="jv2-panel-fallback">Prefer email? <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a></p>
+    </form>
+  </section>
+  <script>
+    const openBtn = document.getElementById('jv2-contact-open');
+    const panel = document.getElementById('jv2-contact-panel');
+    const closeBtn = document.getElementById('jv2-contact-close');
+    const form = document.getElementById('jv2-contact-form');
+    const status = document.getElementById('jv2-contact-status');
+    function setPanel(open) {
+      panel.hidden = !open;
+      openBtn.setAttribute('aria-expanded', String(open));
+      if (open) panel.querySelector('input[name="name"]').focus();
+      else openBtn.focus();
+    }
+    openBtn.addEventListener('click', () => setPanel(panel.hidden));
+    closeBtn.addEventListener('click', () => setPanel(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) setPanel(false);
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const topic = String(data.get('topic') || 'Other');
+      const message = String(data.get('message') || '').trim();
+      const honeypot = String(data.get('website') || '');
+      if (name.length < 2 || name.length > 100) {
+        status.textContent = 'Please enter your name.';
+        return;
+      }
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      if (message.length < 10 || message.length > 2000) {
+        status.textContent = 'Please write a message of at least 10 characters.';
+        return;
+      }
+      const sendBtn = form.querySelector('.jv2-panel-send');
+      sendBtn.disabled = true;
+      status.textContent = 'Sending...';
+      try {
+        const res = await fetch('https://akrosecure-contact-form.rafiqwajid.workers.dev/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, org: '', email, topic, context: message, website: honeypot })
+        });
+        if (!res.ok) throw new Error('send failed');
+        status.textContent = 'Message sent. We reply by email.';
+        form.reset();
+      } catch {
+        status.textContent = 'Could not send. Please email contact@akrosecure.com instead.';
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  </script>
   <style>
     .jv2 { background: #f7f9fb; color: #16283a; }
     .jv2-section { padding: 52px 0; }
@@ -142,7 +232,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .jv2-mail { background: #b7791f; color: #fff; padding: 15px 22px; border-radius: 12px; white-space: nowrap; font-weight: 700; text-decoration: none; }
     .jv2-more { margin-top: 26px; color: #43576b; line-height: 1.6; }
     .jv2-more a { color: #0d7a6f; font-weight: 700; }
-    .jv2-float { position: fixed; right: 18px; bottom: 18px; z-index: 50; background: #0d7a6f; color: #fff; padding: 13px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 24px rgba(12,42,68,.25); }
+    .jv2-float { position: fixed; right: 18px; bottom: 18px; z-index: 60; background: #0d7a6f; color: #fff; padding: 13px 20px; border: 0; border-radius: 999px; font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 8px 24px rgba(12,42,68,.25); }
+    .jv2-panel { position: fixed; right: 18px; bottom: 76px; z-index: 60; width: min(360px, calc(100vw - 24px)); max-height: calc(100vh - 100px); overflow: auto; background: #fff; color: #16283a; border: 1px solid #e1e9ef; border-radius: 20px; box-shadow: 0 18px 48px rgba(12,42,68,.28); padding: 22px; }
+    .jv2-panel[hidden] { display: none; }
+    .jv2-panel-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 14px; }
+    .jv2-panel-head h2 { color: #0c2a44; font-size: 22px; margin: 0 0 4px; }
+    .jv2-panel-head p { color: #43576b; margin: 0; }
+    .jv2-panel-close { background: #eef5f3; color: #0c2a44; border: 0; border-radius: 999px; width: 36px; height: 36px; font-size: 22px; line-height: 1; cursor: pointer; }
+    .jv2-panel form { display: grid; gap: 12px; }
+    .jv2-panel label { display: grid; gap: 6px; font-weight: 700; color: #0c2a44; font-size: 14px; }
+    .jv2-panel input, .jv2-panel select, .jv2-panel textarea { font: inherit; font-weight: 400; color: #16283a; background: #f7f9fb; border: 1px solid #c9d6e0; border-radius: 10px; padding: 11px 12px; width: 100%; box-sizing: border-box; }
+    .jv2-panel textarea { resize: vertical; }
+    .jv2-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .jv2-panel-send { background: #0d7a6f; color: #fff; border: 0; border-radius: 12px; padding: 13px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+    .jv2-panel-send:disabled { opacity: .6; cursor: wait; }
+    .jv2-panel-status { min-height: 20px; margin: 0; color: #43576b; font-size: 14px; }
+    .jv2-panel-privacy, .jv2-panel-fallback { margin: 0; color: #43576b; font-size: 13px; }
+    .jv2-panel-fallback a { color: #0d7a6f; font-weight: 700; }
     @media (prefers-color-scheme: dark) {
       .jv2 { background: #0a141f; color: #e8eff5; }
       .jv2-band { background: #0e1d2c; }
@@ -158,6 +264,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       .jv2-contact { flex-direction: column; align-items: flex-start; padding: 30px 24px; }
       .jv2-section { padding: 40px 0; }
       .jv2-tight { padding-top: 0; }
+      .jv2-panel { left: 12px; right: 12px; bottom: 72px; width: auto; }
     }
   </style>
 </BaseLayout>
