@@ -5,7 +5,7 @@ tag: HTTPS · CERTIFICATES · BROWSER TRUST
 status: Open for enrolment
 statusBadge: Open now — free, self-paced
 shortTitle: TLS & Certificates Basics
-order: 2
+order: 3
 introVideoId: j70Ep5hXo8Q
 introVideoDuration: 79 seconds
 lede: "Every secure website visit depends on a certificate — and almost nobody who works around websites has ever been shown how to read one. This course fixes that in plain words: five short modules, browser-only exercises, and a checklist you can use the same day."
