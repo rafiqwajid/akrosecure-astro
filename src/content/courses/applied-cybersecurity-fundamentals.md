@@ -5,7 +5,7 @@ tag: RISK · CONTROLS · SECURITY DECISIONS
 status: Open for enrolment
 statusBadge: Open now — free, self-paced
 shortTitle: Applied Cybersecurity Fundamentals
-order: 2
+order: 3
 code: AKR-SEC101
 ogImage: /og-applied-cybersecurity-fundamentals-1200x630.png
 introVideoId: Oc_fzSUwLtk
