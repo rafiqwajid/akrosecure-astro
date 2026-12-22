@@ -1,5 +1,5 @@
 /* ---- Register-interest forms — send via the AkroSecure contact Worker ---- */
-      var REGISTER_WORKER_URL = 'https://akrosecure-contact-form.rafiqwajid.workers.dev/';
+      var REGISTER_WORKER_URL = '/api/contact';
 
       function wireInterestForm(formId, getFields, statusId, buttonLabel) {
         var form = document.getElementById(formId);
