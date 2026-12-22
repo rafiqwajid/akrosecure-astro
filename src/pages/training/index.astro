@@ -14,7 +14,7 @@ const courses = (await getCollection('courses')).sort(
           <div class="wrap">
             <p class="crumb"><a href="/">Home</a> / Training</p>
             <h1>Cybersecurity training &amp; capability development</h1>
-            <p class="lede">Training is the fourth AkroSecure practice: practitioner-led courses in security architecture and engineering. Courses are open now — Cyber Resilience Act for Product Teams, AI Scams and Digital Fraud, Applied Cybersecurity Fundamentals and TLS &amp; Certificates Basics — all free and self-paced, with no account needed to read or watch and nothing to buy. Practical PKI, Certificates &amp; TLS for Engineers is in development; its full syllabus is free to read, and register-interest is open.</p>
+            <p class="lede">Free, self-paced courses for families, IT professionals, product teams and engineers. No account needed to read or watch; an optional free account tracks progress and issues your certificate.</p>
             <span class="badge now">Courses open now — free, self-paced</span>
           </div>
         </div>
@@ -24,8 +24,14 @@ const courses = (await getCollection('courses')).sort(
             <div class="sec-head">
               <div class="kicker">Course catalogue</div>
               <h2>Courses</h2>
-              <p>Cyber Resilience Act for Product Teams is the flagship practitioner course: scope and classification, Annex I requirements, SBOM and VEX, Article 14 reporting and conformity evidence for products placed on the EU market. AI Scams and Digital Fraud is the everyday-life course on recognizing, preventing and responding to AI-enabled fraud, for families, newcomers, professionals and small-business staff. Applied Cybersecurity Fundamentals is the foundation course on threats, vulnerabilities, risk and security controls in real organizations, taught through scenario judgement and written exercises. TLS &amp; Certificates Basics is a free foundation course on HTTPS and certificates for everyone who works around websites. All are open now. A practitioner course on PKI engineering is in development. Further courses will be added to this page only when they can be described honestly — with a syllabus, prerequisites and an instructor — not as titles alone.</p>
+              <p>Four courses are open now. Practical PKI is in development. Pick by audience and time available; every open course is free and includes a verifiable certificate of completion.</p>
             </div>
+            <div class="note-box" style="margin-bottom:22px;"><strong>Course facts at a glance.</strong><br />
+            Cyber Resilience Act for Product Teams: Practitioner, product teams and engineers, 30 lessons, about 2 hours 13 minutes video, certificate, open now.<br />
+            AI Scams and Digital Fraud: Foundation, general public and families, 14 lessons, about 50 minutes video, certificate, open now.<br />
+            Applied Cybersecurity Fundamentals: Foundation, IT professionals and engineers, 32 lessons, about 3 hours 6 minutes video, certificate, open now.<br />
+            TLS &amp; Certificates Basics: Foundation, everyone around websites, 14 lessons, about 1 hour video plus browser exercises, certificate, open now.<br />
+            Practical PKI, Certificates &amp; TLS for Engineers: Practitioner, engineers and architects, syllabus published, certificate details at launch, in development.</div>
             {courses.map((course) => <CourseCard course={course} />)}
           </div>
         </section>
@@ -52,7 +58,7 @@ const courses = (await getCollection('courses')).sort(
               <h2>Lessons and walkthroughs</h2>
               <p>Every lesson video plays on its lesson page, with captions and a text version. All open courses are also on the AkroSecure YouTube channel as full-course playlists.</p>
             </div>
-            <p style="margin-top:14px;"><a class="btn" href="/training/cyber-resilience-act-for-product-teams/cra-lesson-1/">Watch CRA Lesson 1.1</a> <a class="btn ghost" href="/training/ai-scams-and-digital-fraud/ai-lesson-1/">Watch AI Scams Lesson 1.1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLHEmNX0e02Bk">AI Scams full course on YouTube</a> <a class="btn ghost" href="/training/applied-cybersecurity-fundamentals/lesson-1/">Watch Applied Lesson 1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLBrVU5bIme6A">Applied full course on YouTube</a> <a class="btn ghost" href="/training/tls-certificates-basics/lesson-1-1/">Watch TLS Lesson 1.1</a></p>
+            <p style="margin-top:14px;"><a class="btn" href="/training/cyber-resilience-act-for-product-teams/cra-lesson-1/">Watch CRA Lesson 1.1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLGveKUmv4RM0">CRA full course on YouTube</a> <a class="btn ghost" href="/training/ai-scams-and-digital-fraud/ai-lesson-1/">Watch AI Scams Lesson 1.1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLHEmNX0e02Bk">AI Scams full course on YouTube</a> <a class="btn ghost" href="/training/applied-cybersecurity-fundamentals/lesson-1/">Watch Applied Lesson 1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLBrVU5bIme6A">Applied full course on YouTube</a> <a class="btn ghost" href="/training/tls-certificates-basics/lesson-1-1/">Watch TLS Lesson 1.1</a> <a class="btn ghost" href="https://www.youtube.com/playlist?list=PLGrgE_E5H-Ts">TLS full course on YouTube</a> <a class="btn ghost" href="https://www.youtube.com/@AkroSecure">AkroSecure on YouTube</a></p>
           </div>
         </section>
 
@@ -68,6 +74,18 @@ const courses = (await getCollection('courses')).sort(
               <div class="soon-card"><h3>Technical articles</h3><p>Long-form engineering articles from the practice. The first pieces are being written — published briefings appear on the <a href="/insights/">Insights page</a>.</p><div class="tm">Coming soon</div></div>
               <div class="soon-card"><h3>PDF guides</h3><p>Collected, printable guides built from the checklists and course material. The four checklists above are available now as downloads; PDF editions follow.</p><div class="tm">Coming soon</div></div>
               <div class="soon-card"><h3>Hands-on labs</h3><p>Guided labs that accompany the courses, published alongside the courses they belong to. There is no public lab repository yet — links will appear here when one exists.</p><div class="tm">Coming soon</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="block" id="why-trust">
+          <div class="wrap">
+            <div class="sec-head">
+              <div class="kicker">Why trust these courses</div>
+              <h2>How our courses are made</h2>
+              <p>Every course is written to one standard: simplify without becoming incorrect. Each mechanism covers what it is, why it exists, how it works, which threats it mitigates, what it does not protect against, and where it is used. Dated claims are checked against primary sources and re-verified before publication. Case companies are fictional and labelled as fictional. Narration is generated voice, disclosed as synthetic. Instructors are described by role. Behind the courses is PhD-level research expertise, 50+ research publications and 3,000+ research citations, including work on medical device and Internet of Medical Things security, zero trust, DDoS and link flooding defence, blockchain, IoT and AI intrusion detection. Research areas are described on our <a href="/research/">research and engineering expertise page</a>. Read the full <a href="/editorial-standards/">editorial standards</a> and <a href="/about/">about the practice</a>.</p>
+              <p>Certificates record completion of the course lessons. They do not claim identity verification, accreditation, or professional certification. Each issued certificate carries a credential ID that can be checked on its verification page, and certificates start private until the learner chooses to share.</p>
+              <p>New here? <a href="/start-here/">Start here</a> to pick a path for families, product teams, or engineers.</p>
             </div>
           </div>
         </section>
