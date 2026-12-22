@@ -7,6 +7,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 // data, when present, takes precedence (see accounts.js).
 // CRA module practice quizzes are scored under cra-module-1..8 and shown
 // on each module's final lesson row (Lessons 1.4, 2.4, ..., 7.4, 8.2).
+const AI_SCAMS_MODULE_FINAL = {
+  'ai-lesson-2': 'ai-scams-module-1',
+  'ai-lesson-5': 'ai-scams-module-2',
+  'ai-lesson-8': 'ai-scams-module-3',
+  'ai-lesson-10': 'ai-scams-module-4',
+  'ai-lesson-13': 'ai-scams-module-5',
+  'ai-lesson-14': 'ai-scams-final',
+};
 const CRA_MODULE_FINAL = {
   'cra-lesson-4': 'cra-module-1',
   'cra-lesson-8': 'cra-module-2',
@@ -42,7 +50,10 @@ const catalogue = courses
             : course.id === 'cyber-resilience-act-for-product-teams' &&
                 CRA_MODULE_FINAL[l.id]
               ? CRA_MODULE_FINAL[l.id]
-              : undefined,
+              : course.id === 'ai-scams-and-digital-fraud' &&
+                  AI_SCAMS_MODULE_FINAL[l.id]
+                ? AI_SCAMS_MODULE_FINAL[l.id]
+                : undefined,
       })),
   }))
   .filter((c) => c.lessons.length > 0);
