@@ -5,34 +5,65 @@ import { getCollection } from 'astro:content';
 const posts = (await getCollection('insights')).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
 );
+const categories = [
+  { name: 'Product Security Brief', match: 'brief', blurb: 'Engineering-deep briefings for product teams: reporting duties, standards, evidence.' },
+  { name: 'Vulnerability of the Week', match: 'vulnerability', blurb: 'One real vulnerability each time, and the engineering lesson inside it.' },
+  { name: 'Canada and everyday safety', match: 'canada', blurb: 'Canadian threat guidance and AI scam protection for families and small organizations.' },
+  { name: 'Foundations', match: '', blurb: 'First principles and the reasoning behind the practice.' },
+];
+function categoryOf(post) {
+  const hay = `${post.id} ${post.data.title} ${post.data.tag ?? ''}`.toLowerCase();
+  if (hay.includes('brief')) return 'Product Security Brief';
+  if (hay.includes('vulnerability')) return 'Vulnerability of the Week';
+  if (hay.includes('canada') || hay.includes('scam')) return 'Canada and everyday safety';
+  return 'Foundations';
+}
 ---
-<BaseLayout title="Insights — AkroSecure">
+<BaseLayout title="Insights: AkroSecure" description="Product Security Brief, Vulnerability of the Week, Canada safety guidance, and foundations. Sources checked, dates shown, corrections noted.">
   <main id="top">
     <div class="page-head">
       <div class="wrap">
         <p class="crumb"><a href="/">Home</a> / Insights</p>
         <h1>Insights</h1>
-        <p class="lede">Thinking we publish, not just sell. An emerging practice earns trust by showing its reasoning.</p>
+        <p class="lede">Thinking we publish, not just sell. An emerging practice earns trust by showing its reasoning. How we source and correct this work is on our <a href="/editorial-standards/">editorial standards</a> page.</p>
       </div>
     </div>
     <section class="block">
       <div class="wrap">
-        {posts.length === 0 ? (
-          <div class="note-box"><strong>No insights published yet.</strong> The first briefing will appear here when it is published.</div>
-        ) : (
-          <div class="insights">
-            {posts.map((post) => (
-              <article class="insight">
-                {post.data.tag && <div class="tagline2">{post.data.tag}</div>}
-                <h3><a href={`/insights/${post.id}/`}>{post.data.title}</a></h3>
-                <p>{post.data.description}</p>
-                <div class="foot">
-                  {post.data.date.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
+        <div class="insights">
+          <article class="insight">
+            <div class="tagline2">Canada and everyday safety · Video</div>
+            <h3><a href="https://youtu.be/cMT9R9oLBCc">Canada cyber warning, explained</a></h3>
+            <p>What the national cyber threat assessment means for families and small organizations. Hypothetical scenarios are labelled, and no imminent attack is claimed. Pair it with the free <a href="/training/ai-scams-and-digital-fraud/">AI Scams and Digital Fraud</a> course.</p>
+            <div class="foot">Video explainer · Educational only</div>
+          </article>
+          <article class="insight">
+            <div class="tagline2">Regulation trackers</div>
+            <h3><a href="/trackers/cyber-resilience-act/">Cyber Resilience Act tracker</a></h3>
+            <p>CRA dates and status kept current on one page, with sources and a checked date. Educational only, not legal advice.</p>
+            <div class="foot"><a href="/trackers/">All trackers</a></div>
+          </article>
+        </div>
+        {categories.map((cat) => {
+          const inCat = posts.filter((post) => categoryOf(post) === cat.name);
+          return inCat.length > 0 && (
+            <section>
+              <h2>{cat.name}</h2>
+              <p>{cat.blurb}</p>
+              <div class="insights">
+                {inCat.map((post) => (
+                  <article class="insight">
+                    {post.data.tag && <div class="tagline2">{post.data.tag}</div>}
+                    <h3><a href={`/insights/${post.id}/`}>{post.data.title}</a></h3>
+                    <p>{post.data.description}</p>
+                    <div class="foot">{post.data.date.toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+        <div class="note-box"><strong>The Brief by email:</strong> signup opens once our email provider is set up. Until then, read new issues here or ask to be notified at <a href="mailto:contact@akrosecure.com?subject=Notify%20me%20about%20the%20Brief">contact@akrosecure.com</a>. No fake subscribe form, no marketing list you did not join.</div>
       </div>
     </section>
   </main>
