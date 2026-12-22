@@ -1,0 +1,68 @@
+{
+  "id": "ai-scams-module-1",
+  "title": "Module 1 practice questions",
+  "intro": "Three scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "ai-scams-and-digital-fraud",
+  "lesson": "ai-lesson-2",
+  "videoId": "sMxawdPqU9o",
+  "nextLessonLabel": "Lesson 2.1: When a familiar voice may not be real",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "A polished email asks you to change payment details urgently. What is best?",
+      "options": [
+        "Reply to the same email to verify",
+        "Hold and confirm using previously established contact information",
+        "Pay because the logo matches",
+        "Decide by spelling alone"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: The action and independent verification matter more than polish.",
+      "topic": "Module 1 — How fraud exploits human trust",
+      "review": {
+        "label": "Lesson 1.2: How scams exploit human trust",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-2/",
+        "videoId": "sMxawdPqU9o",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q2",
+      "question": "Which statement about AI and fraud is correct?",
+      "options": [
+        "All online scams use AI",
+        "AI proves a request is fraudulent",
+        "AI can make deception more convincing, but fraud can exist without AI",
+        "Only people unfamiliar with computers are targeted"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: AI is one tool; social engineering and fraud predate it.",
+      "topic": "Module 1 — How fraud exploits human trust",
+      "review": {
+        "label": "Lesson 1.2: How scams exploit human trust",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-2/",
+        "videoId": "sMxawdPqU9o",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q3",
+      "question": "What should you conclude from an unexpected urgent request?",
+      "options": [
+        "Urgency is reason to pause and verify, not proof of fraud",
+        "Urgency proves all requests are false",
+        "Urgency authorizes payment",
+        "Urgency replaces approval"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Real events can be urgent too, so verify.",
+      "topic": "Module 1 — How fraud exploits human trust",
+      "review": {
+        "label": "Lesson 1.2: How scams exploit human trust",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-2/",
+        "videoId": "sMxawdPqU9o",
+        "videoSeconds": 0
+      }
+    }
+  ]
+}

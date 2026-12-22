@@ -1,0 +1,68 @@
+{
+  "id": "ai-scams-module-4",
+  "title": "Module 4 practice questions",
+  "intro": "Three scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "ai-scams-and-digital-fraud",
+  "lesson": "ai-lesson-10",
+  "videoId": "9LVvk5dcDxU",
+  "nextLessonLabel": "Lesson 5.1: Secure the accounts you rely on",
+  "questions": [
+    {
+      "id": "q10",
+      "question": "An unsolicited investment offer promises guaranteed high returns. What is best?",
+      "options": [
+        "Trust the video endorsement",
+        "Pay only if a balance appears on a site",
+        "Verify the firm and individual independently, including registration where applicable",
+        "Pay a small recovery fee first"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Check legitimacy independently; registration doesn't guarantee returns.",
+      "topic": "Module 4 — Investment, employment and financial scams",
+      "review": {
+        "label": "Lesson 4.2: Job, marketplace and payment scams",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-10/",
+        "videoId": "9LVvk5dcDxU",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q11",
+      "question": "A recruiter requests an upfront payment to unlock earnings. Best next step?",
+      "options": [
+        "Pay to show interest",
+        "Stop and verify the employer through its official route",
+        "Use a bank account to forward payments",
+        "Send identity documents before confirming role"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: An unusual payment request requires independent verification.",
+      "topic": "Module 4 — Investment, employment and financial scams",
+      "review": {
+        "label": "Lesson 4.2: Job, marketplace and payment scams",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-10/",
+        "videoId": "9LVvk5dcDxU",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q12",
+      "question": "A recovery company unexpectedly promises to recover lost funds for an upfront fee. Best response?",
+      "options": [
+        "Accept if it knows the transaction",
+        "Pay half and wait",
+        "Send card details to verify claim",
+        "Do not pay; contact financial institution and authorities through trusted routes"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Recovery scams can target those who already lost money.",
+      "topic": "Module 4 — Investment, employment and financial scams",
+      "review": {
+        "label": "Lesson 4.2: Job, marketplace and payment scams",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-10/",
+        "videoId": "9LVvk5dcDxU",
+        "videoSeconds": 0
+      }
+    }
+  ]
+}

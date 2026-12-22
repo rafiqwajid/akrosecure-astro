@@ -1,0 +1,68 @@
+{
+  "id": "ai-scams-module-2",
+  "title": "Module 2 practice questions",
+  "intro": "Three scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "ai-scams-and-digital-fraud",
+  "lesson": "ai-lesson-5",
+  "videoId": "XZV7aIGOstU",
+  "nextLessonLabel": "Lesson 3.1: Phishing through email, text and QR codes",
+  "questions": [
+    {
+      "id": "q4",
+      "question": "A voice resembles a relative and requests money. Best first response?",
+      "options": [
+        "Ask for a recording",
+        "Trust the voice if it sounds natural",
+        "Send a small amount to test",
+        "End the call and contact a known number"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: A voice can be impersonated; use a separate channel.",
+      "topic": "Module 2 — AI voice cloning and deepfake impersonation",
+      "review": {
+        "label": "Lesson 2.3: Fake bank and support calls",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-5/",
+        "videoId": "XZV7aIGOstU",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q5",
+      "question": "A manager appears in video and requests a payment approval exception. What should you do?",
+      "options": [
+        "Rely on existing authorization and independently confirm",
+        "Approve because video proves identity",
+        "Ask only whether the video is AI",
+        "Share your password to verify"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Video appearance does not establish authorization.",
+      "topic": "Module 2 — AI voice cloning and deepfake impersonation",
+      "review": {
+        "label": "Lesson 2.3: Fake bank and support calls",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-5/",
+        "videoId": "XZV7aIGOstU",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q6",
+      "question": "An unexpected bank caller asks for a one-time code. What do you do?",
+      "options": [
+        "Read the code if caller ID matches",
+        "Refuse and use the bank's official contact route",
+        "Reply using the number they send",
+        "Approve sign-in and ask later"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Codes must not be shared with unsolicited contacts.",
+      "topic": "Module 2 — AI voice cloning and deepfake impersonation",
+      "review": {
+        "label": "Lesson 2.3: Fake bank and support calls",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-5/",
+        "videoId": "XZV7aIGOstU",
+        "videoSeconds": 0
+      }
+    }
+  ]
+}

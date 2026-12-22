@@ -1,0 +1,68 @@
+{
+  "id": "ai-scams-module-5",
+  "title": "Module 5 practice questions",
+  "intro": "Three scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "ai-scams-and-digital-fraud",
+  "lesson": "ai-lesson-13",
+  "videoId": "_HbadKcwNJs",
+  "nextLessonLabel": "Lesson 6.1: What to do when something goes wrong",
+  "questions": [
+    {
+      "id": "q13",
+      "question": "Why are unique passwords useful?",
+      "options": [
+        "A stolen password is less likely to compromise multiple accounts",
+        "They make a website honest",
+        "They stop all social engineering",
+        "They remove the need for recovery"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Password reuse increases cross-account exposure.",
+      "topic": "Module 5 — Protecting yourself and your family",
+      "review": {
+        "label": "Lesson 5.3: Safe habits for everyday digital life",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-13/",
+        "videoId": "_HbadKcwNJs",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q14",
+      "question": "Which family rule is most robust?",
+      "options": [
+        "Believe a voice if it sounds close",
+        "Use a private phrase as the only proof",
+        "Independently call the known contact and use backup if unavailable",
+        "Forward messages publicly to ask opinions"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: A separate channel and fallback improve verification.",
+      "topic": "Module 5 — Protecting yourself and your family",
+      "review": {
+        "label": "Lesson 5.3: Safe habits for everyday digital life",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-13/",
+        "videoId": "_HbadKcwNJs",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q15",
+      "question": "Which practice helps after a lost device?",
+      "options": [
+        "Store all passwords in a public note",
+        "Keep updates off",
+        "Share recovery codes with anyone offering help",
+        "Maintain secure recovery details and usable backups"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Recovery readiness helps restore access and information.",
+      "topic": "Module 5 — Protecting yourself and your family",
+      "review": {
+        "label": "Lesson 5.3: Safe habits for everyday digital life",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-13/",
+        "videoId": "_HbadKcwNJs",
+        "videoSeconds": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,391 @@
+{
+  "id": "ai-scams-final",
+  "title": "Final assessment",
+  "intro": "Twenty scenario questions covering the whole course. Select an answer, then press Check to see the verdict and explanation. Retries are unlimited, and your score does not affect your certificate of completion.",
+  "course": "ai-scams-and-digital-fraud",
+  "lesson": "ai-lesson-14",
+  "videoId": "UjuwvFSGfQ0",
+  "nextLessonLabel": "Course complete",
+  "questions": [
+    {
+      "id": "q1",
+      "question": "The 2025 Canadian fraud-loss figure in the course refers to what?",
+      "options": [
+        "Only AI-generated fraud",
+        "All reported Canadian fraud losses in the cited CAFC data",
+        "Losses from one specific cyberattack",
+        "Total guaranteed recovery"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: The statistic is for reported fraud generally, not AI-specific.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q2",
+      "question": "A colleague's familiar email asks for a new payment destination. What should you do?",
+      "options": [
+        "Confirm using established contact and approvals before changing anything",
+        "Trust the same email thread",
+        "Rely on the company logo",
+        "Pay if the message is grammatically correct"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Separate verification and authorization are important.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q3",
+      "question": "Why are synthetic voice artifacts insufficient for detection?",
+      "options": [
+        "No genuine call ever has audio distortion",
+        "They always prove that a call is fraudulent",
+        "All generated voices sound identical",
+        "Real calls may distort and convincing synthetic audio may lack obvious clues"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Audio appearance is not conclusive.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q4",
+      "question": "An apparent relative asks you to keep a financial request secret. What is the safest response?",
+      "options": [
+        "Agree to avoid embarrassing them",
+        "Ask for a more convincing voice recording",
+        "Pause and use an independent known route to verify",
+        "Send a small amount and wait"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Secrecy and urgency are reasons for caution.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q5",
+      "question": "A widely shared video seems to show a public figure making an extraordinary claim. Best response?",
+      "options": [
+        "Check independently located original sources or reliable reporting before sharing",
+        "Post it first and check later",
+        "Trust because it looks natural",
+        "Trust a single detector result"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Context and provenance matter even for genuine footage.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q6",
+      "question": "An unexpected bank caller directs you to transfer savings to a safe account. Best response?",
+      "options": [
+        "Obey if caller ID matches",
+        "Transfer only part of the money",
+        "Share your login to let them secure it",
+        "End the call and contact your bank independently"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Do not transfer under an unverified caller's instruction.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q7",
+      "question": "Which is an example of independent verification of a delivery fee?",
+      "options": [
+        "Reply to the sender",
+        "Open a known delivery app or website and check the order",
+        "Scan the message's QR code",
+        "Call a phone number in the message"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Use a route not supplied by the suspicious request.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q8",
+      "question": "What does a correctly established HTTPS connection indicate?",
+      "options": [
+        "The operator must be honest",
+        "The content is guaranteed safe",
+        "Protected communication with an authenticated endpoint, not honest intent",
+        "Every payment can be recovered"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Connection security is different from trust in the operator.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q9",
+      "question": "You enter a password into a suspected fake site. What next?",
+      "options": [
+        "Use a known-safe device and official site to secure the account, review access and change reused credentials",
+        "Wait until the next monthly review",
+        "Send the suspected site a new password",
+        "Only close the browser"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: The secret may have been exposed already.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q10",
+      "question": "Which action best responds to an unexpected multi-factor authentication prompt?",
+      "options": [
+        "Approve then investigate",
+        "Provide a code to a caller who claims to be support",
+        "Ignore all security settings",
+        "Deny the request and verify activity independently"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Approval can authorize an unauthorized action.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q11",
+      "question": "What is a limit of passkeys?",
+      "options": [
+        "They require you to share one-time codes with a caller",
+        "They always prevent payment fraud",
+        "They resist ordinary lookalike login phishing but cannot eliminate other fraud",
+        "They replace all recovery methods"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Authentication cannot authorize every human transaction.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q12",
+      "question": "A job offer requests unusual upfront payments before employment is verified. What should you do?",
+      "options": [
+        "Ask the recruiter for a payment screenshot",
+        "Stop and verify the employer independently",
+        "Send only a small sum",
+        "Accept if the company name is real"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: A real company can be impersonated.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q13",
+      "question": "A firm's name matches a Canadian registration record. What is the appropriate interpretation?",
+      "options": [
+        "All offers from its name are guaranteed",
+        "It is safe to send any payment",
+        "The agent's identity is automatically proven",
+        "Registration is one check; also verify contact, status, and suitability independently"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Registration is not a guarantee of safety or returns.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q14",
+      "question": "A buyer sends you a screenshot of a completed transfer. What matters most?",
+      "options": [
+        "Confirm payment using your actual trusted service",
+        "Trust the screenshot because it looks official",
+        "Send a fee to receive payment",
+        "Assume all screenshots are fake"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Check actual transaction status, not an image.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q15",
+      "question": "Which improves both prevention and recovery?",
+      "options": [
+        "Use one password for everything",
+        "Never update devices",
+        "Protect key accounts with unique credentials, MFA and current recovery details",
+        "Keep all recovery codes in public messages"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Multiple controls and recovery planning reduce common harms.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q16",
+      "question": "An older relative receives suspicious calls. How can you help?",
+      "options": [
+        "Take their accounts away permanently",
+        "Agree on a known callback route and supportive reporting plan",
+        "Blame them so they learn",
+        "Ask them to confront suspected scammers"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Support and accessible safeguards are better than blame.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q17",
+      "question": "A family verification phrase has been agreed. Why not rely on it alone?",
+      "options": [
+        "It can become known to others; still verify through independent channels",
+        "It is guaranteed secret",
+        "It proves a caller is authorized to request anything",
+        "It is a substitute for emergency services"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: A phrase is only a supplementary check.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q18",
+      "question": "You paid money after a deceptive call. What is the first financial action?",
+      "options": [
+        "Post the account details publicly",
+        "Continue sending money to the same person",
+        "Wait until you are certain it used AI",
+        "Promptly contact your bank or payment provider through a trusted route"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: Early containment is important and recovery is not guaranteed.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q19",
+      "question": "What should you save when reporting suspected fraud?",
+      "options": [
+        "Your recovery codes in a public forum",
+        "Relevant messages, dates and receipts safely without further engagement",
+        "A newly created imitation of the fraud",
+        "Nothing unless a loss was confirmed"
+      ],
+      "correctIndex": 1,
+      "explanation": "** Explanation: Preserve useful evidence without exposing more data.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q20",
+      "question": "What should you do about attempted fraud in Canada if no money was lost?",
+      "options": [
+        "Only report if it involved AI",
+        "Ignore because no loss occurred",
+        "Report through the official fraud/cybercrime reporting system as appropriate",
+        "Contact the caller for an explanation"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: Attempt reports help identify patterns and protect others.",
+      "topic": "AI Scams and Digital Fraud — final assessment",
+      "review": {
+        "label": "Lesson 6.1: What to do when something goes wrong",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-14/",
+        "videoId": "UjuwvFSGfQ0",
+        "videoSeconds": 0
+      }
+    }
+  ]
+}

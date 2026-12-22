@@ -1,0 +1,68 @@
+{
+  "id": "ai-scams-module-3",
+  "title": "Module 3 practice questions",
+  "intro": "Three scenario questions covering this module. Select an answer, then press Check to see the verdict and explanation. There is no pass threshold, retries are unlimited, and practice scores do not affect your certificate of completion.",
+  "course": "ai-scams-and-digital-fraud",
+  "lesson": "ai-lesson-8",
+  "videoId": "1Xg7a9Ymrfc",
+  "nextLessonLabel": "Lesson 4.1: Investment and online relationship scams",
+  "questions": [
+    {
+      "id": "q7",
+      "question": "Two lookalike sites both use HTTPS. What does this establish?",
+      "options": [
+        "Both are reputable",
+        "Both have safe downloads",
+        "The connections can be protected; site honesty is not guaranteed",
+        "The two sites have the same operator"
+      ],
+      "correctIndex": 2,
+      "explanation": "** Explanation: HTTPS is transport protection, not a character reference.",
+      "topic": "Module 3 — Phishing, fake websites and identity theft",
+      "review": {
+        "label": "Lesson 3.3: Password theft, account takeover and identity fraud",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-8/",
+        "videoId": "1Xg7a9Ymrfc",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q8",
+      "question": "A delivery message contains a QR code for a surprise fee. Best next step?",
+      "options": [
+        "Scan and enter your card first",
+        "Trust the code because it is printed",
+        "Ask the sender to confirm",
+        "Open the known delivery service independently"
+      ],
+      "correctIndex": 3,
+      "explanation": "** Explanation: A QR code may lead to an unverified destination.",
+      "topic": "Module 3 — Phishing, fake websites and identity theft",
+      "review": {
+        "label": "Lesson 3.3: Password theft, account takeover and identity fraud",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-8/",
+        "videoId": "1Xg7a9Ymrfc",
+        "videoSeconds": 0
+      }
+    },
+    {
+      "id": "q9",
+      "question": "You receive an approval notification without signing in. What should you do?",
+      "options": [
+        "Deny and open the official account settings independently",
+        "Approve it and change your password later",
+        "Send a screenshot containing the code",
+        "Ignore all future prompts forever"
+      ],
+      "correctIndex": 0,
+      "explanation": "** Explanation: Never approve an unexpected authentication request.",
+      "topic": "Module 3 — Phishing, fake websites and identity theft",
+      "review": {
+        "label": "Lesson 3.3: Password theft, account takeover and identity fraud",
+        "href": "/training/ai-scams-and-digital-fraud/ai-lesson-8/",
+        "videoId": "1Xg7a9Ymrfc",
+        "videoSeconds": 0
+      }
+    }
+  ]
+}
