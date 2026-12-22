@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Editorial Standards: AkroSecure" description="How AkroSecure sources, reviews, corrects, and discloses synthetic narration and fictional scenarios in courses and insights.">
+  <main class="trust-page">
+    <section class="trust-hero"><div class="wrap">
+      <p class="trust-eyebrow">Editorial standards</p>
+      <h1>How we earn trust, in writing.</h1>
+      <p class="trust-lead">AkroSecure is faceless by design. These standards are how readers can still check our work. Last reviewed 22 December 2026.</p>
+    </div></section>
+    <section class="trust-section"><div class="wrap trust-list">
+      <article><h2>Sources</h2><p>Claims about standards, regulations, vulnerabilities, and dates are checked against primary sources where available: the regulation or standard itself, vendor advisories, and official guidance. Dated facts carry their date and are re-verified before republication. Where a claim rests on secondary reporting, we say so.</p></article>
+      <article><h2>Accuracy and limits</h2><p>We simplify without becoming incorrect. For each mechanism we cover what it is, why it exists, how it works, which threats it mitigates, what it does not protect against, and where it is used in the real world. A risk is not a vulnerability, and we keep that distinction visible.</p></article>
+      <article><h2>Corrections</h2><p>When we get something wrong, we fix the page and note the change. Send corrections to <a href="mailto:contact@akrosecure.com">contact@akrosecure.com</a> with the page address and the claim in question. Material corrections to dated guidance update the review date on the page.</p></article>
+      <article><h2>Synthetic narration and AI assistance</h2><p>Course and video narration is generated voice, disclosed as synthetic where the platform provides a disclosure setting. Graphics and scripts are produced with AI assistance under human editorial direction. We do not present a synthetic voice or persona as a named human expert, and no course claims a real instructor identity.</p></article>
+      <article><h2>Fictional scenarios</h2><p>Case companies such as Alderpeak Industrial Systems, and the people and incidents in exercises, are fictional teaching scenarios. Any resemblance to a real organization is unintended. Scenario outcomes illustrate judgement; they are not reports of real client work.</p></article>
+      <article><h2>Not legal or financial advice</h2><p>Regulation explainers, trackers, and fraud guidance are educational. They are not legal advice, financial advice, or a conformity assessment. Product teams should confirm obligations against the current legal text and qualified counsel. Anyone facing active fraud should contact their financial institution and local police or national reporting service promptly.</p></article>
+      <article><h2>Review dates</h2><p>Insights, trackers, and course pages show when they were published or last reviewed. Regulation dates are scope bounded: a date that applies to one product class or duty is not presented as applying to all.</p></article>
+      <article><h2>What we never do</h2><ul><li>Invent clients, projects, testimonials, or statistics.</li><li>Claim hands-on labs, accreditation, or availability we do not provide.</li><li>Publish personal names, faces, or employer details for our instructors.</li><li>Sell or share learner data for marketing.</li></ul></article>
+    </div></section>
+  </main>
+  <style>
+    .trust-page{background:#f7f9fb;color:#16283a}.trust-hero{padding:56px 0 20px}.trust-eyebrow{color:#0d7a6f;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+    .trust-page h1{color:#0c2a44;font-size:clamp(36px,5vw,52px);line-height:1.08}.trust-lead{font-size:20px;line-height:1.55;color:#43576b;max-width:780px}
+    .trust-section{padding:20px 0 56px}.trust-list{display:grid;gap:18px}.trust-list article{background:#fff;border:1px solid #e1e9ef;border-left:5px solid #0d7a6f;border-radius:16px;padding:24px 28px}
+    .trust-page h2{color:#0c2a44;margin-top:0}.trust-page p,.trust-page li{color:#43576b;line-height:1.65}.trust-page a{color:#0d7a6f;font-weight:700}
+    @media(prefers-color-scheme:dark){.trust-page{background:#0a141f;color:#e8eff5}.trust-page h1,.trust-page h2{color:#e8eff5}.trust-lead,.trust-page p,.trust-page li{color:#b3c4d4}.trust-list article{background:#122232;border-color:#24384d;border-left-color:#0d7a6f}}
+  </style>
+</BaseLayout>

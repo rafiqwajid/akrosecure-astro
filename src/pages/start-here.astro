@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Start Here: AkroSecure" description="Pick your path: families and everyday safety, product teams facing the Cyber Resilience Act, or engineers building security judgement. Free courses, no account needed to start.">
+  <main class="trust-page">
+    <section class="trust-hero"><div class="wrap">
+      <p class="trust-eyebrow">Start here</p>
+      <h1>Pick the path that sounds like you.</h1>
+      <p class="trust-lead">Every course is free and self paced. No account is needed to read or watch. An optional free account tracks progress and issues a completion certificate.</p>
+    </div></section>
+    <section class="trust-section"><div class="wrap trust-grid">
+      <article><span class="trust-tag">Families and everyday life</span><h2>Protect yourself and your family</h2>
+        <p>Voice cloning, deepfakes, phishing, fake websites, investment and job scams, and what to do when something goes wrong.</p>
+        <ol><li><a href="/training/ai-scams-and-digital-fraud/">AI Scams and Digital Fraud</a> (14 lessons)</li>
+        <li>Download the family digital safety checklist in the final lesson.</li>
+        <li>Agree on a family callback routine before you need it.</li></ol>
+        <a class="trust-btn" href="/training/ai-scams-and-digital-fraud/">Start free</a></article>
+      <article><span class="trust-tag trust-tag-gold">Product teams</span><h2>Ship connected products with evidence</h2>
+        <p>The EU Cyber Resilience Act as engineering work: scope, Annex I, SBOM and VEX, Article 14 reporting, and conformity evidence.</p>
+        <ol><li><a href="/training/cyber-resilience-act-for-product-teams/">Cyber Resilience Act for Product Teams</a> (30 lessons)</li>
+        <li><a href="/trackers/cyber-resilience-act/">CRA tracker</a> for current dates and status.</li>
+        <li><a href="/insights/product-security-brief-issue-1/">Product Security Brief</a> for ongoing engineering depth.</li></ol>
+        <a class="trust-btn" href="/training/cyber-resilience-act-for-product-teams/">Start free</a></article>
+      <article><span class="trust-tag">Engineers and IT staff</span><h2>Build security judgement</h2>
+        <p>Threats, vulnerabilities, risk, and controls in real organizations, then the certificates and connections underneath them.</p>
+        <ol><li><a href="/training/applied-cybersecurity-fundamentals/">Applied Cybersecurity Fundamentals</a> (32 lessons)</li>
+        <li><a href="/training/tls-certificates-basics/">TLS and Certificates Basics</a> (14 lessons)</li>
+        <li><a href="/insights/vulnerability-of-the-week-management-interface/">Vulnerability of the Week</a> for current engineering lessons.</li></ol>
+        <a class="trust-btn" href="/training/applied-cybersecurity-fundamentals/">Start free</a></article>
+      <article><span class="trust-tag">Not sure yet</span><h2>Read how we work first</h2>
+        <p>See who we are, how we source and correct our work, and why we publish faceless.</p>
+        <ol><li><a href="/about/">About AkroSecure</a></li>
+        <li><a href="/editorial-standards/">Editorial standards</a></li>
+        <li><a href="/insights/">Latest insights</a></li></ol>
+        <a class="trust-btn" href="/about/">About us</a></article>
+    </div></section>
+  </main>
+  <style>
+    .trust-page{background:#f7f9fb;color:#16283a}.trust-hero{padding:56px 0 24px}.trust-eyebrow{color:#0d7a6f;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+    .trust-page h1{color:#0c2a44;font-size:clamp(36px,5vw,52px);line-height:1.08}.trust-lead{font-size:20px;line-height:1.55;color:#43576b;max-width:780px}
+    .trust-section{padding:16px 0 56px}.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.trust-grid article{background:#fff;border:1px solid #e1e9ef;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+    .trust-tag{align-self:flex-start;background:#eef5f3;color:#0d7a6f;border-radius:999px;padding:6px 11px;font-size:13px;font-weight:800}.trust-tag-gold{background:#fbf6ea;color:#8a5d14}
+    .trust-page h2{color:#0c2a44;margin:0}.trust-page p,.trust-page li{color:#43576b;line-height:1.6}.trust-page a{color:#0d7a6f;font-weight:700}
+    .trust-btn{margin-top:auto;align-self:flex-start;background:#0d7a6f;color:#fff!important;padding:12px 20px;border-radius:12px;text-decoration:none}
+    @media(max-width:760px){.trust-grid{grid-template-columns:1fr}}
+    @media(prefers-color-scheme:dark){.trust-page{background:#0a141f;color:#e8eff5}.trust-page h1,.trust-page h2{color:#e8eff5}.trust-lead,.trust-page p,.trust-page li{color:#b3c4d4}.trust-grid article{background:#122232;border-color:#24384d}}
+  </style>
+</BaseLayout>
