@@ -32,6 +32,12 @@ import quizCraModule5 from '../../../data/quizzes/cra-module-5.json';
 import quizCraModule6 from '../../../data/quizzes/cra-module-6.json';
 import quizCraModule7 from '../../../data/quizzes/cra-module-7.json';
 import quizCraModule8 from '../../../data/quizzes/cra-module-8.json';
+import quizAiScamsModule1 from '../../../data/quizzes/ai-scams-module-1.json';
+import quizAiScamsModule2 from '../../../data/quizzes/ai-scams-module-2.json';
+import quizAiScamsModule3 from '../../../data/quizzes/ai-scams-module-3.json';
+import quizAiScamsModule4 from '../../../data/quizzes/ai-scams-module-4.json';
+import quizAiScamsModule5 from '../../../data/quizzes/ai-scams-module-5.json';
+import quizAiScamsFinal from '../../../data/quizzes/ai-scams-final.json';
 
 // Interactive quizzes by lesson id (pilot lesson-1-1 2026-12-09; full rollout 2026-12-10).
 // Lessons without an entry keep their in-text check questions.
@@ -71,6 +77,15 @@ const quizzes = {
   'cyber-resilience-act-for-product-teams/cra-lesson-24': quizCraModule6,
   'cyber-resilience-act-for-product-teams/cra-lesson-28': quizCraModule7,
   'cyber-resilience-act-for-product-teams/cra-lesson-30': quizCraModule8,
+  // AI Scams module practice questions sit on each module's final lesson
+  // page (ai-lesson-2, 5, 8, 10, 13); the 20-question final assessment
+  // sits on ai-lesson-14 (Lesson 6.1).
+  'ai-scams-and-digital-fraud/ai-lesson-2': quizAiScamsModule1,
+  'ai-scams-and-digital-fraud/ai-lesson-5': quizAiScamsModule2,
+  'ai-scams-and-digital-fraud/ai-lesson-8': quizAiScamsModule3,
+  'ai-scams-and-digital-fraud/ai-lesson-10': quizAiScamsModule4,
+  'ai-scams-and-digital-fraud/ai-lesson-13': quizAiScamsModule5,
+  'ai-scams-and-digital-fraud/ai-lesson-14': quizAiScamsFinal,
 };
 
 export async function getStaticPaths() {
