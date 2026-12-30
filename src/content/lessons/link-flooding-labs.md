@@ -6,6 +6,7 @@ lesson: "4.1"
 order: 4
 title: "Guided labs. Five defensive simulations"
 description: "Five guided defensive simulations with video introductions covering critical link capacity, detection triage, defence design, decoy path concentration and the software-defined networking control channel, followed by the final assessment quiz."
+duration: "5 labs + final assessment"
 videoId: "BUpku8pTTYw"
 ---
 
