@@ -6,6 +6,7 @@ lesson: "3.1"
 order: 3
 title: "Deep dives. Alderpeak under pressure"
 description: "Nine deep dive videos in the fictional city of Alderpeak, covering the hospital portal, bottlenecks, many flows, critical links, decoys, triage signals, defence budgets, the control channel and a capstone."
+duration: "9 videos + quiz"
 videoId: "W7OkI8B6DnI"
 ---
 
