@@ -1,0 +1,16 @@
+{
+  "id": "link-flooding-core",
+  "title": "Core lessons practice questions",
+  "intro": "Five scenario questions covering the core lessons. Select an answer, then press Check to see the verdict and explanation. Retries are unlimited.",
+  "course": "link-flooding-attacks-modern-networks",
+  "lesson": "link-flooding-core",
+  "videoId": "tNkToDuVfyw",
+  "nextLessonLabel": "Deep dives. Alderpeak under pressure",
+  "questions": [
+    {"id":"q1","question":"Users cannot reach a service, yet the server reports healthy. What should you examine first?","options":["Only the server password policy","The shared links in the path and their load","The office printer queue","The colour scheme of the portal"],"correctIndex":1,"explanation":"** Explanation: Link flooding disrupts the path, so shared links and flow concentration are prime suspects.","topic":"Core. The healthy server","review":{"label":"Core lessons","href":"/training/link-flooding-attacks-modern-networks/link-flooding-core/","videoId":"TtBQVToB4Hw","videoSeconds":0}},
+    {"id":"q2","question":"Which security property is most directly harmed by denial of service?","options":["Confidentiality","Integrity","Availability","Non-repudiation"],"correctIndex":2,"explanation":"** Explanation: Denial of service prevents legitimate use, which is an availability failure.","topic":"Core. Foundations","review":{"label":"Core lessons","href":"/training/link-flooding-attacks-modern-networks/link-flooding-core/","videoId":"EAvwWgEy9qw","videoSeconds":0}},
+    {"id":"q3","question":"How can many modest flows create a serious outage?","options":["They concentrate on a critical shared link","They change the server name","They delete backups","They encrypt the portal"],"correctIndex":0,"explanation":"** Explanation: Concentration on a bottleneck link can crowd out legitimate traffic even when each flow looks ordinary.","topic":"Core. Crossfire and Coremelt concepts","review":{"label":"Core lessons","href":"/training/link-flooding-attacks-modern-networks/link-flooding-core/","videoId":"LmIrq_Lc0iw","videoSeconds":0}},
+    {"id":"q4","question":"Which evidence best supports a link flooding diagnosis?","options":["A single user complaint with no timing","Rising delay and loss on a shared link while the server stays healthy","A new logo on the login page","A quiet help desk"],"correctIndex":1,"explanation":"** Explanation: Path signals plus a healthy destination point toward the link rather than the server.","topic":"Core. Detection","review":{"label":"Core lessons","href":"/training/link-flooding-attacks-modern-networks/link-flooding-core/","videoId":"GUtAUlg_h48","videoSeconds":0}},
+    {"id":"q5","question":"Why does software-defined networking need control channel protection?","options":["The controller decides how traffic moves, so disrupting it can disrupt defence","It removes the need for links","It makes every flow legitimate","It replaces detection"],"correctIndex":0,"explanation":"** Explanation: If control decisions cannot reach devices, rerouting and mitigation can fail when they are needed most.","topic":"Core. Software-defined networking","review":{"label":"Core lessons","href":"/training/link-flooding-attacks-modern-networks/link-flooding-core/","videoId":"fx_hqFNwFLA","videoSeconds":0}}
+  ]
+}
