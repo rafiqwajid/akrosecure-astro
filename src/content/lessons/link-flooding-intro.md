@@ -6,6 +6,7 @@ lesson: "1.1"
 order: 1
 title: "Introduction. The healthy server nobody can reach"
 description: "Meet the puzzle at the heart of link flooding and see how the core lessons, Alderpeak deep dives and guided labs fit together."
+duration: "Video + exercise"
 videoId: "sI_wfDL1RQk"
 ---
 
