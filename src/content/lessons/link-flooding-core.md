@@ -6,6 +6,7 @@ lesson: "2.1"
 order: 2
 title: "Core lessons. Foundations, detection and defence"
 description: "Nine core videos covering availability, denial of service, distributed denial of service, Crossfire and Coremelt concepts, detection, defence, software-defined networking and a final scenario."
+duration: "9 videos + quiz"
 videoId: "tNkToDuVfyw"
 ---
 
