@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5 · SDN Control Channel — AkroSecure Link Flooding Labs (Draft)</title>
+<style>
+:root{--navy:#0c2a44;--teal:#0d7a6f;--gold:#b7791f;--ivory:#fbf8f1;--paper:#fffdf8;--ink:#21303d;--muted:#5b6b77;--line:#ddd3c2;--soft:#eef4f2;--warn:#fff3df;--bad:#fdeceb;--good:#e8f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 20px 56px}header{border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:24px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--teal)}h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--navy);font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:.35rem 0 .5rem}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:1.35rem;margin:0 0 .6rem}h3{color:var(--navy);font-size:1.02rem;margin:.2rem 0 .45rem}
+.lede{font-size:1.06rem;color:#354856;max-width:46rem}.badge{display:inline-block;border:1px solid var(--gold);color:#7a520d;background:#fff8e8;border-radius:999px;padding:.18rem .65rem;font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(12,42,68,.05)}
+.card.accent{border-top:3px solid var(--teal)}ol.steps li{margin:.45rem 0}details{background:var(--soft);border:1px solid #cfe0db;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(13,122,111,.45);outline-offset:2px}
+label{font-weight:650;color:var(--navy);display:block;margin:.7rem 0 .25rem}.hint{font-size:.88rem;color:var(--muted);margin:.15rem 0 .5rem}
+input[type=range]{width:100%;accent-color:var(--teal)}select,input[type=number],textarea{width:100%;padding:.62rem .7rem;border:1px solid #b9c4cb;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}button{font:inherit;font-weight:700;border-radius:999px;padding:.62rem 1.15rem;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;margin:.45rem .35rem .45rem 0}
+button.secondary{background:#fff;color:var(--navy)}button.teal{background:var(--teal);border-color:var(--teal)}button:hover{filter:brightness(1.08)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:400;color:var(--ink);margin:.45rem 0}.radio input{margin-top:.35rem;accent-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.metric{background:var(--soft);border-radius:12px;padding:14px}.metric b{display:block;font-size:1.45rem;color:var(--navy);line-height:1.2}.metric span{font-size:.84rem;color:var(--muted)}
+.bar{height:14px;background:#e7e0d2;border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s}
+.feedback{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft);border-left:4px solid var(--teal)}.feedback:empty{display:none}
+.feedback.good{background:var(--good);border-color:var(--teal)}.feedback.warn{background:var(--warn);border-color:var(--gold)}.feedback.bad{background:var(--bad);border-color:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.node{border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:.55rem .8rem;font-weight:700;color:var(--navy);text-align:center;font-size:.92rem}
+.node small{display:block;font-weight:400;color:var(--muted)}.arrow{color:var(--teal);font-weight:800}.linkbox{border-color:var(--gold);background:#fff8e8}
+.checkline{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0}.checkline input{margin-top:.35rem;accent-color:var(--teal);width:1.05rem;height:1.05rem}
+a{color:var(--teal);font-weight:650}footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.lablist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.lablist .card{margin:0}.score{font-size:1.15rem;font-weight:800;color:var(--navy)}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 44px}.card{padding:16px}table{font-size:.88rem}th,td{padding:.45rem .35rem}button{width:100%;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">AkroSecure · Link Flooding Attacks in Modern Networks · Lab 5</div>
+<h1>Lab 5 · SDN Control Channel</h1>
+<p class="lede">Alderpeak is our fictional city services company for this course. Every organisation, incident and number in this lab is fictional and created for defensive learning.</p>
+<span class="badge">Defensive simulation only — no real network is contacted</span>
+</header>
+
+<section class="card accent"><h2>Objective</h2>
+<p>Choose safe local fallback behaviour for connected devices when their controller is delayed or unreachable, and put recovery in a safe order.</p>
+<p><strong>Plain terms.</strong> <strong>SDN</strong> (software-defined networking) means a central <strong>controller</strong> tells network devices how to forward traffic. The <strong>control plane</strong> is the decision-making part; the <strong>data plane</strong> is the part that actually moves traffic. A <strong>fallback</strong> is a pre-planned local behaviour used when central control is unavailable. <strong>Store-and-forward</strong> means saving data locally and sending it later.</p></section>
+<section class="card"><h2>Scenario</h2>
+<p>Alderpeak’s fictional smart-city network has one SDN controller. A medical IoT gateway in a clinic, a traffic sensor at a junction and a factory cell all depend on it to different degrees. A link problem can make the controller reachable, delayed or unreachable. Explore each state first.</p>
+<label for="stateSel">Controller state</label>
+<select id="stateSel">
+<option value="reachable">Reachable — normal</option>
+<option value="delayed">Delayed — answers arrive slowly</option>
+<option value="unreachable">Unreachable — no answers</option>
+</select>
+<div class="feedback" id="stateInfo" aria-live="polite"></div></section>
+<section class="card"><h2>Guided steps</h2><ol class="steps">
+<li>Read all three controller states. Note what still works and what stops in each.</li>
+<li>For each device, choose a fallback for the unreachable state. Safety first, then essential function, then optimisation.</li>
+<li>Choose a recovery order for when the controller returns.</li>
+<li>Check your decisions and read the limits — fallback preserves safety and basics, not full service.</li></ol>
+<details><summary>Hint: control plane vs data plane</summary><p>When the controller is unreachable, devices often keep forwarding with their last rules (data plane) but cannot receive new decisions (control plane). The danger is stale rules and no coordination — not instant total stoppage.</p></details>
+<details><summary>Hint: safety ordering</summary><p>Ask of each device: what must never depend on a distant controller? Local alarms, safe traffic timing and machine safety interlocks belong locally.</p></details></section>
+<section class="card"><h2>Fallback decisions</h2>
+<fieldset><legend>Medical IoT gateway</legend><p>Fictional clinic gateway collecting device readings and raising local alarms. Patient-safety functions must not wait for a distant controller.</p><label for="medicalSel">Fallback if the controller is unreachable</label><select id="medicalSel"><option value="">Choose a fallback…</option><option value="0">Stop all monitoring until the controller returns.</option><option value="1">Keep local monitoring and alarms running, store-and-forward non-urgent readings, alert staff locally, and flag data as delayed.</option><option value="2">Send readings to an unknown backup address found online.</option></select></fieldset><fieldset><legend>Traffic sensor</legend><p>Fictional junction sensor that normally receives timing optimisation from the controller.</p><label for="trafficSel">Fallback if the controller is unreachable</label><select id="trafficSel"><option value="">Choose a fallback…</option><option value="0">Freeze the lights in their current state indefinitely.</option><option value="1">Switch to a pre-approved local fixed-time plan, keep counting traffic, buffer the data, and report the fault.</option><option value="2">Turn the junction signals off to save power.</option></select></fieldset><fieldset><legend>Factory cell</legend><p>Fictional automated cell whose safety interlocks are local, but whose work scheduling comes from the controller.</p><label for="factorySel">Fallback if the controller is unreachable</label><select id="factorySel"><option value="">Choose a fallback…</option><option value="0">Continue at full speed on stale schedules indefinitely.</option><option value="1">Finish only the current pre-approved cycle within local safety limits, then pause in a safe state if new instructions are needed.</option><option value="2">Disable safety interlocks so production never stops.</option></select></fieldset><fieldset><legend>The controller becomes reachable again. What is the safest recovery order?</legend><label class="radio"><input type="radio" name="recovery" value="0"><span>Immediately push full optimisation to every device at once.</span></label><label class="radio"><input type="radio" name="recovery" value="1"><span>Verify the controller’s identity and health, restore monitoring/visibility, synchronise device state, then restore optimisation gradually.</span></label><label class="radio"><input type="radio" name="recovery" value="2"><span>Wipe all local buffered data so devices start clean.</span></label></fieldset><fieldset><legend>What does local fallback <em>not</em> provide?</legend><label class="radio"><input type="radio" name="limit5" value="0"><span>Basic safety and essential local function for a limited time.</span></label><label class="radio"><input type="radio" name="limit5" value="1"><span>Full central optimisation, fresh global decisions, or indefinite safe operation on stale rules.</span></label><label class="radio"><input type="radio" name="limit5" value="2"><span>Any value during a controller outage.</span></label></fieldset>
+<button type="button" class="teal" id="check5">Check my decisions</button>
+<button type="button" id="reset5">Reset lab</button>
+<div class="feedback" id="feedback5" aria-live="polite"></div></section>
+<section class="card"><h2>Summary</h2>
+<p>Losing the controller should degrade a system gracefully, not dangerously. Local safety, essential function and buffered data continue; central optimisation and fresh coordination stop. Recovery is verified and gradual. Fallback buys safe time — it does not replace fixing the link, the controller, or the single point of failure behind them.</p></section>
+
+<footer>Draft for review. This lab is a simplified teaching model, not a measurement of a real network and not a promise that a defence will work in every real incident. <a href="index.html">Back to lab index</a></footer>
+</main>
+<script>
+
+const info={
+ reachable:'<strong>Reachable.</strong> Control plane and data plane both work: devices forward traffic and receive fresh decisions, optimisation and coordination. Still ask: what happens the day this stops?',
+ delayed:'<strong>Delayed.</strong> Devices keep forwarding with recent rules, but new decisions arrive late. Optimisation lags, state may be stale, and time-sensitive coordination becomes unreliable. Watch for timeouts and conflicting old/new instructions.',
+ unreachable:'<strong>Unreachable.</strong> The data plane usually keeps moving traffic on last-known rules; the control plane cannot issue new decisions. Local safety and pre-planned fallback must carry essential function, data should be buffered, and stale-rule risk grows with time.'};
+const sel=document.getElementById('stateSel');
+function showState(){document.getElementById('stateInfo').innerHTML=info[sel.value];}
+sel.addEventListener('change',showState);showState();
+const devices={medicalSel:'Local monitoring and alarms continue without the controller; non-urgent data is buffered and clearly flagged as delayed. Safety never waits on a distant link.',
+ trafficSel:'A pre-approved local timing plan keeps the junction safe and predictable; counts are buffered for later upload instead of being lost.',
+ factorySel:'Only pre-approved work within local safety limits continues, then the cell pauses safely. Stale schedules and disabled interlocks are both unacceptable.'};
+document.getElementById('check5').addEventListener('click',()=>{
+  let score=0,lines=[];
+  Object.keys(devices).forEach(id=>{
+    const v=document.getElementById(id).value;
+    if(v==='1'){score++;lines.push('<li>Fallback correct. '+devices[id]+'</li>');}
+    else lines.push('<li>Fallback not safe enough. '+devices[id]+'</li>');
+  });
+  const rec=document.querySelector('input[name=recovery]:checked');
+  if(rec&&+rec.value===1){score++;lines.push('<li>Recovery order correct: verify identity and health first, see clearly, synchronise state, then optimise gradually. A returning controller could be faulty or impersonated, and buffered state must not be trampled.</li>');}
+  else lines.push('<li>Recovery order not safe. Verify the controller, restore visibility, synchronise state, then restore optimisation gradually — never blast changes everywhere at once or wipe buffered evidence.</li>');
+  const lim=document.querySelector('input[name=limit5]:checked');
+  if(lim&&+lim.value===1){score++;lines.push('<li>Limit understood: fallback preserves safety and basics for a limited time, not full optimisation or indefinite operation.</li>');}
+  else lines.push('<li>Limit to remember: fallback preserves safety and basics for a limited time, not full optimisation, fresh global decisions, or indefinite operation on stale rules.</li>');
+  const f=document.getElementById('feedback5');
+  f.className='feedback '+(score===5?'good':score>=3?'warn':'bad');
+  f.innerHTML='<p class="score">Score: '+score+' / 5</p><ul>'+lines.join('')+'</ul><p><strong>Design limit:</strong> one controller is itself a single point of failure. Real designs add controller redundancy, diverse control paths, tested fallback and expiry limits on stale rules. This fictional lab is not medical, traffic or factory safety guidance.</p>';
+});
+document.getElementById('reset5').addEventListener('click',()=>{
+  document.querySelectorAll('select').forEach(s=>s.selectedIndex=0);showState();
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  const f=document.getElementById('feedback5');f.textContent='';f.className='feedback';});
+
+</script>
+</body>
+</html>

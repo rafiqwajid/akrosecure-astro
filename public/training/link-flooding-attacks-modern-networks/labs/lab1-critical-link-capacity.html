@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 · Critical Link Capacity — AkroSecure Link Flooding Labs (Draft)</title>
+<style>
+:root{--navy:#0c2a44;--teal:#0d7a6f;--gold:#b7791f;--ivory:#fbf8f1;--paper:#fffdf8;--ink:#21303d;--muted:#5b6b77;--line:#ddd3c2;--soft:#eef4f2;--warn:#fff3df;--bad:#fdeceb;--good:#e8f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 20px 56px}header{border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:24px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--teal)}h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--navy);font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:.35rem 0 .5rem}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:1.35rem;margin:0 0 .6rem}h3{color:var(--navy);font-size:1.02rem;margin:.2rem 0 .45rem}
+.lede{font-size:1.06rem;color:#354856;max-width:46rem}.badge{display:inline-block;border:1px solid var(--gold);color:#7a520d;background:#fff8e8;border-radius:999px;padding:.18rem .65rem;font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(12,42,68,.05)}
+.card.accent{border-top:3px solid var(--teal)}ol.steps li{margin:.45rem 0}details{background:var(--soft);border:1px solid #cfe0db;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(13,122,111,.45);outline-offset:2px}
+label{font-weight:650;color:var(--navy);display:block;margin:.7rem 0 .25rem}.hint{font-size:.88rem;color:var(--muted);margin:.15rem 0 .5rem}
+input[type=range]{width:100%;accent-color:var(--teal)}select,input[type=number],textarea{width:100%;padding:.62rem .7rem;border:1px solid #b9c4cb;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}button{font:inherit;font-weight:700;border-radius:999px;padding:.62rem 1.15rem;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;margin:.45rem .35rem .45rem 0}
+button.secondary{background:#fff;color:var(--navy)}button.teal{background:var(--teal);border-color:var(--teal)}button:hover{filter:brightness(1.08)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:400;color:var(--ink);margin:.45rem 0}.radio input{margin-top:.35rem;accent-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.metric{background:var(--soft);border-radius:12px;padding:14px}.metric b{display:block;font-size:1.45rem;color:var(--navy);line-height:1.2}.metric span{font-size:.84rem;color:var(--muted)}
+.bar{height:14px;background:#e7e0d2;border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s}
+.feedback{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft);border-left:4px solid var(--teal)}.feedback:empty{display:none}
+.feedback.good{background:var(--good);border-color:var(--teal)}.feedback.warn{background:var(--warn);border-color:var(--gold)}.feedback.bad{background:var(--bad);border-color:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.node{border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:.55rem .8rem;font-weight:700;color:var(--navy);text-align:center;font-size:.92rem}
+.node small{display:block;font-weight:400;color:var(--muted)}.arrow{color:var(--teal);font-weight:800}.linkbox{border-color:var(--gold);background:#fff8e8}
+.checkline{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0}.checkline input{margin-top:.35rem;accent-color:var(--teal);width:1.05rem;height:1.05rem}
+a{color:var(--teal);font-weight:650}footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.lablist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.lablist .card{margin:0}.score{font-size:1.15rem;font-weight:800;color:var(--navy)}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 44px}.card{padding:16px}table{font-size:.88rem}th,td{padding:.45rem .35rem}button{width:100%;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">AkroSecure · Link Flooding Attacks in Modern Networks · Lab 1</div>
+<h1>Lab 1 · Critical Link Capacity</h1>
+<p class="lede">Alderpeak is our fictional city services company for this course. Every organisation, incident and number in this lab is fictional and created for defensive learning.</p>
+<span class="badge">Defensive simulation only — no real network is contacted</span>
+</header>
+
+<section class="card accent"><h2>Objective</h2>
+<p>Explain why a healthy server can become unreachable when the link in front of it is full, and test how rerouting legitimate traffic or adding capacity changes that outcome — including what each defence does <em>not</em> protect.</p>
+<p><strong>Plain terms.</strong> A <strong>link</strong> is a connection that carries traffic between routers. <strong>Capacity</strong> is how much traffic it can carry at once. <strong>Utilisation</strong> is how full it is. <strong>Delay</strong> is waiting time, <strong>loss</strong> is traffic that never arrives, and <strong>reachability</strong> means users can actually get through to a service.</p></section>
+
+<section class="card"><h2>Scenario</h2>
+<p>Alderpeak runs appointment booking and city payments on a main server. The server itself is healthy. Almost all user traffic must cross one critical link to reach it. During a surge, unwanted traffic also crosses that link. You may move some legitimate traffic onto an alternate path.</p>
+<div class="flow" aria-label="Diagram: users connect through routers and a critical link to a healthy server, with an alternate path">
+<span class="node">Residents<small>legitimate users</small></span><span class="arrow" aria-hidden="true">→</span>
+<span class="node">Routers<small>direct traffic</small></span><span class="arrow" aria-hidden="true">→</span>
+<span class="node linkbox">Critical link<small>the bottleneck to test</small></span><span class="arrow" aria-hidden="true">→</span>
+<span class="node">Main server<small>healthy throughout</small></span>
+</div>
+<p class="hint">An alternate path can carry some legitimate traffic around the critical link. In this model, unwanted traffic stays on the critical link.</p></section>
+
+<section class="card"><h2>Guided steps</h2><ol class="steps">
+<li>Start with the normal morning preset and note utilisation, delay and user experience.</li>
+<li>Apply the surge preset. Compare <em>server health</em> with <em>reachability</em>.</li>
+<li>Increase alternate path capacity until residents can work again. Note how much you needed.</li>
+<li>Reset the alternate path to zero and instead raise critical link capacity. Compare the two defences.</li>
+<li>Push unwanted traffic to its maximum. Find where each defence stops helping.</li>
+<li>Answer the five checks below.</li></ol>
+<details><summary>Hint: what should you watch?</summary><p>Watch whether the problem follows the server or the link. If server health stays “Healthy” while reachability falls as utilisation passes about 90%, the link — not the server — is the bottleneck in this model.</p></details>
+<details><summary>Hint: reroute or capacity?</summary><p>Rerouting helps only up to the alternate path’s capacity, and only if that path does not secretly share the same physical route. Extra capacity helps everyone on the link, but costs money and time, and a larger surge can still fill it.</p></details></section>
+
+<section class="card"><h2>Try it: capacity simulator</h2>
+<div>
+<button type="button" class="secondary" data-preset="normal">Preset: normal morning</button>
+<button type="button" class="secondary" data-preset="surge">Preset: surge</button>
+<button type="button" class="secondary" data-preset="reroute">Preset: surge + reroute</button>
+</div>
+<label for="normal">Normal legitimate traffic: <output id="normalOut">40</output> units</label>
+<input type="range" id="normal" min="10" max="90" step="5" value="40">
+<label for="unwanted">Unwanted traffic on the critical link: <output id="unwantedOut">10</output> units</label>
+<input type="range" id="unwanted" min="0" max="90" step="5" value="10">
+<label for="capacity">Critical link capacity: <output id="capacityOut">100</output> units</label>
+<input type="range" id="capacity" min="40" max="160" step="10" value="100">
+<label for="alternate">Alternate path capacity for legitimate traffic: <output id="alternateOut">0</output> units</label>
+<input type="range" id="alternate" min="0" max="80" step="5" value="0">
+<p class="hint">Units are fictional teaching units, not megabits per second and not measurements from a real network.</p>
+<div class="bar" aria-hidden="true"><i id="utilBar"></i></div>
+<div class="metrics" aria-live="polite">
+<div class="metric"><span>Critical link utilisation</span><b id="mUtil">–</b></div>
+<div class="metric"><span>Estimated delay</span><b id="mDelay">–</b></div>
+<div class="metric"><span>Estimated loss</span><b id="mLoss">–</b></div>
+<div class="metric"><span>User experience</span><b id="mUx">–</b></div>
+<div class="metric"><span>Server health</span><b>Healthy</b></div>
+<div class="metric"><span>Reachability</span><b id="mReach">–</b></div>
+</div>
+<p id="modelNote" aria-live="polite"></p>
+<button type="button" id="reset1">Reset lab</button>
+</section>
+
+<section class="card"><h2>Checks (5)</h2>
+<fieldset><legend>1. The server is healthy, but residents cannot reach it during the surge. What is the best explanation?</legend><label class="radio"><input type="radio" name="q1" value="0"><span>The server must secretly be switched off.</span></label><label class="radio"><input type="radio" name="q1" value="1"><span>The critical link in front of the server is full, so traffic queues or is dropped before arrival.</span></label><label class="radio"><input type="radio" name="q1" value="2"><span>Residents’ browsers are always the cause.</span></label></fieldset><fieldset><legend>2. Utilisation above 100% in this model means…</legend><label class="radio"><input type="radio" name="q2" value="0"><span>Demand on the link exceeds its capacity, so some traffic waits or is lost.</span></label><label class="radio"><input type="radio" name="q2" value="1"><span>The link has become faster than designed.</span></label><label class="radio"><input type="radio" name="q2" value="2"><span>The server is using more than all of its processor.</span></label></fieldset><fieldset><legend>3. A tested alternate path is available during the surge. A sound defensive step is to…</legend><label class="radio"><input type="radio" name="q3" value="0"><span>Reboot the healthy server repeatedly.</span></label><label class="radio"><input type="radio" name="q3" value="1"><span>Move legitimate traffic to the alternate path while coordinating upstream and watching both paths.</span></label><label class="radio"><input type="radio" name="q3" value="2"><span>Tell residents to keep refreshing faster.</span></label></fieldset><fieldset><legend>4. What is a limit of simply buying a bigger critical link?</legend><label class="radio"><input type="radio" name="q4" value="0"><span>It can never carry more traffic.</span></label><label class="radio"><input type="radio" name="q4" value="1"><span>It costs money and time, a bigger surge can still fill it, and one link remains a single point of failure.</span></label><label class="radio"><input type="radio" name="q4" value="2"><span>It makes the server unhealthy.</span></label></fieldset><fieldset><legend>5. What does rerouting <em>not</em> protect against by itself?</legend><label class="radio"><input type="radio" name="q5" value="0"><span>Congestion on the original link, within limits.</span></label><label class="radio"><input type="radio" name="q5" value="1"><span>An alternate path that shares the same physical route, becomes congested itself, or a failure inside the server application.</span></label><label class="radio"><input type="radio" name="q5" value="2"><span>Any improvement in reachability.</span></label></fieldset>
+<button type="button" class="teal" id="check1">Check my answers</button>
+<div class="feedback" id="feedback1" aria-live="polite"></div></section>
+
+<section class="card"><h2>Summary</h2>
+<p>A service can fail for users while its server stays healthy, because reachability depends on every link on the path. Rerouting and capacity both help within limits. Neither removes the need for diverse paths, monitoring, upstream coordination and a plan for the day the surge is larger than the defence.</p></section>
+
+<footer>Draft for review. This lab is a simplified teaching model, not a measurement of a real network and not a promise that a defence will work in every real incident. <a href="index.html">Back to lab index</a></footer>
+</main>
+<script>
+
+const $=id=>document.getElementById(id);
+const ids=['normal','unwanted','capacity','alternate'];
+function update(){
+  ids.forEach(id=>$(id+'Out').textContent=$(id).value);
+  const normal=+$('normal').value, unwanted=+$('unwanted').value, cap=+$('capacity').value, alt=+$('alternate').value;
+  const rerouted=Math.min(normal,alt);
+  const load=(normal-rerouted)+unwanted;
+  const util=Math.round(load/cap*100);
+  let delay,loss,ux,reach;
+  if(util<70){delay='~12 ms';loss='~0%';ux='Smooth';reach='Reachable';}
+  else if(util<90){delay='~35 ms';loss='~0.5%';ux='Mostly smooth';reach='Reachable';}
+  else if(util<=100){delay='~120 ms';loss='~3%';ux='Slow, retries';reach='Strained';}
+  else if(util<=130){delay='~450 ms';loss='~12%';ux='Poor, timeouts';reach='Hard to reach';}
+  else{delay='~1,200 ms';loss='~28%';ux='Effectively unusable';reach='Unreachable for many';}
+  $('mUtil').textContent=util+'%';$('mDelay').textContent=delay;$('mLoss').textContent=loss;
+  $('mUx').textContent=ux;$('mReach').textContent=reach;$('utilBar').style.width=Math.min(util,100)+'%';
+  $('modelNote').textContent='Model: '+rerouted+' units of legitimate traffic use the alternate path; '+load+' units remain on a '+cap+'-unit critical link. Server health is fixed as Healthy in this scenario so you can separate server health from reachability. Delay and loss are illustrative model outputs, not real measurements.';
+}
+ids.forEach(id=>$(id).addEventListener('input',update));
+const presets={normal:[40,10,100,0],surge:[40,75,100,0],reroute:[40,75,100,40]};
+document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+  presets[b.dataset.preset].forEach((v,i)=>$(ids[i]).value=v);update();
+}));
+$('reset1').addEventListener('click',()=>{presets.normal.forEach((v,i)=>$(ids[i]).value=v);
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  $('feedback1').textContent='';$('feedback1').className='feedback';update();});
+const answers=[1,0,1,1,1];
+const why=[
+ 'Correct reasoning: traffic can be delayed or dropped on a full link before it ever reaches a healthy server.',
+ 'Utilisation compares demand with capacity. Above 100%, demand exceeds what the link can carry.',
+ 'Rerouting legitimate traffic uses spare capacity elsewhere. It must be tested and watched, because the alternate path can fill too.',
+ 'Capacity buys headroom, not immunity. Cost, installation time, a larger surge and a single shared route remain.',
+ 'Rerouting does not fix a shared physical route, congestion on the new path, or faults inside the application itself.'];
+$('check1').addEventListener('click',()=>{
+  let score=0,lines=[];
+  answers.forEach((a,i)=>{
+    const picked=document.querySelector('input[name=q'+(i+1)+']:checked');
+    if(!picked){lines.push('<li>Question '+(i+1)+': not answered yet. '+why[i]+'</li>');}
+    else if(+picked.value===a){score++;lines.push('<li>Question '+(i+1)+': correct. '+why[i]+'</li>');}
+    else{lines.push('<li>Question '+(i+1)+': not quite. '+why[i]+'</li>');}
+  });
+  const f=$('feedback1');
+  f.className='feedback '+(score===5?'good':score>=3?'warn':'bad');
+  f.innerHTML='<p class="score">Score: '+score+' / 5</p><ul>'+lines.join('')+'</ul><p><strong>Limit to remember:</strong> this model treats unwanted traffic as staying on the critical link and the server as healthy. Real incidents need measurement before action.</p>';
+});
+update();
+
+</script>
+</body>
+</html>

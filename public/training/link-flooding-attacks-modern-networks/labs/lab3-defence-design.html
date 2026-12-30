@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3 · Defence Design — AkroSecure Link Flooding Labs (Draft)</title>
+<style>
+:root{--navy:#0c2a44;--teal:#0d7a6f;--gold:#b7791f;--ivory:#fbf8f1;--paper:#fffdf8;--ink:#21303d;--muted:#5b6b77;--line:#ddd3c2;--soft:#eef4f2;--warn:#fff3df;--bad:#fdeceb;--good:#e8f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 20px 56px}header{border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:24px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--teal)}h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--navy);font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:.35rem 0 .5rem}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:1.35rem;margin:0 0 .6rem}h3{color:var(--navy);font-size:1.02rem;margin:.2rem 0 .45rem}
+.lede{font-size:1.06rem;color:#354856;max-width:46rem}.badge{display:inline-block;border:1px solid var(--gold);color:#7a520d;background:#fff8e8;border-radius:999px;padding:.18rem .65rem;font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(12,42,68,.05)}
+.card.accent{border-top:3px solid var(--teal)}ol.steps li{margin:.45rem 0}details{background:var(--soft);border:1px solid #cfe0db;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(13,122,111,.45);outline-offset:2px}
+label{font-weight:650;color:var(--navy);display:block;margin:.7rem 0 .25rem}.hint{font-size:.88rem;color:var(--muted);margin:.15rem 0 .5rem}
+input[type=range]{width:100%;accent-color:var(--teal)}select,input[type=number],textarea{width:100%;padding:.62rem .7rem;border:1px solid #b9c4cb;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}button{font:inherit;font-weight:700;border-radius:999px;padding:.62rem 1.15rem;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;margin:.45rem .35rem .45rem 0}
+button.secondary{background:#fff;color:var(--navy)}button.teal{background:var(--teal);border-color:var(--teal)}button:hover{filter:brightness(1.08)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:400;color:var(--ink);margin:.45rem 0}.radio input{margin-top:.35rem;accent-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.metric{background:var(--soft);border-radius:12px;padding:14px}.metric b{display:block;font-size:1.45rem;color:var(--navy);line-height:1.2}.metric span{font-size:.84rem;color:var(--muted)}
+.bar{height:14px;background:#e7e0d2;border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s}
+.feedback{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft);border-left:4px solid var(--teal)}.feedback:empty{display:none}
+.feedback.good{background:var(--good);border-color:var(--teal)}.feedback.warn{background:var(--warn);border-color:var(--gold)}.feedback.bad{background:var(--bad);border-color:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.node{border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:.55rem .8rem;font-weight:700;color:var(--navy);text-align:center;font-size:.92rem}
+.node small{display:block;font-weight:400;color:var(--muted)}.arrow{color:var(--teal);font-weight:800}.linkbox{border-color:var(--gold);background:#fff8e8}
+.checkline{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0}.checkline input{margin-top:.35rem;accent-color:var(--teal);width:1.05rem;height:1.05rem}
+a{color:var(--teal);font-weight:650}footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.lablist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.lablist .card{margin:0}.score{font-size:1.15rem;font-weight:800;color:var(--navy)}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 44px}.card{padding:16px}table{font-size:.88rem}th,td{padding:.45rem .35rem}button{width:100%;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">AkroSecure · Link Flooding Attacks in Modern Networks · Lab 3</div>
+<h1>Lab 3 · Defence Design</h1>
+<p class="lede">Alderpeak is our fictional city services company for this course. Every organisation, incident and number in this lab is fictional and created for defensive learning.</p>
+<span class="badge">Defensive simulation only — no real network is contacted</span>
+</header>
+
+<section class="card accent"><h2>Objective</h2>
+<p>Design a defence within a limited budget, justify the trade-offs, and state clearly what remains unprotected. There is no single perfect answer; the rubric rewards balance and honest limits.</p>
+<p><strong>Plain terms.</strong> <strong>Resilience</strong> is how well essential services keep working during disruption. <strong>Headroom</strong> is spare capacity. <strong>Upstream</strong> means closer to where traffic enters the provider’s network, before it reaches Alderpeak. A <strong>failure mode</strong> is the way a design still breaks.</p></section>
+<section class="card"><h2>Scenario</h2>
+<p>A fictional Alderpeak hospital appointments service and city services share one critical link. You have <strong>100 budget points</strong>. All six options together cost 120 points, so you must choose. Points are fictional teaching units, not prices.</p></section>
+<section class="card"><h2>Guided steps</h2><ol class="steps">
+<li>Decide what must keep working first: hospital appointments and essential city services.</li>
+<li>Choose a combination within 100 points. Watch cost, resilience and remaining risk update.</li>
+<li>Check your balance across prevention, detection, response and continuity.</li>
+<li>Write a short justification naming one trade-off and one thing still unprotected.</li>
+<li>Run the rubric check and revise once.</li></ol>
+<details><summary>Hint: balance beats one big purchase</summary><p>A diverse path without a tested rerouting playbook may sit unused. Monitoring without upstream coordination lets you watch a problem you cannot move. Look for combinations that work together.</p></details>
+<details><summary>Hint: synergies in this model</summary><p>Diverse path + rerouting playbook, and visibility + upstream coordination, each earn a small synergy bonus because one makes the other usable.</p></details></section>
+<section class="card"><h2>Choose your defences</h2><label class="checkline"><input type="checkbox" class="defence" id="d-diverse" data-cost="35" data-pts="30" data-cat="continuity"><span><strong>Diverse second path</strong> — 35 points. A physically separate route so one link is not the only way in.</span></label><label class="checkline"><input type="checkbox" class="defence" id="d-headroom" data-cost="25" data-pts="18" data-cat="prevention"><span><strong>Capacity headroom</strong> — 25 points. Extra capacity above normal demand on the critical link.</span></label><label class="checkline"><input type="checkbox" class="defence" id="d-reroute" data-cost="15" data-pts="16" data-cat="response"><span><strong>Tested rerouting playbook</strong> — 15 points. Pre-agreed, practised steps to move legitimate traffic to another path.</span></label><label class="checkline"><input type="checkbox" class="defence" id="d-upstream" data-cost="20" data-pts="18" data-cat="response"><span><strong>Upstream coordination</strong> — 20 points. A working relationship and evidence pack so the provider can filter or reroute before traffic reaches you.</span></label><label class="checkline"><input type="checkbox" class="defence" id="d-visibility" data-cost="15" data-pts="12" data-cat="detection"><span><strong>Visibility and monitoring</strong> — 15 points. Flow, path and application measurement with alerts, so you can see convergence early.</span></label><label class="checkline"><input type="checkbox" class="defence" id="d-degrade" data-cost="10" data-pts="10" data-cat="continuity"><span><strong>Graceful degradation</strong> — 10 points. Pre-planned reduced mode: essential services stay up, non-essential features pause.</span></label>
+<div class="metrics" aria-live="polite">
+<div class="metric"><span>Budget used</span><b id="mCost">0 / 100</b></div>
+<div class="metric"><span>Resilience score (model)</span><b id="mRes">0 / 100</b></div>
+<div class="metric"><span>Categories covered</span><b id="mCats">0 / 4</b></div>
+</div>
+<p id="liveRisk" aria-live="polite"></p>
+<label for="justify">Your justification (name a trade-off and what remains unprotected)</label>
+<textarea id="justify" placeholder="Example: I prioritised… because… I accepted… What remains unprotected is…"></textarea>
+<button type="button" class="teal" id="check3">Check my design (rubric)</button>
+<button type="button" id="reset3">Reset lab</button>
+<div class="feedback" id="feedback3" aria-live="polite"></div></section>
+<section class="card"><h2>Summary</h2>
+<p>Good defence design is layered and honest: prevent where you can, see what is happening, respond with practised steps and provider help, and keep essential services running in a reduced mode. Every design has a failure mode. Naming it is part of the design, not an admission of defeat.</p></section>
+
+<footer>Draft for review. This lab is a simplified teaching model, not a measurement of a real network and not a promise that a defence will work in every real incident. <a href="index.html">Back to lab index</a></footer>
+</main>
+<script>
+
+const boxes=[...document.querySelectorAll('.defence')];
+const names={'d-diverse':'diverse path','d-headroom':'capacity headroom','d-reroute':'rerouting playbook','d-upstream':'upstream coordination','d-visibility':'visibility/monitoring','d-degrade':'graceful degradation'};
+function state(){
+  const chosen=boxes.filter(b=>b.checked);
+  const cost=chosen.reduce((s,b)=>s+ +b.dataset.cost,0);
+  let res=chosen.reduce((s,b)=>s+ +b.dataset.pts,0);
+  const has=id=>document.getElementById(id).checked;
+  if(has('d-diverse')&&has('d-reroute'))res+=6;
+  if(has('d-visibility')&&has('d-upstream'))res+=5;
+  res=Math.min(res,100);
+  const cats=new Set(chosen.map(b=>b.dataset.cat));
+  return{chosen,cost,res,cats,has};
+}
+function update(){
+  const s=state();
+  document.getElementById('mCost').textContent=s.cost+' / 100';
+  document.getElementById('mRes').textContent=s.res+' / 100';
+  document.getElementById('mCats').textContent=s.cats.size+' / 4';
+  let risk=[];
+  if(!s.has('d-diverse'))risk.push('one critical link remains a single point of failure');
+  if(!s.has('d-visibility'))risk.push('you may not see path convergence early');
+  if(!s.has('d-upstream'))risk.push('unwanted traffic reaches your link before anyone can act on it');
+  if(!s.has('d-degrade'))risk.push('non-essential features may compete with essential services');
+  if(!s.has('d-reroute'))risk.push('alternate capacity may not be used quickly or safely');
+  if(!s.has('d-headroom'))risk.push('even a modest surge can saturate the link');
+  document.getElementById('liveRisk').innerHTML=s.cost>100
+    ?'<strong>Over budget by '+(s.cost-100)+' points.</strong> Remove something before checking.'
+    :'<strong>Remaining risk so far:</strong> '+(risk.length?risk.join('; ')+'.':'all six options selected — check the budget, because that should not fit.');
+}
+boxes.forEach(b=>b.addEventListener('change',update));
+document.getElementById('check3').addEventListener('click',()=>{
+  const s=state(),f=document.getElementById('feedback3'),words=document.getElementById('justify').value.trim().split(/\s+/).filter(Boolean).length;
+  if(s.cost>100){f.className='feedback bad';f.innerHTML='<p class="score">Over budget: '+s.cost+' / 100 points.</p><p>A design you cannot afford is not a design. Remove at least '+(s.cost-100)+' points, then state what risk that removal accepts.</p>';return;}
+  if(s.chosen.length===0){f.className='feedback warn';f.innerHTML='<p class="score">No defences chosen yet.</p><p>Pick a combination within 100 points, then justify it.</p>';return;}
+  let rubric=[];
+  rubric.push('Budget: '+s.cost+' / 100 points used'+(s.cost>=85?' — good use of the budget.':' — you have '+(100-s.cost)+' points unspent; could they reduce a named risk?'));
+  rubric.push('Resilience (teaching model): '+s.res+' / 100. '+(s.res>=75?'Strong layered design.':s.res>=55?'Reasonable, with visible gaps below.':'Thin — one surge could still take essential services down.'));
+  rubric.push('Balance: '+s.cats.size+' of 4 categories covered ('+[...s.cats].join(', ')+'). '+(s.cats.size===4?'Prevention, detection, response and continuity are all represented.':'Missing categories are where incidents surprise you.'));
+  if(s.has('d-diverse')&&s.has('d-reroute'))rubric.push('Synergy earned: diverse path plus a tested playbook means the second route can actually be used under pressure.');
+  if(s.has('d-visibility')&&s.has('d-upstream'))rubric.push('Synergy earned: visibility gives the upstream provider evidence to act on.');
+  if(s.has('d-diverse')&&!s.has('d-reroute'))rubric.push('Failure mode: a second path exists, but without a practised playbook the switch may be slow or wrong during an incident.');
+  if(!s.has('d-diverse'))rubric.push('Failure mode: everything still depends on one critical link. Headroom and filtering delay saturation; they do not remove the single point of failure.');
+  if(!s.has('d-visibility'))rubric.push('Failure mode: without flow/path visibility you may misclassify the incident and act on the wrong cause.');
+  rubric.push(words>=25?'Justification: present ('+words+' words). Check it names a trade-off and an unprotected remainder.':'Justification: too short ('+words+' words). Add your trade-off and what remains unprotected — the rubric values honest limits.');
+  f.className='feedback '+(s.res>=70&&s.cats.size>=3?'good':'warn');
+  f.innerHTML='<p class="score">Rubric feedback — no single perfect answer</p><ul><li>'+rubric.join('</li><li>')+'</li></ul><p><strong>What this design does not protect:</strong> application faults, a surge larger than all capacity and provider filtering combined, and any route that secretly shares the same physical path. Verify diversity with the provider; do not assume it from a diagram.</p>';
+});
+document.getElementById('reset3').addEventListener('click',()=>{
+  boxes.forEach(b=>b.checked=false);document.getElementById('justify').value='';
+  const f=document.getElementById('feedback3');f.textContent='';f.className='feedback';update();});
+update();
+
+</script>
+</body>
+</html>

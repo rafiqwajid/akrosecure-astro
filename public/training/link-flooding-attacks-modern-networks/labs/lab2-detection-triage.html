@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 · Detection Triage — AkroSecure Link Flooding Labs (Draft)</title>
+<style>
+:root{--navy:#0c2a44;--teal:#0d7a6f;--gold:#b7791f;--ivory:#fbf8f1;--paper:#fffdf8;--ink:#21303d;--muted:#5b6b77;--line:#ddd3c2;--soft:#eef4f2;--warn:#fff3df;--bad:#fdeceb;--good:#e8f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 20px 56px}header{border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:24px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--teal)}h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--navy);font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:.35rem 0 .5rem}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:1.35rem;margin:0 0 .6rem}h3{color:var(--navy);font-size:1.02rem;margin:.2rem 0 .45rem}
+.lede{font-size:1.06rem;color:#354856;max-width:46rem}.badge{display:inline-block;border:1px solid var(--gold);color:#7a520d;background:#fff8e8;border-radius:999px;padding:.18rem .65rem;font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(12,42,68,.05)}
+.card.accent{border-top:3px solid var(--teal)}ol.steps li{margin:.45rem 0}details{background:var(--soft);border:1px solid #cfe0db;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(13,122,111,.45);outline-offset:2px}
+label{font-weight:650;color:var(--navy);display:block;margin:.7rem 0 .25rem}.hint{font-size:.88rem;color:var(--muted);margin:.15rem 0 .5rem}
+input[type=range]{width:100%;accent-color:var(--teal)}select,input[type=number],textarea{width:100%;padding:.62rem .7rem;border:1px solid #b9c4cb;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}button{font:inherit;font-weight:700;border-radius:999px;padding:.62rem 1.15rem;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;margin:.45rem .35rem .45rem 0}
+button.secondary{background:#fff;color:var(--navy)}button.teal{background:var(--teal);border-color:var(--teal)}button:hover{filter:brightness(1.08)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:400;color:var(--ink);margin:.45rem 0}.radio input{margin-top:.35rem;accent-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.metric{background:var(--soft);border-radius:12px;padding:14px}.metric b{display:block;font-size:1.45rem;color:var(--navy);line-height:1.2}.metric span{font-size:.84rem;color:var(--muted)}
+.bar{height:14px;background:#e7e0d2;border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s}
+.feedback{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft);border-left:4px solid var(--teal)}.feedback:empty{display:none}
+.feedback.good{background:var(--good);border-color:var(--teal)}.feedback.warn{background:var(--warn);border-color:var(--gold)}.feedback.bad{background:var(--bad);border-color:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.node{border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:.55rem .8rem;font-weight:700;color:var(--navy);text-align:center;font-size:.92rem}
+.node small{display:block;font-weight:400;color:var(--muted)}.arrow{color:var(--teal);font-weight:800}.linkbox{border-color:var(--gold);background:#fff8e8}
+.checkline{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0}.checkline input{margin-top:.35rem;accent-color:var(--teal);width:1.05rem;height:1.05rem}
+a{color:var(--teal);font-weight:650}footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.lablist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.lablist .card{margin:0}.score{font-size:1.15rem;font-weight:800;color:var(--navy)}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 44px}.card{padding:16px}table{font-size:.88rem}th,td{padding:.45rem .35rem}button{width:100%;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">AkroSecure · Link Flooding Attacks in Modern Networks · Lab 2</div>
+<h1>Lab 2 · Detection Triage</h1>
+<p class="lede">Alderpeak is our fictional city services company for this course. Every organisation, incident and number in this lab is fictional and created for defensive learning.</p>
+<span class="badge">Defensive simulation only — no real network is contacted</span>
+</header>
+
+<section class="card accent"><h2>Objective</h2>
+<p>Use evidence — not one alarming number — to tell likely link flooding from a legitimate flash crowd, and say “uncertain” when the evidence is not enough.</p>
+<p><strong>Plain terms.</strong> A <strong>flash crowd</strong> is a sudden surge of real users, for example at a ticket release. <strong>Jitter</strong> is variation in delay. <strong>Telemetry</strong> is measurement data from systems. A <strong>false positive</strong> is calling a legitimate surge an attack and blocking real users.</p></section>
+<section class="card"><h2>Scenario</h2>
+<p>You are on Alderpeak’s defensive on-call rota. Five fictional incidents arrive. For each one, classify it and choose the best next check. There is no traffic generation and no real system involved.</p></section>
+<section class="card"><h2>Guided steps</h2><ol class="steps">
+<li>For each card, ask: is traffic going to Alderpeak’s service, or to neighbouring destinations whose paths share Alderpeak’s link?</li>
+<li>Compare link pressure with server CPU. A full link with a quiet server points away from the server.</li>
+<li>Check the clock and calendar before calling a surge hostile.</li>
+<li>If destinations or paths are unknown, choose “uncertain” and gather evidence.</li>
+<li>Score yourself, read every explanation, then work through the 15-minute triage checklist.</li></ol>
+<details><summary>Hint: the strongest pattern</summary><p>Link flooding is suggested when a link is saturated, the protected server is comparatively quiet, and traffic is headed to neighbouring destinations whose routes converge on that link. No single metric proves it.</p></details>
+<details><summary>Hint: the false-positive trap</summary><p>High utilisation plus a busy server plus traffic to the real service at a known event time usually means real users. Blocking them would create the outage you are trying to prevent.</p></details></section>
+<section class="card"><h2>Incident cards</h2><fieldset><legend>Incident A · 02:10</legend><table><tr><th>Link utilisation</th><td>98%</td></tr><tr><th>Delay</th><td>High</td></tr><tr><th>Jitter (variation in delay)</th><td>High</td></tr><tr><th>Loss</th><td>14%</td></tr><tr><th>Server CPU (processor use)</th><td>22%</td></tr><tr><th>Path pattern</th><td>Traffic mostly to neighbouring destinations; paths converge on Alderpeak’s critical link</td></tr><tr><th>Time / context</th><td>No known event</td></tr></table>
+<label for="class0">Classification</label>
+<select id="class0"><option value="">Choose…</option><option value="flood">Likely link flooding</option><option value="flash">Likely legitimate flash crowd</option><option value="uncertain">Uncertain — need more evidence</option></select>
+<label for="next0">Best next check</label>
+<select id="next0"><option value="">Choose…</option>
+<option value="paths">Check flow destinations and whether paths converge on one link</option>
+<option value="event">Verify the known event/deadline and application queues, then scale or queue fairly</option>
+<option value="telemetry">Fill telemetry gaps: destinations, paths, server and link data together</option>
+<option value="reboot">Reboot the server immediately without checking</option></select></fieldset><fieldset><legend>Incident B · 09:00</legend><table><tr><th>Link utilisation</th><td>94%</td></tr><tr><th>Delay</th><td>High</td></tr><tr><th>Jitter (variation in delay)</th><td>Moderate</td></tr><tr><th>Loss</th><td>6%</td></tr><tr><th>Server CPU (processor use)</th><td>88%</td></tr><tr><th>Path pattern</th><td>Traffic mostly to Alderpeak’s booking service</td></tr><tr><th>Time / context</th><td>Popular ticket release announced for 09:00</td></tr></table>
+<label for="class1">Classification</label>
+<select id="class1"><option value="">Choose…</option><option value="flood">Likely link flooding</option><option value="flash">Likely legitimate flash crowd</option><option value="uncertain">Uncertain — need more evidence</option></select>
+<label for="next1">Best next check</label>
+<select id="next1"><option value="">Choose…</option>
+<option value="paths">Check flow destinations and whether paths converge on one link</option>
+<option value="event">Verify the known event/deadline and application queues, then scale or queue fairly</option>
+<option value="telemetry">Fill telemetry gaps: destinations, paths, server and link data together</option>
+<option value="reboot">Reboot the server immediately without checking</option></select></fieldset><fieldset><legend>Incident C · 13:20</legend><table><tr><th>Link utilisation</th><td>76%</td></tr><tr><th>Delay</th><td>Moderate</td></tr><tr><th>Jitter (variation in delay)</th><td>Moderate</td></tr><tr><th>Loss</th><td>2%</td></tr><tr><th>Server CPU (processor use)</th><td>55%</td></tr><tr><th>Path pattern</th><td>Mixed destinations; path data incomplete</td></tr><tr><th>Time / context</th><td>Lunch-hour peak, no special event known</td></tr></table>
+<label for="class2">Classification</label>
+<select id="class2"><option value="">Choose…</option><option value="flood">Likely link flooding</option><option value="flash">Likely legitimate flash crowd</option><option value="uncertain">Uncertain — need more evidence</option></select>
+<label for="next2">Best next check</label>
+<select id="next2"><option value="">Choose…</option>
+<option value="paths">Check flow destinations and whether paths converge on one link</option>
+<option value="event">Verify the known event/deadline and application queues, then scale or queue fairly</option>
+<option value="telemetry">Fill telemetry gaps: destinations, paths, server and link data together</option>
+<option value="reboot">Reboot the server immediately without checking</option></select></fieldset><fieldset><legend>Incident D · 23:40</legend><table><tr><th>Link utilisation</th><td>99%</td></tr><tr><th>Delay</th><td>Very high</td></tr><tr><th>Jitter (variation in delay)</th><td>High</td></tr><tr><th>Loss</th><td>18%</td></tr><tr><th>Server CPU (processor use)</th><td>18%</td></tr><tr><th>Path pattern</th><td>Traffic to several neighbouring destinations sharing one link</td></tr><tr><th>Time / context</th><td>No known event</td></tr></table>
+<label for="class3">Classification</label>
+<select id="class3"><option value="">Choose…</option><option value="flood">Likely link flooding</option><option value="flash">Likely legitimate flash crowd</option><option value="uncertain">Uncertain — need more evidence</option></select>
+<label for="next3">Best next check</label>
+<select id="next3"><option value="">Choose…</option>
+<option value="paths">Check flow destinations and whether paths converge on one link</option>
+<option value="event">Verify the known event/deadline and application queues, then scale or queue fairly</option>
+<option value="telemetry">Fill telemetry gaps: destinations, paths, server and link data together</option>
+<option value="reboot">Reboot the server immediately without checking</option></select></fieldset><fieldset><legend>Incident E · 17:05</legend><table><tr><th>Link utilisation</th><td>88%</td></tr><tr><th>Delay</th><td>Moderate</td></tr><tr><th>Jitter (variation in delay)</th><td>Low</td></tr><tr><th>Loss</th><td>2%</td></tr><tr><th>Server CPU (processor use)</th><td>91%</td></tr><tr><th>Path pattern</th><td>Traffic mostly to Alderpeak’s payment service; many users completing slowly</td></tr><tr><th>Time / context</th><td>Payment deadline today</td></tr></table>
+<label for="class4">Classification</label>
+<select id="class4"><option value="">Choose…</option><option value="flood">Likely link flooding</option><option value="flash">Likely legitimate flash crowd</option><option value="uncertain">Uncertain — need more evidence</option></select>
+<label for="next4">Best next check</label>
+<select id="next4"><option value="">Choose…</option>
+<option value="paths">Check flow destinations and whether paths converge on one link</option>
+<option value="event">Verify the known event/deadline and application queues, then scale or queue fairly</option>
+<option value="telemetry">Fill telemetry gaps: destinations, paths, server and link data together</option>
+<option value="reboot">Reboot the server immediately without checking</option></select></fieldset>
+<button type="button" class="teal" id="check2">Check classifications</button>
+<button type="button" id="reset2">Reset lab</button>
+<div class="feedback" id="feedback2" aria-live="polite"></div></section>
+<section class="card"><h2>First 15 minutes: triage checklist</h2>
+<p class="hint">Tick each item as you would do it in a real defensive response. This is a practice checklist, not a record of a real incident.</p>
+<div id="checklist">
+<label class="checkline"><input type="checkbox" class="triage"><span>Confirm user impact and which services are affected.</span></label>
+<label class="checkline"><input type="checkbox" class="triage"><span>Compare link utilisation, delay, jitter and loss with server CPU and application health.</span></label>
+<label class="checkline"><input type="checkbox" class="triage"><span>Check flow destinations: our service, or neighbouring destinations sharing our link?</span></label>
+<label class="checkline"><input type="checkbox" class="triage"><span>Check the calendar for releases, deadlines and known events.</span></label>
+<label class="checkline"><input type="checkbox" class="triage"><span>Look for path convergence on one critical link.</span></label>
+<label class="checkline"><input type="checkbox" class="triage"><span>Contact the upstream provider with evidence; ask about rerouting or filtering options.</span></label>
+<label class="checkline"><input type="checkbox" class="triage"><span>Protect essential services first; consider graceful degradation (reduced non-essential features).</span></label>
+<label class="checkline"><input type="checkbox" class="triage"><span>Record times, evidence and decisions; communicate what is known and unknown.</span></label>
+</div>
+<p id="triageProgress" aria-live="polite">0 of 8 complete.</p></section>
+<section class="card"><h2>Summary</h2>
+<p>Classification is evidence work. Destination and path pattern usually matter more than utilisation alone, a busy server at a known event warns against blocking real users, and “uncertain” is a professional answer when telemetry is incomplete. Detection does not by itself restore capacity — it tells you where to act.</p></section>
+
+<footer>Draft for review. This lab is a simplified teaching model, not a measurement of a real network and not a promise that a defence will work in every real incident. <a href="index.html">Back to lab index</a></footer>
+</main>
+<script>
+
+const expected=[['flood','paths'],['flash','event'],['uncertain','telemetry'],['flood','paths'],['flash','event']];
+const reasons=[
+ 'A saturated link, quiet server, no event, and traffic to neighbouring destinations converging on the link fit link flooding. Next, verify destinations and path convergence with flow data.',
+ 'Traffic is to the real booking service, the server is busy, and a ticket release explains the timing. Treat as a flash crowd; verify queues and scale or queue fairly rather than blocking users.',
+ 'Moderate pressure, mixed destinations and incomplete path data cannot support a confident label. “Uncertain” plus better telemetry is the honest, safe answer.',
+ 'Very high utilisation and loss, a quiet server, no event, and several neighbouring destinations sharing one link fit link flooding. Confirm convergence before asking upstream for help.',
+ 'Traffic is to the real payment service, the server is very busy, users are completing work, and a deadline explains demand. This is a flash crowd pattern; support capacity and fair queuing.'];
+document.getElementById('check2').addEventListener('click',()=>{
+  let score=0,lines=[];
+  expected.forEach((e,i)=>{
+    const c=document.getElementById('class'+i).value,n=document.getElementById('next'+i).value;
+    let pts=0;if(c===e[0])pts++;if(n===e[1])pts++;score+=pts;
+    lines.push('<li><strong>Incident '+'ABCDE'[i]+': '+pts+' / 2.</strong> '+reasons[i]+'</li>');
+  });
+  const f=document.getElementById('feedback2');
+  f.className='feedback '+(score>=9?'good':score>=6?'warn':'bad');
+  f.innerHTML='<p class="score">Score: '+score+' / 10</p><ul>'+lines.join('')+'</ul><p><strong>False-positive risk:</strong> blocking a flash crowd harms real users and can look like an outage you caused. <strong>Limit:</strong> these cards simplify reality; real triage needs flow records, provider data and application evidence together.</p>';
+});
+const boxes=[...document.querySelectorAll('.triage')];
+function progress(){const done=boxes.filter(b=>b.checked).length;
+  document.getElementById('triageProgress').textContent=done+' of 8 complete.'+(done===8?' Checklist complete — in a real incident you would now keep monitoring and update stakeholders.':'');}
+boxes.forEach(b=>b.addEventListener('change',progress));
+document.getElementById('reset2').addEventListener('click',()=>{
+  document.querySelectorAll('select').forEach(s=>s.value='');
+  boxes.forEach(b=>b.checked=false);progress();
+  const f=document.getElementById('feedback2');f.textContent='';f.className='feedback';});
+
+</script>
+</body>
+</html>

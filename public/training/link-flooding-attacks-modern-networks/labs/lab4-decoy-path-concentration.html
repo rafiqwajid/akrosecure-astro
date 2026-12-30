@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 · Decoy Path Concentration — AkroSecure Link Flooding Labs (Draft)</title>
+<style>
+:root{--navy:#0c2a44;--teal:#0d7a6f;--gold:#b7791f;--ivory:#fbf8f1;--paper:#fffdf8;--ink:#21303d;--muted:#5b6b77;--line:#ddd3c2;--soft:#eef4f2;--warn:#fff3df;--bad:#fdeceb;--good:#e8f5ef}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:28px 20px 56px}header{border-bottom:2px solid var(--gold);padding-bottom:20px;margin-bottom:24px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;color:var(--teal)}h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--navy);font-size:clamp(1.8rem,4.5vw,2.7rem);line-height:1.15;margin:.35rem 0 .5rem}
+h2{font-family:Georgia,serif;color:var(--navy);font-size:1.35rem;margin:0 0 .6rem}h3{color:var(--navy);font-size:1.02rem;margin:.2rem 0 .45rem}
+.lede{font-size:1.06rem;color:#354856;max-width:46rem}.badge{display:inline-block;border:1px solid var(--gold);color:#7a520d;background:#fff8e8;border-radius:999px;padding:.18rem .65rem;font-size:.8rem;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 2px 10px rgba(12,42,68,.05)}
+.card.accent{border-top:3px solid var(--teal)}ol.steps li{margin:.45rem 0}details{background:var(--soft);border:1px solid #cfe0db;border-radius:10px;padding:12px 16px;margin:12px 0}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}summary:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid rgba(13,122,111,.45);outline-offset:2px}
+label{font-weight:650;color:var(--navy);display:block;margin:.7rem 0 .25rem}.hint{font-size:.88rem;color:var(--muted);margin:.15rem 0 .5rem}
+input[type=range]{width:100%;accent-color:var(--teal)}select,input[type=number],textarea{width:100%;padding:.62rem .7rem;border:1px solid #b9c4cb;border-radius:9px;background:#fff;font:inherit;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}button{font:inherit;font-weight:700;border-radius:999px;padding:.62rem 1.15rem;border:1px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;margin:.45rem .35rem .45rem 0}
+button.secondary{background:#fff;color:var(--navy)}button.teal{background:var(--teal);border-color:var(--teal)}button:hover{filter:brightness(1.08)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff}legend{font-weight:700;color:var(--navy);padding:0 .4rem}
+.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:400;color:var(--ink);margin:.45rem 0}.radio input{margin-top:.35rem;accent-color:var(--teal)}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}.metric{background:var(--soft);border-radius:12px;padding:14px}.metric b{display:block;font-size:1.45rem;color:var(--navy);line-height:1.2}.metric span{font-size:.84rem;color:var(--muted)}
+.bar{height:14px;background:#e7e0d2;border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .25s}
+.feedback{border-radius:12px;padding:14px 16px;margin:14px 0;background:var(--soft);border-left:4px solid var(--teal)}.feedback:empty{display:none}
+.feedback.good{background:var(--good);border-color:var(--teal)}.feedback.warn{background:var(--warn);border-color:var(--gold)}.feedback.bad{background:var(--bad);border-color:#b3261e}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--navy)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}.node{border:1.5px solid var(--navy);background:#fff;border-radius:10px;padding:.55rem .8rem;font-weight:700;color:var(--navy);text-align:center;font-size:.92rem}
+.node small{display:block;font-weight:400;color:var(--muted)}.arrow{color:var(--teal);font-weight:800}.linkbox{border-color:var(--gold);background:#fff8e8}
+.checkline{display:flex;gap:.6rem;align-items:flex-start;margin:.55rem 0}.checkline input{margin-top:.35rem;accent-color:var(--teal);width:1.05rem;height:1.05rem}
+a{color:var(--teal);font-weight:650}footer{color:var(--muted);font-size:.9rem;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}
+.lablist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.lablist .card{margin:0}.score{font-size:1.15rem;font-weight:800;color:var(--navy)}
+@media(max-width:720px){.grid,.grid3{grid-template-columns:1fr}.wrap{padding:20px 14px 44px}.card{padding:16px}table{font-size:.88rem}th,td{padding:.45rem .35rem}button{width:100%;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+<div class="eyebrow">AkroSecure · Link Flooding Attacks in Modern Networks · Lab 4</div>
+<h1>Lab 4 · Decoy Path Concentration</h1>
+<p class="lede">Alderpeak is our fictional city services company for this course. Every organisation, incident and number in this lab is fictional and created for defensive learning.</p>
+<span class="badge">Defensive simulation only — no real network is contacted</span>
+</header>
+
+<section class="card accent"><h2>Objective</h2>
+<p>Count how many fictional flows cross each link, find where they concentrate, and judge the risk of filtering the destinations involved.</p>
+<p><strong>Plain terms.</strong> A <strong>flow</strong> is one stream of traffic from a source to a destination. A <strong>decoy destination</strong> here means a neighbouring destination whose traffic crosses Alderpeak’s critical link even though it is not going to Alderpeak’s server. <strong>Concentration</strong> means many flows sharing one link, so that link becomes the bottleneck. <strong>Filtering</strong> means blocking or limiting selected traffic.</p></section>
+<section class="card"><h2>Scenario</h2>
+<p>Eight fictional flows cross a small Alderpeak network. Two are legitimate Alderpeak services, four go to decoy destinations D1–D4, and two stay local. Nothing here generates traffic; you are reading a map.</p>
+<svg viewBox="0 0 640 240" role="img" aria-label="Network diagram: West and East routers connect through a Core router and a critical link to the Alderpeak server and decoy destinations D1 to D4. A local link serves local services." style="width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:12px">
+<g stroke="#0d7a6f" stroke-width="1.6"><line x1="110" y1="60" x2="270" y2="110"/><line x1="110" y1="180" x2="270" y2="130"/>
+<line x1="300" y1="120" x2="430" y2="120" stroke="#b7791f" stroke-width="3"/>
+<line x1="460" y1="120" x2="550" y2="45"/><line x1="460" y1="120" x2="550" y2="95"/>
+<line x1="460" y1="120" x2="550" y2="150"/><line x1="460" y1="120" x2="550" y2="205"/>
+<line x1="285" y1="140" x2="285" y2="205"/></g>
+<g font-family="inherit" font-size="13" fill="#0c2a44" text-anchor="middle">
+<circle cx="90" cy="55" r="24" fill="#eef4f2" stroke="#0c2a44"/><text x="90" y="59">West</text>
+<circle cx="90" cy="185" r="24" fill="#eef4f2" stroke="#0c2a44"/><text x="90" y="189">East</text>
+<circle cx="285" cy="120" r="27" fill="#fff" stroke="#0c2a44"/><text x="285" y="124">Core</text>
+<circle cx="445" cy="120" r="24" fill="#fff8e8" stroke="#b7791f"/><text x="445" y="116">City</text><text x="445" y="132">edge</text>
+<text x="365" y="105" fill="#7a520d" font-weight="bold">Critical link</text>
+<rect x="535" y="28" width="86" height="34" rx="8" fill="#e8f5ef" stroke="#0d7a6f"/><text x="578" y="49">Server</text>
+<text x="575" y="99">D1 · D2</text><text x="575" y="154">D3</text><text x="575" y="209">D4</text>
+<rect x="238" y="205" width="94" height="30" rx="8" fill="#eef4f2" stroke="#0c2a44"/><text x="285" y="224">Local services</text>
+</g></svg>
+<table><tr><th>Flow</th><th>Destination</th><th>Links crossed</th></tr>
+<tr><td>1 · Hospital appointments (legitimate)</td><td>Alderpeak server</td><td>West–Core, Core–Critical, Critical–Server</td></tr>
+<tr><td>2 · City payments (legitimate)</td><td>Alderpeak server</td><td>East–Core, Core–Critical, Critical–Server</td></tr>
+<tr><td>3</td><td>Decoy D1</td><td>West–Core, Core–Critical, Critical–D1</td></tr>
+<tr><td>4</td><td>Decoy D2</td><td>West–Core, Core–Critical, Critical–D2</td></tr>
+<tr><td>5</td><td>Decoy D3</td><td>East–Core, Core–Critical, Critical–D3</td></tr>
+<tr><td>6</td><td>Decoy D4</td><td>East–Core, Core–Critical, Critical–D4</td></tr>
+<tr><td>7 · Traffic sensor (local)</td><td>Local services</td><td>East–Core, Core–Local</td></tr>
+<tr><td>8 · Library catalogue (local)</td><td>Local services</td><td>West–Core, Core–Local</td></tr></table></section>
+<section class="card"><h2>Guided steps</h2><ol class="steps">
+<li>Count flows on each link in the table. Tally marks help.</li>
+<li>Enter your four counts and check them.</li>
+<li>Identify the concentration point: the link shared by the most flows, including legitimate ones.</li>
+<li>Judge filtering choices: where would a filter have to sit to help, and what legitimate traffic could it break?</li></ol>
+<details><summary>Hint: count by link, not by destination</summary><p>Go link by link down the “Links crossed” column. The critical link appears in every flow except the two local ones.</p></details>
+<details><summary>Hint: why blocking decoys is risky</summary><p>D1–D4 may be real neighbouring services with real users. Blocking their destinations can break legitimate services, and a filter placed after the critical link acts too late — the link is already full.</p></details></section>
+<section class="card"><h2>Count the flows</h2>
+<div class="grid">
+<div><label for="cWest">Flows on West–Core</label><input type="number" id="cWest" min="0" max="8" step="1"></div>
+<div><label for="cEast">Flows on East–Core</label><input type="number" id="cEast" min="0" max="8" step="1"></div>
+<div><label for="cCrit">Flows on Core–Critical (the critical link)</label><input type="number" id="cCrit" min="0" max="8" step="1"></div>
+<div><label for="cServer">Flows on Critical–Server</label><input type="number" id="cServer" min="0" max="8" step="1"></div>
+</div>
+<fieldset><legend>Which link is the concentration point?</legend><label class="radio"><input type="radio" name="conc" value="0"><span>West–Core, because the hospital uses it.</span></label><label class="radio"><input type="radio" name="conc" value="1"><span>Core–Critical, because 6 of the 8 flows — including both legitimate Alderpeak services — cross it.</span></label><label class="radio"><input type="radio" name="conc" value="2"><span>Critical–Server, because the server is the target.</span></label></fieldset><fieldset><legend>Alderpeak blocks destinations D1–D4 at its own edge, after the critical link. What happens?</legend><label class="radio"><input type="radio" name="filt1" value="0"><span>The critical link immediately empties.</span></label><label class="radio"><input type="radio" name="filt1" value="1"><span>Little relief: traffic has already crossed and filled the critical link, and legitimate users of D1–D4 may be broken.</span></label><label class="radio"><input type="radio" name="filt1" value="2"><span>The server becomes faster for everyone.</span></label></fieldset><fieldset><legend>Which defensive response best fits this map?</legend><label class="radio"><input type="radio" name="filt2" value="0"><span>Block D1–D4 permanently without checking who uses them.</span></label><label class="radio"><input type="radio" name="filt2" value="1"><span>Coordinate upstream filtering or rerouting before the critical link, protect legitimate Alderpeak flows, and verify who legitimately uses D1–D4.</span></label><label class="radio"><input type="radio" name="filt2" value="2"><span>Switch off the server until the surge passes.</span></label></fieldset><fieldset><legend>What does upstream filtering <em>not</em> guarantee?</legend><label class="radio"><input type="radio" name="filt3" value="0"><span>That some unwanted traffic is stopped earlier.</span></label><label class="radio"><input type="radio" name="filt3" value="1"><span>Protection if the provider cannot distinguish legitimate from unwanted traffic, or if flows shift to another shared link.</span></label><label class="radio"><input type="radio" name="filt3" value="2"><span>Any benefit at all.</span></label></fieldset>
+<button type="button" class="teal" id="check4">Check counts and decisions</button>
+<button type="button" id="reset4">Reset lab</button>
+<div class="feedback" id="feedback4" aria-live="polite"></div></section>
+<section class="card"><h2>Summary</h2>
+<p>Concentration is the lesson: six of eight flows, including both legitimate services, share one link, so that link decides reachability. Filtering only helps if it acts before the bottleneck and can tell legitimate traffic from unwanted traffic. Blocking neighbouring destinations blindly can break real services and still leave the link full.</p></section>
+
+<footer>Draft for review. This lab is a simplified teaching model, not a measurement of a real network and not a promise that a defence will work in every real incident. <a href="index.html">Back to lab index</a></footer>
+</main>
+<script>
+
+const counts={cWest:[4,'West–Core carries flows 1, 3, 4 and 8.'],cEast:[4,'East–Core carries flows 2, 5, 6 and 7.'],
+cCrit:[6,'The critical link carries flows 1–6: both legitimate services and all four decoy flows.'],cServer:[2,'Only the two legitimate Alderpeak flows reach the server.']};
+const mcqs={conc:[1,'Core–Critical is shared by 6 of 8 flows, so it is the concentration point and the bottleneck.'],
+filt1:[1,'A filter after the bottleneck acts too late, and D1–D4 may have legitimate users who would be broken.'],
+filt2:[1,'Acting upstream, before the critical link, while protecting legitimate flows and checking D1–D4 usage, fits the map.'],
+filt3:[1,'Upstream filtering depends on telling traffic apart and on flows not simply moving to another shared link.']};
+document.getElementById('check4').addEventListener('click',()=>{
+  let score=0,lines=[];
+  Object.keys(counts).forEach(id=>{
+    const v=document.getElementById(id).value;
+    if(v!==''&&+v===counts[id][0]){score++;lines.push('<li>'+id.replace('c','')+' count correct ('+counts[id][0]+'). '+counts[id][1]+'</li>');}
+    else lines.push('<li>'+id.replace('c','')+' count: '+(v===''?'not entered':v)+' — correct is '+counts[id][0]+'. '+counts[id][1]+'</li>');
+  });
+  Object.keys(mcqs).forEach(name=>{
+    const picked=document.querySelector('input[name='+name+']:checked');
+    if(picked&&+picked.value===mcqs[name][0]){score++;lines.push('<li>Decision correct. '+mcqs[name][1]+'</li>');}
+    else lines.push('<li>Decision not quite. '+mcqs[name][1]+'</li>');
+  });
+  const f=document.getElementById('feedback4');
+  f.className='feedback '+(score===8?'good':score>=5?'warn':'bad');
+  f.innerHTML='<p class="score">Score: '+score+' / 8</p><ul>'+lines.join('')+'</ul><p><strong>Limit:</strong> counting flows shows concentration, not traffic volume. In a real network you would also measure how much traffic each flow carries before acting.</p>';
+});
+document.getElementById('reset4').addEventListener('click',()=>{
+  document.querySelectorAll('input[type=number]').forEach(i=>i.value='');
+  document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+  const f=document.getElementById('feedback4');f.textContent='';f.className='feedback';});
+
+</script>
+</body>
+</html>
