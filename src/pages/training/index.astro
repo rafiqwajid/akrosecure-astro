@@ -24,14 +24,15 @@ const courses = (await getCollection('courses')).sort(
             <div class="sec-head">
               <div class="kicker">Course catalogue</div>
               <h2>Courses</h2>
-              <p>Four courses are open now. Practical PKI is in development. Pick by audience and time available; every open course is free and includes a verifiable certificate of completion.</p>
+              <p>Five courses are open now. Practical PKI is in development. Pick by audience and time available; every open course is free, with completion certificates through the existing account system where tracking is enabled.</p>
             </div>
             <div class="note-box" style="margin-bottom:22px;"><strong>Course facts at a glance.</strong><br />
             Cyber Resilience Act for Product Teams: Practitioner, product teams and engineers, 30 lessons, about 2 hours 13 minutes video, certificate, open now.<br />
             AI Scams and Digital Fraud: Foundation, general public and families, 14 lessons, about 50 minutes video, certificate, open now.<br />
             Applied Cybersecurity Fundamentals: Foundation, IT professionals and engineers, 32 lessons, about 3 hours 6 minutes video, certificate, open now.<br />
             TLS &amp; Certificates Basics: Foundation, everyone around websites, 14 lessons, about 1 hour video plus browser exercises, certificate, open now.<br />
-            Practical PKI, Certificates &amp; TLS for Engineers: Practitioner, engineers and architects, syllabus published, certificate details at launch, in development.</div>
+            Link Flooding Attacks in Modern Networks: Intermediate, network defenders and learners, introduction, core lessons, deep dives and five guided labs, quizzes and final assessment, open now.<br />
+          Practical PKI, Certificates &amp; TLS for Engineers: Practitioner, engineers and architects, syllabus published, certificate details at launch, in development.</div>
             {courses.map((course) => <CourseCard course={course} />)}
           </div>
         </section>
