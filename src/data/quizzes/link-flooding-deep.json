@@ -1,0 +1,16 @@
+{
+  "id": "link-flooding-deep",
+  "title": "Deep dives practice questions",
+  "intro": "Five Alderpeak scenario questions. Select an answer, then press Check to see the verdict and explanation. Retries are unlimited.",
+  "course": "link-flooding-attacks-modern-networks",
+  "lesson": "link-flooding-deep",
+  "videoId": "W7OkI8B6DnI",
+  "nextLessonLabel": "Guided labs. Five defensive simulations",
+  "questions": [
+    {"id":"q1","question":"Alderpeak hospital portal is unreachable but its servers are healthy. What is the best first triage step?","options":["Rebuild the portal","Check shared path links for delay, loss and flow concentration","Change the city logo","Close all accounts"],"correctIndex":1,"explanation":"** Explanation: A healthy destination with unreachable users points first to the path.","topic":"Deep dive. Hospital portal","review":{"label":"Deep dives","href":"/training/link-flooding-attacks-modern-networks/link-flooding-deep/","videoId":"W7OkI8B6DnI","videoSeconds":0}},
+    {"id":"q2","question":"A loud traffic spike appears on a link that portal traffic does not use. How should you treat it?","options":["As proof of the cause","As a possible decoy until path evidence connects it","Ignore all signals","Spend the whole budget there"],"correctIndex":1,"explanation":"** Explanation: Triage must connect signals to the affected path before acting.","topic":"Deep dive. Decoy","review":{"label":"Deep dives","href":"/training/link-flooding-attacks-modern-networks/link-flooding-deep/","videoId":"_66lMRvlQ6Q","videoSeconds":0}},
+    {"id":"q3","question":"What makes a link critical?","options":["It is the newest cable","Many important flows depend on it and alternatives are limited","It has a memorable name","It is physically longest"],"correctIndex":1,"explanation":"** Explanation: Criticality comes from dependence and lack of good alternatives.","topic":"Deep dive. Critical link","review":{"label":"Deep dives","href":"/training/link-flooding-attacks-modern-networks/link-flooding-deep/","videoId":"nW_leimUl24","videoSeconds":0}},
+    {"id":"q4","question":"With a limited defence budget, which plan is strongest?","options":["Buy the largest single upgrade with no triage","Protect the proven bottleneck and control channel, with rerouting and rate controls where they help","Do nothing until next year","Block all city traffic"],"correctIndex":1,"explanation":"** Explanation: Budget choices should follow evidence and cover both data path and control path.","topic":"Deep dive. Defence workshop","review":{"label":"Deep dives","href":"/training/link-flooding-attacks-modern-networks/link-flooding-deep/","videoId":"rRFx0PYuWkk","videoSeconds":0}},
+    {"id":"q5","question":"In the capstone, what should an incident note include?","options":["Only a guess","User impact, suspected link, supporting signals, decoy check and first defence","A list of unrelated alerts","No timing information"],"correctIndex":1,"explanation":"** Explanation: A useful note ties impact to evidence and a first action.","topic":"Deep dive. Capstone","review":{"label":"Deep dives","href":"/training/link-flooding-attacks-modern-networks/link-flooding-deep/","videoId":"oJj2sjwSfg8","videoSeconds":0}}
+  ]
+}
