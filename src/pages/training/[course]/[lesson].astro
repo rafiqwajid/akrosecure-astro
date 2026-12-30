@@ -38,6 +38,9 @@ import quizAiScamsModule3 from '../../../data/quizzes/ai-scams-module-3.json';
 import quizAiScamsModule4 from '../../../data/quizzes/ai-scams-module-4.json';
 import quizAiScamsModule5 from '../../../data/quizzes/ai-scams-module-5.json';
 import quizAiScamsFinal from '../../../data/quizzes/ai-scams-final.json';
+import quizLinkFloodingCore from '../../../data/quizzes/link-flooding-core.json';
+import quizLinkFloodingDeep from '../../../data/quizzes/link-flooding-deep.json';
+import quizLinkFloodingFinal from '../../../data/quizzes/link-flooding-final.json';
 
 // Interactive quizzes by lesson id (pilot lesson-1-1 2026-12-09; full rollout 2026-12-10).
 // Lessons without an entry keep their in-text check questions.
@@ -86,6 +89,9 @@ const quizzes = {
   'ai-scams-and-digital-fraud/ai-lesson-10': quizAiScamsModule4,
   'ai-scams-and-digital-fraud/ai-lesson-13': quizAiScamsModule5,
   'ai-scams-and-digital-fraud/ai-lesson-14': quizAiScamsFinal,
+  'link-flooding-attacks-modern-networks/link-flooding-core': quizLinkFloodingCore,
+  'link-flooding-attacks-modern-networks/link-flooding-deep': quizLinkFloodingDeep,
+  'link-flooding-attacks-modern-networks/link-flooding-labs': quizLinkFloodingFinal,
 };
 
 export async function getStaticPaths() {
