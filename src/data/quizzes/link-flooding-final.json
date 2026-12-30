@@ -1,0 +1,17 @@
+{
+  "id": "link-flooding-final",
+  "title": "Final assessment",
+  "intro": "Six questions across the course and labs. Select an answer, then press Check to see the verdict and explanation. Retries are unlimited.",
+  "course": "link-flooding-attacks-modern-networks",
+  "lesson": "link-flooding-labs",
+  "videoId": "BUpku8pTTYw",
+  "nextLessonLabel": "Course complete",
+  "questions": [
+    {"id":"q1","question":"What is the defining puzzle of link flooding?","options":["A healthy server users cannot reach because the path is saturated","A stolen password","A broken monitor","An expired certificate only"],"correctIndex":0,"explanation":"** Explanation: The destination can be healthy while shared links fail users.","topic":"Final. Concept","review":{"label":"Introduction","href":"/training/link-flooding-attacks-modern-networks/link-flooding-intro/","videoId":"sI_wfDL1RQk","videoSeconds":0}},
+    {"id":"q2","question":"Which lab skill matters when capacity is limited?","options":["Prioritize critical flows and relieve the bottleneck","Add random traffic","Ignore timing","Rename links"],"correctIndex":0,"explanation":"** Explanation: Capacity work is about protecting important flows at the narrow point.","topic":"Final. Capacity lab","review":{"label":"Guided labs","href":"/training/link-flooding-attacks-modern-networks/link-flooding-labs/","videoId":"BUpku8pTTYw","videoSeconds":0}},
+    {"id":"q3","question":"Good detection triage should do what first?","options":["Connect user impact to path signals and rule out decoys","Spend the budget immediately","Blame the server","Close the portal"],"correctIndex":0,"explanation":"** Explanation: Evidence order prevents chasing decoys.","topic":"Final. Triage lab","review":{"label":"Guided labs","href":"/training/link-flooding-attacks-modern-networks/link-flooding-labs/","videoId":"vNYIP1-1mFw","videoSeconds":0}},
+    {"id":"q4","question":"A defence design is incomplete if it ignores what?","options":["Budget trade-offs and alternative paths","The office plants","Font choices","Meeting snacks"],"correctIndex":0,"explanation":"** Explanation: Real defence balances cost, rerouting, filtering and capacity.","topic":"Final. Defence lab","review":{"label":"Guided labs","href":"/training/link-flooding-attacks-modern-networks/link-flooding-labs/","videoId":"Hl6oqLS4poI","videoSeconds":0}},
+    {"id":"q5","question":"Decoy path concentration teaches defenders to check what?","options":["Whether concentrated flows actually cross the affected critical link","Whether the decoy is louder","Only total traffic","Only server logs"],"correctIndex":0,"explanation":"** Explanation: Location on the affected path matters more than volume alone.","topic":"Final. Decoy lab","review":{"label":"Guided labs","href":"/training/link-flooding-attacks-modern-networks/link-flooding-labs/","videoId":"CdzTmbu8GTc","videoSeconds":0}},
+    {"id":"q6","question":"Why protect the software-defined networking control channel during an incident?","options":["Mitigation depends on control decisions reaching devices","It makes links infinite","It removes users","It replaces triage"],"correctIndex":0,"explanation":"** Explanation: Rerouting and policy changes need a working control path.","topic":"Final. Control channel lab","review":{"label":"Guided labs","href":"/training/link-flooding-attacks-modern-networks/link-flooding-labs/","videoId":"t-wkFgOvXrk","videoSeconds":0}}
+  ]
+}
